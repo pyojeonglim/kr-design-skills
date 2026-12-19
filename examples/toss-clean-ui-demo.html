@@ -2,363 +2,686 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>toss-clean-ui — 이번 달 소비</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>toss-clean-ui v1.2 — 이번 달 소비</title>
   <!--
-    Demo preview for skills/toss-clean-ui/DESIGN.md
+    Reference demo for skills/toss-clean-ui/DESIGN.md (v1.2)
     Independent design interpretation. Not affiliated with, endorsed by, or copied from Toss.
-    Preview at 540×675 (2x → 1080×1350 PNG).
+    Preview: iPhone-class frame 390×844 → rendered at 2x = 780×1688 PNG (examples/toss-clean-ui.png).
+
+    Proportions checked against official Toss App Store screenshots (Toss 홈 / 토스증권 / 혜택):
+    - #F2F4F6 canvas + shadowless white 24px cards with 24px padding
+    - header: thin plain back chevron (#191F28) + plain grey outline icons (#6B7684), no circular buttons
+    - underline category tabs (like 토스증권 홈 · 토스페이), not pill chips
+    - amount 32px/700 with inline chevron; delta as colored text; 600–700 vs 400–500 weight contrast
+    - list rows: 44px soft-grey circle + colorful emoji, 17px title / 13.5px meta, right bold amount + faint chevron
+    - chart: slim 8px capsule bars (#E5E8EB idle, #3182F6 current) with a single clean value label
   -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --color-primary: #3182F6;
-      --color-primary-pressed: #1B64DA;
-      --color-primary-soft: #E8F3FF;
-      --color-on-primary: #FFFFFF;
-      --color-ink: #191F28;
-      --color-ink-secondary: #4E5968;
-      --color-ink-tertiary: #6B7684;
-      --color-ink-disabled: #B0B8C1;
-      --color-canvas: #FFFFFF;
-      --color-surface: #F9FAFB;
-      --color-surface-strong: #F2F4F6;
-      --color-border: #E5E8EB;
-      --color-border-strong: #D1D6DB;
-      --color-success: #00B87C;
-      --color-warning: #FF9500;
-      --color-danger: #F04452;
-
-      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      --primary: #3182F6;
+      --primary-pressed: #1B64DA;
+      --ink: #191F28;
+      --ink-2: #4E5968;
+      --ink-3: #6B7684;
+      --ink-4: #B0B8C1;
+      --canvas: #F2F4F6;
+      --card: #FFFFFF;
+      --line: #E5E8EB;
+      --success-ink: #00A56E;
+      --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
         "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-emoji: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
     }
 
     * { box-sizing: border-box; }
-
-    html, body { margin: 0; }
+    html, body { margin: 0; height: 100%; }
 
     body {
-      min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 16px;
-      background: var(--color-surface-strong);
-      color: var(--color-ink);
-      font-family: var(--font-sans);
+      padding: 48px 24px;
+      background: #E7EBF0;
+      color: var(--ink);
+      font-family: var(--font);
       word-break: keep-all;
       overflow-wrap: anywhere;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      font-feature-settings: "tnum" 1;
     }
 
-    /* 480px app column, centered on a cool grey stage — no shadow, hairline only */
-    .app {
-      width: 480px;
-      height: 643px;
-      display: flex;
-      flex-direction: column;
-      background: var(--color-canvas);
-      border: 1px solid var(--color-border);
-      border-radius: 24px;
+    button { font-family: inherit; color: inherit; }
+
+    /* ── Phone frame (desktop presentation) ───────────────────────── */
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 844px;
       overflow: hidden;
+      background: var(--canvas);
+      border-radius: 52px;
+      box-shadow: 0 0 0 11px #191F28, 0 0 0 13px #3B434D, 0 44px 90px -18px rgba(25, 31, 40, 0.45);
     }
 
-    .topbar {
-      flex: none;
+    /* ── Status bar ───────────────────────────────────────────────── */
+    .statusbar {
+      position: relative;
       height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6px;
+      padding: 0 26px 0 32px;
+    }
+
+    .statusbar .time {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .island {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 106px;
+      height: 30px;
+      border-radius: 20px;
+      background: #191F28;
+      transform: translateX(-50%);
+    }
+
+    .status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+    .status-icons svg { display: block; }
+
+    /* ── App bar: plain thin icons, no circles, no shadows ────────── */
+    .appbar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
     }
 
     .icon-btn {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
       padding: 0;
       border: 0;
-      border-radius: 9999px;
+      border-radius: 0;
       background: transparent;
-      color: var(--color-ink);
+      color: var(--ink-3);
       cursor: pointer;
     }
-
     .icon-btn svg { width: 24px; height: 24px; display: block; }
+    .icon-btn.back { color: var(--ink); }
+    .icon-btn.back svg { width: 26px; height: 26px; }
 
-    .screen {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 2px 20px 0;
+    .appbar-right { display: flex; gap: 4px; }
+
+    /* ── Content ──────────────────────────────────────────────────── */
+    .content {
+      padding: 0 20px 112px;
+      overflow-y: auto;
+      height: calc(100% - 90px);
+      scrollbar-width: none;
     }
+    .content::-webkit-scrollbar { display: none; }
 
     .page-title {
-      margin: 0;
-      font-size: 28px;
-      line-height: 36px;
+      margin: 2px 4px 0;
+      font-size: 24px;
+      line-height: 32px;
       font-weight: 700;
       letter-spacing: -0.03em;
       text-wrap: balance;
     }
 
-    .card {
-      margin-top: 20px;
-      padding: 20px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 20px;
+    /* ── Underline tabs (토스증권 홈 · 토스페이 style) ────────────── */
+    .tabs {
+      display: flex;
+      gap: 24px;
+      height: 38px;
+      margin-top: 6px;
+      padding: 0 4px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .card-head {
+    .tab {
+      position: relative;
+      height: 100%;
+      padding: 0 0 10px;
+      border: 0;
+      background: none;
+      color: var(--ink-3);
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    /* ── Cards: white plane on cool-grey canvas, no shadow, no border ── */
+    .card {
+      background: var(--card);
+      border: 0;
+      border-radius: 24px;
+      box-shadow: none;
+    }
+
+    /* ── Hero summary card ────────────────────────────────────────── */
+    .hero {
+      margin-top: 12px;
+      padding: 20px 24px 18px;
+    }
+
+    .hero-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .label {
-      font-size: 13px;
-      line-height: 18px;
-      color: var(--color-ink-tertiary);
+    .eyebrow {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink-3);
     }
 
-    .badge {
-      flex: none;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 500;
+    .delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--success-ink);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .delta svg { width: 13px; height: 13px; display: block; }
+
+    .amount-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
     }
 
     .amount {
-      margin: 8px 0 0;
+      margin: 0;
       font-size: 32px;
       line-height: 40px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .amount .unit {
+      font-size: 24px;
+      line-height: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-left: 1px;
     }
 
-    .delta {
-      margin: 4px 0 0;
+    .amount-chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--ink-4);
+      flex: none;
+      margin-top: 2px;
+    }
+
+    .insight {
+      margin: 2px 0 0;
       font-size: 14px;
       line-height: 20px;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      color: var(--color-success);
-      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
     }
 
-    .card-foot {
-      margin-top: 8px;
-      padding-top: 4px;
-      border-top: 1px solid var(--color-border);
+    .chart-head {
       display: flex;
-      justify-content: flex-end;
-    }
-
-    .text-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      min-height: 44px;
-      margin-right: -6px;
-      padding: 0 6px;
-      border-radius: 8px;
-      color: var(--color-ink-secondary);
-      font-size: 15px;
-      line-height: 22px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-    }
-
-    .text-btn svg { width: 18px; height: 18px; display: block; }
-
-    .section-label {
-      margin: 20px 4px 8px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 12px;
       font-size: 13px;
       line-height: 18px;
-      color: var(--color-ink-tertiary);
+      font-weight: 500;
+      color: var(--ink-3);
+    }
+    .chart-head .avg { font-variant-numeric: tabular-nums; }
+
+    /* Slim capsule bars: idle #E5E8EB, current #3182F6, single value label */
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      height: 64px;
+      margin-top: 8px;
     }
 
-    .list-card {
-      padding: 6px 0;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 20px;
-    }
-
-    .list { margin: 0; padding: 0; list-style: none; }
-
-    .list li + li { border-top: 1px solid var(--color-border); }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: baseline;
-      column-gap: 12px;
-      min-height: 56px;
-      padding: 13px 20px 12px;
-    }
-
-    .row-title {
-      font-size: 17px;
-      line-height: 24px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--color-ink);
-    }
-
-    .row-value {
-      font-size: 17px;
-      line-height: 24px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--color-ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .row-share {
-      margin-left: 6px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--color-ink-tertiary);
-      font-variant-numeric: tabular-nums;
+    .bar-col {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
     .bar {
-      grid-column: 1 / -1;
-      margin-top: 10px;
-      height: 4px;
-      border-radius: 9999px;
-      background: var(--color-border);
-      overflow: hidden;
+      width: 8px;
+      height: var(--h);
+      border-radius: 999px;
+      background: var(--line);
     }
 
-    .bar > span {
-      display: block;
-      height: 100%;
-      border-radius: 9999px;
-      background: var(--color-primary);
+    .bar-col.is-current .bar { background: var(--primary); }
+
+    .chart-value {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--h) + 6px);
+      transform: translateX(-50%);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
-    .bar.muted > span { background: var(--color-ink-tertiary); }
-    .bar.soft > span { background: var(--color-border-strong); }
+    .chart-labels {
+      display: flex;
+      margin-top: 6px;
+    }
+    .chart-labels span {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-labels .is-current {
+      color: var(--ink);
+      font-weight: 700;
+    }
 
-    .cta-bar {
+    /* ── Category card: airy rows, circle emoji icon, no progress ──── */
+    .cats {
+      margin-top: 12px;
+      padding: 18px 24px 10px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      height: 26px;
+      margin-right: -4px;
+      padding: 0 4px;
+      border-radius: 8px;
+      color: var(--ink-3);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .more svg { width: 15px; height: 15px; display: block; }
+
+    .cat-list { margin: 0; padding: 0; list-style: none; }
+
+    .cat { padding: 8px 0; }
+
+    .cat-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cat-icon {
       flex: none;
-      padding: 12px 20px 16px;
-      background: var(--color-canvas);
-      border-top: 1px solid var(--color-border);
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--canvas);
+      font-family: var(--font-emoji);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .cat-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-name {
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .cat-meta {
+      margin-top: 1px;
+      font-size: 13.5px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-amount {
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .cat-chevron {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      color: var(--ink-4);
+      display: block;
+    }
+
+    /* ── Floating CTA dock: soft gradient fade + flat solid blue ──── */
+    .cta-dock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 20px 0;
+      background: linear-gradient(180deg,
+        rgba(242, 244, 246, 0) 0%,
+        rgba(242, 244, 246, 0.92) 34%,
+        #F2F4F6 58%);
     }
 
     .btn-primary {
       width: 100%;
-      height: 52px;
+      height: 54px;
       border: 0;
-      border-radius: 14px;
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-      font-family: var(--font-sans);
+      border-radius: 16px;
+      background: var(--primary);
+      color: #FFFFFF;
       font-size: 17px;
       line-height: 24px;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
     }
+    .btn-primary:active { background: var(--primary-pressed); }
 
-    .btn-primary:active { background: var(--color-primary-pressed); }
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      margin: 9px auto 8px;
+      border-radius: 3px;
+      background: var(--ink);
+      opacity: 0.9;
+    }
 
     .icon-btn:focus-visible,
-    .text-btn:focus-visible,
+    .tab:focus-visible,
+    .more:focus-visible,
     .btn-primary:focus-visible {
-      outline: 2px solid var(--color-primary);
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
 
-    /* Phone viewport: let the app fill the screen */
-    @media (max-width: 512px) {
-      body { padding: 0; display: block; background: var(--color-canvas); }
-      .app {
-        width: 100%;
+    /* ── Real phone viewport: full-bleed app screen ───────────────── */
+    @media (max-width: 519px) {
+      body {
+        display: block;
+        padding: 0;
+        background: var(--canvas);
+      }
+      .phone {
+        width: 100vw;
         height: 100vh;
         height: 100dvh;
-        border: 0;
         border-radius: 0;
+        box-shadow: none;
       }
     }
   </style>
 </head>
 <body>
-  <main class="app" aria-label="이번 달 소비">
-    <header class="topbar">
-      <button class="icon-btn" type="button" aria-label="뒤로">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  <div class="phone" role="application" aria-label="이번 달 소비">
+    <!-- Status bar -->
+    <div class="statusbar">
+      <span class="time">9:41</span>
+      <span class="island" aria-hidden="true"></span>
+      <span class="status-icons" aria-hidden="true">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="7.5" width="3" height="4.5" rx="1"/>
+          <rect x="4.6" y="5.5" width="3" height="6.5" rx="1"/>
+          <rect x="9.2" y="3" width="3" height="9" rx="1"/>
+          <rect x="13.8" y="0.5" width="3" height="11.5" rx="1"/>
+        </svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M1.2 4.1a10.4 10.4 0 0 1 14.6 0"/>
+          <path d="M3.8 6.9a6.7 6.7 0 0 1 9.4 0"/>
+          <path d="M6.4 9.6a2.9 2.9 0 0 1 4.2 0"/>
+          <circle cx="8.5" cy="11.1" r="0.9" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+          <rect x="0.8" y="0.8" width="22.4" height="11.4" rx="3.4" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
+          <rect x="2.6" y="2.6" width="17.2" height="7.8" rx="1.9" fill="currentColor"/>
+          <path d="M24.9 4.4v4.2c.9-.3 1.4-.9 1.4-2.1s-.5-1.8-1.4-2.1z" fill="currentColor" opacity="0.45"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- App bar: thin plain back chevron + plain grey outline icons -->
+    <header class="appbar">
+      <button class="icon-btn back" type="button" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 5.5 8 12l6.5 6.5"/>
+        </svg>
       </button>
-      <button class="icon-btn" type="button" aria-label="설정">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.95 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.95a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.05 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.13.37.4.68.76.87.22.12.47.18.72.18H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>
-      </button>
+      <div class="appbar-right">
+        <button class="icon-btn" type="button" aria-label="검색">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.4"/>
+            <path d="m15.8 15.8 4 4"/>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="알림">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 9.5a6 6 0 0 0-12 0c0 5-2 6.2-2 6.2h16s-2-1.2-2-6.2z"/>
+            <path d="M10 19.2a2.1 2.1 0 0 0 4 0"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <div class="screen">
+    <main class="content">
       <h1 class="page-title">이번 달 소비</h1>
 
-      <section class="card" aria-label="이번 달 카드값 요약">
-        <div class="card-head">
-          <span class="label">이번 달 카드값</span>
-          <span class="badge">12월</span>
+      <!-- Underline tabs -->
+      <nav class="tabs" role="tablist" aria-label="결제 수단">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true">전체</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">카드</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">계좌</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">이체</button>
+      </nav>
+
+      <!-- Hero summary card -->
+      <section class="card hero" aria-label="이번 달 카드값 요약">
+        <div class="hero-head">
+          <span class="eyebrow">이번 달 카드값</span>
+          <span class="delta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v13"/><path d="m6.5 12.5 5.5 5.5 5.5-5.5"/>
+            </svg>
+            120,000원 덜 썼어요
+          </span>
         </div>
-        <p class="amount">₩1,234,000</p>
-        <p class="delta">지난달보다 ₩120,000 적게 썼어요</p>
-        <div class="card-foot">
-          <a class="text-btn" href="#detail">
-            상세
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </a>
+        <div class="amount-row">
+          <p class="amount">1,234,000<span class="unit">원</span></p>
+          <svg class="amount-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+          </svg>
+        </div>
+        <p class="insight">가장 많이 쓴 날은 토요일이에요</p>
+
+        <div class="chart-head">
+          <span>최근 6개월 소비</span>
+          <span class="avg">월평균 1,162,000원</span>
+        </div>
+        <div class="chart" role="img" aria-label="최근 6개월 소비 막대 차트. 12월 1,234,000원으로 가장 많아요.">
+          <div class="bar-col" style="--h: 18px"><span class="bar"></span></div>
+          <div class="bar-col" style="--h: 25px"><span class="bar"></span></div>
+          <div class="bar-col" style="--h: 15px"><span class="bar"></span></div>
+          <div class="bar-col" style="--h: 32px"><span class="bar"></span></div>
+          <div class="bar-col" style="--h: 23px"><span class="bar"></span></div>
+          <div class="bar-col is-current" style="--h: 40px">
+            <span class="chart-value">1,234,000원</span>
+            <span class="bar"></span>
+          </div>
+        </div>
+        <div class="chart-labels" aria-hidden="true">
+          <span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span class="is-current">12월</span>
         </div>
       </section>
 
-      <p class="section-label" id="categories">카테고리</p>
+      <!-- Category list card -->
+      <section class="card cats" aria-labelledby="cat-heading">
+        <header class="card-head">
+          <h2 id="cat-heading">카테고리별 소비</h2>
+          <a class="more" href="#categories">
+            전체 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+            </svg>
+          </a>
+        </header>
 
-      <section class="list-card" aria-labelledby="categories">
-        <ul class="list">
-          <li>
-            <div class="row">
-              <span class="row-title">식비 <span class="row-share">39%</span></span>
-              <span class="row-value">₩482,000</span>
-              <div class="bar" aria-hidden="true"><span style="width: 39%"></span></div>
+        <ul class="cat-list">
+          <li class="cat">
+            <div class="cat-main">
+              <span class="cat-icon" aria-hidden="true">🍔</span>
+              <div class="cat-text">
+                <span class="cat-name">식비</span>
+                <span class="cat-meta">14건 · 39%</span>
+              </div>
+              <span class="cat-amount">482,000원</span>
+              <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+              </svg>
             </div>
           </li>
-          <li>
-            <div class="row">
-              <span class="row-title">쇼핑 <span class="row-share">26%</span></span>
-              <span class="row-value">₩318,000</span>
-              <div class="bar muted" aria-hidden="true"><span style="width: 26%"></span></div>
+
+          <li class="cat">
+            <div class="cat-main">
+              <span class="cat-icon" aria-hidden="true">🛍️</span>
+              <div class="cat-text">
+                <span class="cat-name">쇼핑</span>
+                <span class="cat-meta">6건 · 29%</span>
+              </div>
+              <span class="cat-amount">358,000원</span>
+              <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+              </svg>
             </div>
           </li>
-          <li>
-            <div class="row">
-              <span class="row-title">교통 <span class="row-share">13%</span></span>
-              <span class="row-value">₩156,000</span>
-              <div class="bar soft" aria-hidden="true"><span style="width: 13%"></span></div>
+
+          <li class="cat">
+            <div class="cat-main">
+              <span class="cat-icon" aria-hidden="true">🚌</span>
+              <div class="cat-text">
+                <span class="cat-name">교통</span>
+                <span class="cat-meta">18건 · 20%</span>
+              </div>
+              <span class="cat-amount">246,000원</span>
+              <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+              </svg>
+            </div>
+          </li>
+
+          <li class="cat">
+            <div class="cat-main">
+              <span class="cat-icon" aria-hidden="true">🎬</span>
+              <div class="cat-text">
+                <span class="cat-name">구독</span>
+                <span class="cat-meta">5건 · 12%</span>
+              </div>
+              <span class="cat-amount">148,000원</span>
+              <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
+              </svg>
             </div>
           </li>
         </ul>
       </section>
-    </div>
+    </main>
 
-    <footer class="cta-bar">
+    <!-- Floating CTA dock -->
+    <div class="cta-dock">
       <button class="btn-primary" type="button">내역 확인하기</button>
-    </footer>
-  </main>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </div>
 </body>
 </html>

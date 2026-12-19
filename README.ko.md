@@ -14,7 +14,7 @@
 
 해외 AI 디자인 자료는 대부분 서구권 SaaS 감성에 맞춰져 있습니다. 한국 제품 UI는 결이
 다릅니다. 프리텐다드 기반의 타이포그래피, `word-break: keep-all` 한글 줄바꿈,
-`₩1,234,000` 숫자 표기, 색을 하나만 쓰는 핀테크식 절제, 인스타그램 카드뉴스,
+`1,234,000원` 숫자 표기, 색을 하나만 쓰는 핀테크식 절제, 인스타그램 카드뉴스,
 성수 팝업 랜딩페이지처럼 **폰에서 바로 써먹는** 문법이 따로 있습니다.
 
 **`kr-design-skills`는 그 디자인 언어를 바로 복사해 쓸 수 있게 정리한 스타터 팩입니다.**
@@ -29,7 +29,7 @@ npx skills add pyojeonglim/kr-design-skills
 싶다면 [빠른 시작](#빠른-시작)을 보세요.
 
 <p align="center">
-  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui 미리보기: ₩1,234,000을 고정폭 숫자로 보여 주는 한국형 핀테크 소비 화면과 52px 파란 버튼" /></a>
+  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui 미리보기: #F2F4F6 쿨그레이 배경 위 그림자 없는 흰색 24px 카드에 1,234,000원 금액과 슬림 막대 차트, 컬러 이모지 카테고리 목록, 하단 54px 파란 버튼이 있는 토스풍 소비 화면" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing 미리보기: 따뜻한 종이빛 바탕에 큰 검정 한글 디스플레이 타이포, 잉크색 포스터, 헤어라인 정보 바가 있는 팝업 랜딩페이지" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 카드뉴스 슬라이드. 청록 체크 표시와 앰버 강조 한 곳" /></a>
 </p>
@@ -124,7 +124,7 @@ cd kr-design-skills
 
 | 스킬 | 종류 | 이럴 때 | 들어 있는 것 | 파일 |
 |---|---|---|---|---|
-| **`toss-clean-ui`** | `DESIGN.md` | 한국형 핀테크 앱, 금액·데이터 화면, 깔끔한 제품 UI | 흰 캔버스, 쿨그레이 표면 단계, 단일 파랑 포인트(`#3182F6`), 프리텐다드 스케일, 8px 그리드, 군더더기 없는 카드 규칙, 52px 모바일 CTA, CSS 토큰 | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [미리보기](examples/toss-clean-ui.png) |
+| **`toss-clean-ui`** | `DESIGN.md` | 한국형 핀테크 앱, 금액·데이터 화면, 깔끔한 제품 UI | 쿨그레이 캔버스(`#F2F4F6`), 그림자·테두리 없는 흰색 24px 카드, `1,234,000원` 표기, 평면 헤더 아이콘, 언더라인 탭, 컬러 이모지 카테고리, 슬림 캡슐 차트, 54px 플로팅 CTA, Pretendard 700/500 대비, CSS 토큰 | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [미리보기](examples/toss-clean-ui.png) |
 | **`editorial-card-news`** | `SKILL.md` | 인스타·소셜 카드뉴스, 4:5 정보 슬라이드 | 1080×1350 결과물 규격, 슬라이드당 한 메시지 규칙, 정치색 빨강·파랑을 피한 중립 에디토리얼 팔레트, 체크리스트·표 레이아웃, 한국어 카피 규칙, HTML 시작 템플릿, 배포 전 체크리스트 | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [미리보기](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [미리보기](examples/seongsu-pop-landing.png) |
 

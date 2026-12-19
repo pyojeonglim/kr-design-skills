@@ -13,7 +13,7 @@
 </p>
 
 Most AI design resources are written for Western SaaS aesthetics. Korean product UI has its own
-grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks, `₩1,234,000`
+grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks, `1,234,000원`
 tabular numerals, one-accent fintech calm, editorial card-news for Instagram, and Seongsu-style
 pop-up pages that convert from a phone.
 
@@ -29,7 +29,7 @@ One command installs every skill in this repo into your coding agent. Prefer cop
 hand? See [Quick Start](#quick-start).
 
 <p align="center">
-  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Korean fintech spending screen showing ₩1,234,000 in tabular numerals with a 52px blue button" /></a>
+  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Toss-style spending screen on a #F2F4F6 canvas with shadowless white 24px cards, 1,234,000원 amount, slim capsule chart, colorful emoji category list and a flat 54px blue button" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
 </p>
@@ -125,7 +125,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 
 | Skill | Type | Best for | What you get | File |
 |---|---|---|---|---|
-| **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | White canvas, cool grey surface steps, one crisp blue accent (`#3182F6`), Pretendard scale, 8px grid, zero-clutter card rules, 52px mobile CTA, CSS tokens | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [preview](examples/toss-clean-ui.png) |
+| **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | Cool-grey canvas (`#F2F4F6`), shadowless borderless white 24px cards, `1,234,000원` amounts, plain header icons, underline tabs, colorful emoji category symbols, slim capsule chart, 54px floating CTA, Pretendard 700/500 contrast, CSS tokens | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [preview](examples/toss-clean-ui.png) |
 | **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [preview](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
 
