@@ -7,15 +7,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-3-3182F6?style=flat" alt="Skills Count: 3" />
+  <img src="https://img.shields.io/badge/Skills%20Count-4-3182F6?style=flat" alt="Skills Count: 4" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
 
 Most AI design resources are written for Western SaaS aesthetics. Korean product UI has its own
 grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks, `1,234,000원`
-tabular numerals, one-accent fintech calm, editorial card-news for Instagram, and Seongsu-style
-pop-up pages that convert from a phone.
+tabular numerals, one-accent fintech calm, editorial card-news for Instagram, Seongsu-style
+pop-up pages that convert from a phone, and a repeatable way to turn Figma frames into that same
+Korean-ready production code.
 
 **`kr-design-skills` is a small, opinionated starter pack of those design languages** — ready to
 drop into a project so your coding agent builds Korean-feeling UI on the first try instead of a
@@ -29,12 +30,16 @@ One command installs every skill in this repo into your coding agent. Prefer cop
 hand? See [Quick Start](#quick-start).
 
 <p align="center">
+  <a href="examples/figma-to-kr-ui-demo.html"><img src="examples/figma-to-kr-ui.png" width="88%" alt="figma-to-kr-ui preview: a dark Figma Inspector spec panel on the left (Variables mapped to --kr-* CSS tokens, Pretendard 700 24/32 type sample, position:absolute 14 → 0, Korean formatting fixes) with an arrow to a clean 390px Korean reservation-confirmed phone screen showing 12월 20일 (일) 오후 2:00, 010-4821-7350, 24,000원 on a white 24px card and a blue 54px button" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Toss-style spending screen on a #F2F4F6 canvas with shadowless white 24px cards, 1,234,000원 amount, slim capsule chart, colorful emoji category list and a flat 54px blue button" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
 </p>
 
-<p align="center"><sub>Each preview is rendered straight from the rules in its skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
+<p align="center"><sub>All four previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
 
 ---
 
@@ -44,11 +49,11 @@ hand? See [Quick Start](#quick-start).
 |---|---|---|---|
 | `AGENTS.md` | Coding agents | **How to build** the project — commands, architecture, repo conventions | You already bring your own |
 | `DESIGN.md` | Design agents | **How the project should look and feel** — tokens, type scale, spacing, components, do's and don'ts | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news` |
+| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui` |
 
 They don't compete. `AGENTS.md` tells the agent how the codebase works; `DESIGN.md` tells it what
 the screen should look like; `SKILL.md` packages the whole workflow when one design file is not
-enough. Every file here is plain Markdown — no Figma export, no JSON schema.
+enough. Every file here is plain Markdown — no build step, no JSON schema.
 
 - **`DESIGN.md`** — a plain Markdown design system the agent reads: tokens, type scale, spacing,
   components, do's and don'ts.
@@ -125,12 +130,14 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 
 | Skill | Type | Best for | What you get | File |
 |---|---|---|---|---|
+| **`figma-to-kr-ui`** | `SKILL.md` | Turning Figma frames into Korean production UI code via Figma MCP / link / node JSON | Official Figma MCP, `cursor-talk-to-figma-mcp`, `figwright` inputs, Pretendard/Noto Sans KR/Spoqa CDN mapping, `keep-all` + `tabular-nums` + `-0.02~-0.03em` tracking, Figma Variables → `--kr-*` tokens, 4/8px grid, Auto Layout → Flex/Grid (no `position:absolute`), Korean money/date/phone/empty-state formatting, 390px WCAG AA checklist | [`SKILL.md`](skills/figma-to-kr-ui/SKILL.md) · [preview](examples/figma-to-kr-ui.png) |
 | **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | Cool-grey canvas (`#F2F4F6`), shadowless borderless white 24px cards, `1,234,000원` amounts, plain header icons, underline tabs, colorful emoji category symbols, slim capsule chart, 54px floating CTA, Pretendard 700/500 contrast, CSS tokens | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [preview](examples/toss-clean-ui.png) |
 | **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [preview](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
 
 ### Which one should I pick?
 
+- **Converting a Figma frame into a Korean screen or component?** → `figma-to-kr-ui`
 - **Building a Korean app screen or dashboard?** → `toss-clean-ui`
 - **Posting a swipeable info carousel on Instagram?** → `editorial-card-news`
 - **Launching an offline event, pop-up, or studio?** → `seongsu-pop-landing`
@@ -148,6 +155,8 @@ kr-design-skills/
 │   └── ISSUE_TEMPLATE/
 │       └── skill-proposal.md
 ├── examples/
+│   ├── figma-to-kr-ui-demo.html
+│   ├── figma-to-kr-ui.png
 │   ├── toss-clean-ui-demo.html
 │   ├── toss-clean-ui.png
 │   ├── seongsu-pop-landing-demo.html
@@ -155,6 +164,8 @@ kr-design-skills/
 │   ├── editorial-card-news-demo.html
 │   └── editorial-card-news.png
 └── skills/
+    ├── figma-to-kr-ui/
+    │   └── SKILL.md
     ├── toss-clean-ui/
     │   └── DESIGN.md
     ├── editorial-card-news/

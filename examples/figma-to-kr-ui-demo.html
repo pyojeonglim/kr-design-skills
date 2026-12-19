@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>figma-to-kr-ui — Figma → 한국형 UI</title>
+  <!--
+    Reference demo for skills/figma-to-kr-ui/SKILL.md
+    Left: Figma Inspector-style frame spec (Variables → --kr-* tokens, typography, Auto Layout, Korean formatting).
+    Right: the converted 390×844 Korean mobile screen (성수 팝업 예약 확인).
+    Canvas: 1280×1100 CSS px → rendered at 2x = 2560×2200 PNG (examples/figma-to-kr-ui.png).
+    Independent design interpretation. Not affiliated with, endorsed by, or copied from any brand.
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      /* ── --kr-* tokens (mapped 1:1 from Figma Variables) ─────────── */
+      --kr-bg-canvas: #F2F4F6;
+      --kr-surface: #FFFFFF;
+      --kr-surface-soft: #F7F8FA;
+      --kr-ink-primary: #191F28;
+      --kr-ink-secondary: #4E5968;
+      --kr-ink-tertiary: #6B7684;
+      --kr-ink-disabled: #B0B8C1;
+      --kr-line: #E5E8EB;
+      --kr-accent: #3182F6;
+      --kr-accent-strong: #1B64DA;
+      --kr-accent-pressed: #1552B8;
+      --kr-accent-soft: #E8F3FF;
+      --kr-on-accent: #FFFFFF;
+      --kr-success: #00A56E;
+      --kr-danger: #F04452;
+
+      --kr-space-2: 8px;
+      --kr-space-3: 12px;
+      --kr-space-4: 16px;
+      --kr-space-5: 20px;
+      --kr-space-6: 24px;
+
+      --kr-radius-sm: 8px;
+      --kr-radius-md: 16px;
+      --kr-radius-lg: 24px;
+      --kr-radius-full: 9999px;
+
+      --kr-font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --kr-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
+        "Noto Sans Mono CJK KR", "Noto Sans CJK KR", monospace;
+      --kr-font-emoji: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
+
+      /* inspector surface (the "Figma" side of the board) */
+      --insp-bg: #161B22;
+      --insp-panel: rgba(255, 255, 255, 0.05);
+      --insp-line: rgba(255, 255, 255, 0.07);
+      --insp-ink: #F2F5F8;
+      --insp-ink-2: #B6C2D0;
+      --insp-ink-3: #8E9BAB;
+      --insp-blue: #8FC4FF;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      width: 1280px;
+      height: 1100px;
+      overflow: hidden;
+      background-color: #E9EDF1;
+      /* 8px layout grid — the grid every spacing value snaps to */
+      background-image:
+        linear-gradient(rgba(25, 31, 40, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 31, 40, 0.045) 1px, transparent 1px);
+      background-size: 8px 8px;
+      color: var(--kr-ink-primary);
+      font-family: var(--kr-font-sans);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .board {
+      width: 1280px;
+      height: 1100px;
+      padding: 48px 56px 56px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══ Header ══════════════════════════════════════════════════════ */
+    .board-head {
+      flex: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 2px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: var(--kr-font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--kr-ink-secondary);
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: 40px;
+      line-height: 46px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--kr-ink-primary);
+      white-space: nowrap;
+    }
+    .board-title .arrow-glyph {
+      display: inline-block;
+      margin: 0 2px;
+      color: var(--kr-accent);
+      transform: translateY(-1px);
+    }
+
+    .board-sub {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 21px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-secondary);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 440px;
+      padding-bottom: 4px;
+    }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px 7px 8px;
+      border-radius: var(--kr-radius-full);
+      background: #FFFFFF;
+      border: 1px solid #DCE3EA;
+      box-shadow: 0 1px 2px rgba(25, 31, 40, 0.04);
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #33404F;
+      white-space: nowrap;
+    }
+    .check-ic {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--kr-radius-full);
+      background: var(--kr-accent-soft);
+      color: var(--kr-accent-pressed);
+    }
+    .check-ic svg { width: 10px; height: 10px; display: block; }
+
+    /* ══ Main: inspector → arrow → phone ════════════════════════════ */
+    .board-main {
+      flex: 1;
+      min-height: 0;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 620px 1fr 416px;
+      align-items: stretch;
+    }
+
+    /* ── Figma inspector panel ─────────────────────────────────────── */
+    .inspector {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 28px 22px;
+      border-radius: 26px;
+      background: var(--insp-bg);
+      color: var(--insp-ink);
+      box-shadow: 0 28px 60px -28px rgba(25, 31, 40, 0.5);
+      overflow: hidden;
+    }
+
+    .insp-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #3B4754; }
+    .dots i:nth-child(1) { background: #F26B4E; }
+    .dots i:nth-child(2) { background: #F2B33D; }
+    .dots i:nth-child(3) { background: #3DAE6A; }
+    .insp-title {
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--insp-ink-2);
+    }
+    .insp-node {
+      margin-left: auto;
+      font-family: var(--kr-font-mono);
+      font-size: 11.5px;
+      line-height: 16px;
+      color: var(--insp-ink-3);
+    }
+
+    .frame-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--insp-panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .frame-name {
+      font-size: 21px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--insp-ink);
+    }
+    .frame-meta {
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--insp-ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .frame-tag {
+      flex: none;
+      font-family: var(--kr-font-mono);
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(49, 130, 246, 0.18);
+      color: var(--insp-blue);
+    }
+
+    .group { margin-top: 16px; }
+    .g-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      font-family: var(--kr-font-mono);
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      color: var(--insp-ink-3);
+    }
+    .g-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--insp-line);
+    }
+
+    /* variables → css custom properties */
+    .tok-list { display: grid; gap: 7px; }
+    .tok-row {
+      display: grid;
+      grid-template-columns: 16px 104px 66px 14px 1fr;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--kr-font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0;
+    }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .tok-figma { color: var(--insp-ink-2); }
+    .tok-hex { color: var(--insp-ink-3); }
+    .tok-arrow { color: var(--insp-ink-3); }
+    .tok-var { color: var(--insp-blue); font-weight: 500; }
+
+    /* typography sample */
+    .typo-sample {
+      font-size: 25px;
+      line-height: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--insp-ink);
+      text-wrap: balance;
+    }
+    .typo-spec {
+      margin-top: 4px;
+      font-family: var(--kr-font-mono);
+      font-size: 11.5px;
+      line-height: 18px;
+      color: var(--insp-ink-2);
+    }
+    .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--kr-font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--insp-panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--insp-ink-2);
+      white-space: nowrap;
+    }
+
+    /* layout stats */
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .stat {
+      padding: 11px 13px 12px;
+      border-radius: 13px;
+      background: var(--insp-panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stat-k {
+      font-family: var(--kr-font-mono);
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--insp-ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-v {
+      margin-top: 5px;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--insp-ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-v s { color: var(--insp-ink-3); font-weight: 600; text-decoration-color: #F26B4E; }
+
+    /* Korean formatting diff */
+    .fmt { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.32fr); row-gap: 7px; column-gap: 8px; align-items: center; }
+    .fmt-before {
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 500;
+      color: #7D8A9B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fmt-arrow { font-family: var(--kr-font-mono); font-size: 11px; color: var(--insp-ink-3); text-align: center; }
+    .fmt-after {
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--insp-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* generated css */
+    .css-card {
+      border-radius: 13px;
+      background: #0F141A;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 15px;
+      font-family: var(--kr-font-mono);
+      font-size: 11.5px;
+      line-height: 18px;
+      letter-spacing: 0;
+      color: var(--insp-ink-2);
+      overflow: hidden;
+    }
+    .css-line { white-space: pre; }
+    .css-line + .css-line { padding-left: 18px; }
+    .css-card .sel { color: var(--insp-blue); }
+    .css-card .prop { color: #D7C7FF; }
+    .css-card .val { color: var(--insp-ink); }
+
+    .insp-foot {
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--insp-line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--kr-font-mono);
+      font-size: 10.5px;
+      line-height: 15px;
+      color: var(--insp-ink-3);
+      white-space: nowrap;
+    }
+    .insp-foot b { color: var(--insp-ink-2); font-weight: 600; }
+
+    /* ── Middle arrow ──────────────────────────────────────────────── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .flow-label {
+      font-family: var(--kr-font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--kr-ink-secondary);
+      text-align: center;
+    }
+    .flow-arrow {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--kr-radius-full);
+      background: var(--kr-ink-primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -10px rgba(25, 31, 40, 0.55);
+    }
+    .flow-arrow svg { width: 20px; height: 20px; display: block; }
+
+    /* ══ Phone (390 × 844, rendered from the skill rules) ═══════════ */
+    .phone-wrap { display: grid; place-items: center; }
+
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 52px;
+      background: var(--kr-bg-canvas);
+      box-shadow: 0 0 0 11px #191F28, 0 0 0 13px #3B434D, 0 40px 80px -22px rgba(25, 31, 40, 0.45);
+    }
+
+    /* status bar — the island is an allowed absolute overlay */
+    .statusbar {
+      position: relative;
+      flex: none;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px 0 32px;
+    }
+    .statusbar .time {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+    .island {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 106px;
+      height: 30px;
+      border-radius: 20px;
+      background: #191F28;
+      transform: translateX(-50%);
+    }
+    .status-icons { display: inline-flex; align-items: center; gap: 6px; color: var(--kr-ink-primary); }
+    .status-icons svg { display: block; }
+
+    /* app bar */
+    .appbar {
+      flex: none;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--kr-ink-tertiary);
+      cursor: pointer;
+    }
+    .icon-btn svg { width: 24px; height: 24px; display: block; }
+    .icon-btn.back { color: var(--kr-ink-primary); }
+    .icon-btn.back svg { width: 26px; height: 26px; }
+
+    /* screen content */
+    .content {
+      flex: 1;
+      min-height: 0;
+      padding: 2px 20px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-title {
+      margin: 0 4px;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--kr-ink-primary);
+      text-wrap: balance;
+    }
+    .page-sub {
+      margin: 6px 4px 0;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-secondary);
+    }
+
+    .card {
+      background: var(--kr-surface);
+      border-radius: var(--kr-radius-lg);
+      box-shadow: none;
+    }
+
+    .ticket {
+      margin-top: 22px;
+      padding: 20px 24px 26px;
+    }
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .emoji-circle {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--kr-radius-full);
+      background: var(--kr-bg-canvas);
+      font-family: var(--kr-font-emoji);
+      font-size: 22px;
+      line-height: 1;
+    }
+    .ticket-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .ticket-title {
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-primary);
+      white-space: nowrap;
+    }
+    .ticket-meta {
+      margin-top: 1px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-tertiary);
+    }
+    .badge {
+      flex: none;
+      padding: 4px 10px;
+      border-radius: var(--kr-radius-full);
+      background: var(--kr-accent-soft);
+      color: var(--kr-accent-strong);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .divider { height: 1px; margin: 16px 0; background: var(--kr-line); border: 0; }
+
+    .rows { margin: 0; display: grid; gap: 11px; }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .row dt {
+      flex: none;
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-tertiary);
+    }
+    .row dd {
+      margin: 0;
+      text-align: right;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .price-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--kr-radius-md);
+      background: var(--kr-surface-soft);
+    }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .price-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-secondary);
+    }
+    .price-amount {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--kr-ink-primary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      white-space: nowrap;
+    }
+    .price-note {
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 19px 24px 21px;
+    }
+    .notice-title {
+      margin: 0;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--kr-ink-primary);
+    }
+    .notice-list {
+      margin: 9px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .notice-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--kr-ink-secondary);
+    }
+    .notice-list svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      color: var(--kr-accent);
+      display: block;
+    }
+
+    /* bottom dock — in flow, not absolute */
+    .dock {
+      flex: none;
+      margin-top: auto;
+      padding: 10px 20px 0;
+      background: var(--kr-bg-canvas);
+    }
+    .btn-primary {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: var(--kr-radius-md);
+      background: var(--kr-accent-strong);
+      color: var(--kr-on-accent);
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+    .btn-primary:active { background: var(--kr-accent-pressed); }
+    .btn-ghost {
+      width: 100%;
+      height: 44px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: var(--kr-radius-md);
+      background: transparent;
+      color: var(--kr-ink-secondary);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+    .home-indicator {
+      width: 134px;
+      height: 5px;
+      margin: 6px auto 8px;
+      border-radius: 3px;
+      background: var(--kr-ink-primary);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- Header -->
+    <header class="board-head">
+      <div>
+        <p class="eyebrow">KR-DESIGN-SKILLS · CORE SKILL 04</p>
+        <h1 class="board-title">Figma <span class="arrow-glyph">→</span> 한국형 UI</h1>
+        <p class="board-sub">Figma MCP 프레임을 Auto Layout · Pretendard · 4/8px 그리드 기반 프로덕션 UI로 변환</p>
+      </div>
+      <div class="checks" aria-label="검증 체크리스트">
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>390px · 가로 스크롤 0</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>Pretendard 로드</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>WCAG AA 4.6:1</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>absolute 0개</span>
+      </div>
+    </header>
+
+    <main class="board-main">
+      <!-- Left: Figma inspector spec -->
+      <section class="inspector" aria-label="Figma 프레임 스펙">
+        <div class="insp-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="insp-title">Figma Inspector</span>
+          <span class="insp-node">node 12:482</span>
+        </div>
+
+        <div class="frame-row">
+          <div>
+            <div class="frame-name">성수 팝업 예약 확인</div>
+            <div class="frame-meta">Frame · 390 × 844 · Auto Layout ↓ · gap 12</div>
+          </div>
+          <span class="frame-tag">MCP</span>
+        </div>
+
+        <section class="group">
+          <h2 class="g-label">VARIABLES → CSS CUSTOM PROPERTIES</h2>
+          <div class="tok-list">
+            <div class="tok-row">
+              <span class="swatch" style="background:#F2F4F6"></span>
+              <span class="tok-figma">bg/canvas</span>
+              <span class="tok-hex">#F2F4F6</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-bg-canvas</span>
+            </div>
+            <div class="tok-row">
+              <span class="swatch" style="background:#FFFFFF"></span>
+              <span class="tok-figma">surface/card</span>
+              <span class="tok-hex">#FFFFFF</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-surface</span>
+            </div>
+            <div class="tok-row">
+              <span class="swatch" style="background:#191F28"></span>
+              <span class="tok-figma">ink/primary</span>
+              <span class="tok-hex">#191F28</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-ink-primary</span>
+            </div>
+            <div class="tok-row">
+              <span class="swatch" style="background:#3182F6"></span>
+              <span class="tok-figma">accent/primary</span>
+              <span class="tok-hex">#3182F6</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-accent</span>
+            </div>
+            <div class="tok-row">
+              <span class="swatch" style="background:#1B64DA"></span>
+              <span class="tok-figma">accent/strong</span>
+              <span class="tok-hex">#1B64DA</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-accent-strong</span>
+            </div>
+            <div class="tok-row">
+              <span class="swatch" style="background:#E5E8EB"></span>
+              <span class="tok-figma">line/divider</span>
+              <span class="tok-hex">#E5E8EB</span>
+              <span class="tok-arrow">→</span>
+              <span class="tok-var">--kr-line</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="g-label">TYPOGRAPHY</h2>
+          <div class="typo-sample">예약이 확정됐어요</div>
+          <div class="typo-spec">Pretendard 700 · 24 / 32 · -0.03em</div>
+          <div class="tags">
+            <span class="tag">word-break: keep-all</span>
+            <span class="tag">tabular-nums</span>
+            <span class="tag">text-wrap: balance</span>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="g-label">LAYOUT</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-k">position: absolute</div>
+              <div class="stat-v"><s>14</s> → 0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">Auto Layout</div>
+              <div class="stat-v">flex / grid</div>
+            </div>
+            <div class="stat">
+              <div class="stat-k">spacing</div>
+              <div class="stat-v">4 / 8px grid</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="g-label">KOREAN FORMATTING</h2>
+          <div class="fmt">
+            <span class="fmt-before">₩1,234,000</span>
+            <span class="fmt-arrow">→</span>
+            <span class="fmt-after">1,234,000원</span>
+            <span class="fmt-before">2026-12-20</span>
+            <span class="fmt-arrow">→</span>
+            <span class="fmt-after">12월 20일 (일)</span>
+            <span class="fmt-before">01012345678</span>
+            <span class="fmt-arrow">→</span>
+            <span class="fmt-after">010-4821-7350</span>
+            <span class="fmt-before">No reservations</span>
+            <span class="fmt-arrow">→</span>
+            <span class="fmt-after">아직 예약 내역이 없어요</span>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="g-label">GENERATED CSS</h2>
+          <div class="css-card"><div class="css-line"><span class="sel">:root</span> { <span class="prop">--kr-font-sans</span>: <span class="val">"Pretendard Variable", Pretendard, …</span>; }</div><div class="css-line"><span class="sel">body</span>  { <span class="prop">word-break</span>: <span class="val">keep-all</span>; <span class="prop">font-variant-numeric</span>: <span class="val">tabular-nums</span>; }</div><div class="css-line"><span class="sel">.title</span> { <span class="prop">font-size</span>: <span class="val">24px</span>; <span class="prop">line-height</span>: <span class="val">32px</span>; <span class="prop">letter-spacing</span>: <span class="val">-0.03em</span>; }</div></div>
+        </section>
+
+        <div class="insp-foot">
+          <span>out → <b>tokens.css</b> · <b>screen.html</b></span>
+          <span>lang="ko" · <b>44px</b> touch</span>
+        </div>
+      </section>
+
+      <!-- Middle: transform arrow -->
+      <div class="flow" aria-hidden="true">
+        <span class="flow-label">FIGMA<br />MCP · JSON</span>
+        <span class="flow-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14.5"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+        <span class="flow-label">CLEAN<br />KR UI</span>
+      </div>
+
+      <!-- Right: converted Korean mobile screen -->
+      <div class="phone-wrap">
+        <div class="phone" role="application" aria-label="성수 팝업 예약 확인">
+          <!-- Status bar -->
+          <div class="statusbar">
+            <span class="time">9:41</span>
+            <span class="island" aria-hidden="true"></span>
+            <span class="status-icons" aria-hidden="true">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+                <rect x="0" y="7.5" width="3" height="4.5" rx="1"/>
+                <rect x="4.6" y="5.5" width="3" height="6.5" rx="1"/>
+                <rect x="9.2" y="3" width="3" height="9" rx="1"/>
+                <rect x="13.8" y="0.5" width="3" height="11.5" rx="1"/>
+              </svg>
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path d="M1.2 4.1a10.4 10.4 0 0 1 14.6 0"/>
+                <path d="M3.8 6.9a6.7 6.7 0 0 1 9.4 0"/>
+                <path d="M6.4 9.6a2.9 2.9 0 0 1 4.2 0"/>
+                <circle cx="8.5" cy="11.1" r="0.9" fill="currentColor" stroke="none"/>
+              </svg>
+              <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+                <rect x="0.8" y="0.8" width="22.4" height="11.4" rx="3.4" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
+                <rect x="2.6" y="2.6" width="17.2" height="7.8" rx="1.9" fill="currentColor"/>
+                <path d="M24.9 4.4v4.2c.9-.3 1.4-.9 1.4-2.1s-.5-1.8-1.4-2.1z" fill="currentColor" opacity="0.45"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- App bar -->
+          <header class="appbar">
+            <button class="icon-btn back" type="button" aria-label="뒤로">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 5.5 8 12l6.5 6.5"/>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="공유">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 14V4.5"/>
+                <path d="m8 8 4-3.5L16 8"/>
+                <path d="M5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6"/>
+              </svg>
+            </button>
+          </header>
+
+          <main class="content">
+            <h1 class="page-title">예약이 확정됐어요</h1>
+            <p class="page-sub">12월 20일 (일) 오후 2:00 · 성수 팝업 〈종이정원〉</p>
+
+            <article class="card ticket">
+              <div class="ticket-head">
+                <span class="emoji-circle" aria-hidden="true">🎟️</span>
+                <div class="ticket-titles">
+                  <div class="ticket-title">성수 팝업 〈종이정원〉</div>
+                  <div class="ticket-meta">1인 입장 · 60분 체험</div>
+                </div>
+                <span class="badge">확정</span>
+              </div>
+
+              <hr class="divider" />
+
+              <dl class="rows">
+                <div class="row">
+                  <dt>일시</dt>
+                  <dd>12월 20일 (일) 오후 2:00</dd>
+                </div>
+                <div class="row">
+                  <dt>장소</dt>
+                  <dd>서울 성동구 연무장길 12</dd>
+                </div>
+                <div class="row">
+                  <dt>예약자</dt>
+                  <dd>김하늘 · 010-4821-7350</dd>
+                </div>
+                <div class="row">
+                  <dt>예약 번호</dt>
+                  <dd>12-4820-7350</dd>
+                </div>
+              </dl>
+
+              <div class="price-box">
+                <div class="price-row">
+                  <span class="price-label">총 결제 금액</span>
+                  <span class="price-amount">24,000원</span>
+                </div>
+                <div class="price-note">예약금 5,000원 · 현장 결제 19,000원</div>
+              </div>
+            </article>
+
+            <section class="card notice">
+              <h2 class="notice-title">방문 전 확인해 주세요</h2>
+              <ul class="notice-list">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6"/></svg>
+                  <span>입장 10분 전까지 도착해 주세요</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6"/></svg>
+                  <span>현장 결제는 카드만 가능해요</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6"/></svg>
+                  <span>대중교통을 이용해 주세요</span>
+                </li>
+              </ul>
+            </section>
+          </main>
+
+          <footer class="dock">
+            <button class="btn-primary" type="button">현장에서 QR 보여주기</button>
+            <button class="btn-ghost" type="button">예약 변경하기</button>
+            <div class="home-indicator" aria-hidden="true"></div>
+          </footer>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
