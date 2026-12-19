@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>editorial-card-news — 02 / 07</title>
+  <!--
+    Demo preview for skills/editorial-card-news/SKILL.md
+    1080 × 1350 px (4:5) · Checklist archetype · neutral editorial palette (teal + amber, no political red/blue)
+    Preview at 1080×1350.
+  -->
+  <style>
+    :root {
+      --paper: #F5F2EA;
+      --paper-alt: #EBE6DA;
+      --card: #FFFFFF;
+      --ink: #141414;
+      --ink-2: #45443F;
+      --muted: #7C786E;
+      --hairline: #D8D2C4;
+      --accent-teal: #0E6B63;
+      --accent-amber: #B86E12;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      padding: 96px 88px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* top 96–136px: kicker inside the calm 160px crop-safe area */
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0;
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent-amber);
+      flex: none;
+    }
+
+    h1 {
+      margin: 48px 0 0;
+      font-size: 112px;
+      line-height: 128px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    h1 .amber {
+      color: var(--accent-amber);
+      border-bottom: 10px solid var(--accent-amber);
+      padding-bottom: 2px;
+    }
+
+    .deck {
+      margin: 32px 0 0;
+      font-size: 42px;
+      line-height: 60px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .checklist {
+      margin: 64px 0 0;
+      padding: 46px 48px;
+      list-style: none;
+      display: grid;
+      gap: 22px;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      font-size: 40px;
+      line-height: 58px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .checklist .check {
+      flex: none;
+      width: 46px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-teal);
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 58px;
+    }
+
+    .checklist .idx {
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spacer { flex: 1; }
+
+    .save-hint {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 28px;
+      font-size: 36px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--accent-teal);
+    }
+
+    .save-hint .arrow {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 3px solid var(--accent-teal);
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .footer .page {
+      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <article class="slide" aria-label="성수 팝업 3곳, 이번 주말 무료">
+    <p class="kicker">무료 팝업 · 12월</p>
+
+    <h1>성수 팝업 <span class="amber">3곳</span><br>이번 주말 무료</h1>
+
+    <p class="deck">줄 서지 않는 시간대까지 정리했어요.</p>
+
+    <ul class="checklist">
+      <li><span class="check" aria-hidden="true">✓</span><span><span class="idx">①</span> 토요일 11시 이전 입장</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><span class="idx">②</span> 현장 굿즈는 1인 1개</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><span class="idx">③</span> 성수역 3번 출구 도보 5분</span></li>
+    </ul>
+
+    <div class="spacer"></div>
+
+    <p class="save-hint">저장해 두고 주말에 보세요 <span class="arrow" aria-hidden="true">→</span></p>
+
+    <footer class="footer">
+      <span>출처 · 주최 공식 계정</span>
+      <span class="page">02 / 07</span>
+    </footer>
+  </article>
+</body>
+</html>

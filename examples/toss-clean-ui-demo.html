@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>toss-clean-ui — 이번 달 소비</title>
+  <!--
+    Demo preview for skills/toss-clean-ui/DESIGN.md
+    Independent design interpretation. Not affiliated with, endorsed by, or copied from Toss.
+    Preview at 540×675 (2x → 1080×1350 PNG).
+  -->
+  <style>
+    :root {
+      --color-primary: #3182F6;
+      --color-primary-pressed: #1B64DA;
+      --color-primary-soft: #E8F3FF;
+      --color-on-primary: #FFFFFF;
+      --color-ink: #191F28;
+      --color-ink-secondary: #4E5968;
+      --color-ink-tertiary: #6B7684;
+      --color-ink-disabled: #B0B8C1;
+      --color-canvas: #FFFFFF;
+      --color-surface: #F9FAFB;
+      --color-surface-strong: #F2F4F6;
+      --color-border: #E5E8EB;
+      --color-border-strong: #D1D6DB;
+      --color-success: #00B87C;
+      --color-warning: #FF9500;
+      --color-danger: #F04452;
+
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: var(--color-surface-strong);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* 480px app column, centered on a cool grey stage — no shadow, hairline only */
+    .app {
+      width: 480px;
+      height: 643px;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-canvas);
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .topbar {
+      flex: none;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .icon-btn svg { width: 24px; height: 24px; display: block; }
+
+    .screen {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 2px 20px 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .card {
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .label {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--color-ink-tertiary);
+    }
+
+    .badge {
+      flex: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--color-primary-soft);
+      color: var(--color-primary);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount {
+      margin: 8px 0 0;
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .delta {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: -0.01em;
+      color: var(--color-success);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-foot {
+      margin-top: 8px;
+      padding-top: 4px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .text-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 44px;
+      margin-right: -6px;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: var(--color-ink-secondary);
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+
+    .text-btn svg { width: 18px; height: 18px; display: block; }
+
+    .section-label {
+      margin: 20px 4px 8px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--color-ink-tertiary);
+    }
+
+    .list-card {
+      padding: 6px 0;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+    }
+
+    .list { margin: 0; padding: 0; list-style: none; }
+
+    .list li + li { border-top: 1px solid var(--color-border); }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      column-gap: 12px;
+      min-height: 56px;
+      padding: 13px 20px 12px;
+    }
+
+    .row-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+    }
+
+    .row-value {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-share {
+      margin-left: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--color-ink-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      grid-column: 1 / -1;
+      margin-top: 10px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--color-border);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--color-primary);
+    }
+
+    .bar.muted > span { background: var(--color-ink-tertiary); }
+    .bar.soft > span { background: var(--color-border-strong); }
+
+    .cta-bar {
+      flex: none;
+      padding: 12px 20px 16px;
+      background: var(--color-canvas);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .btn-primary:active { background: var(--color-primary-pressed); }
+
+    .icon-btn:focus-visible,
+    .text-btn:focus-visible,
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* Phone viewport: let the app fill the screen */
+    @media (max-width: 512px) {
+      body { padding: 0; display: block; background: var(--color-canvas); }
+      .app {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="이번 달 소비">
+    <header class="topbar">
+      <button class="icon-btn" type="button" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.95 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.95a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.05 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.13.37.4.68.76.87.22.12.47.18.72.18H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>
+      </button>
+    </header>
+
+    <div class="screen">
+      <h1 class="page-title">이번 달 소비</h1>
+
+      <section class="card" aria-label="이번 달 카드값 요약">
+        <div class="card-head">
+          <span class="label">이번 달 카드값</span>
+          <span class="badge">12월</span>
+        </div>
+        <p class="amount">₩1,234,000</p>
+        <p class="delta">지난달보다 ₩120,000 적게 썼어요</p>
+        <div class="card-foot">
+          <a class="text-btn" href="#detail">
+            상세
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <p class="section-label" id="categories">카테고리</p>
+
+      <section class="list-card" aria-labelledby="categories">
+        <ul class="list">
+          <li>
+            <div class="row">
+              <span class="row-title">식비 <span class="row-share">39%</span></span>
+              <span class="row-value">₩482,000</span>
+              <div class="bar" aria-hidden="true"><span style="width: 39%"></span></div>
+            </div>
+          </li>
+          <li>
+            <div class="row">
+              <span class="row-title">쇼핑 <span class="row-share">26%</span></span>
+              <span class="row-value">₩318,000</span>
+              <div class="bar muted" aria-hidden="true"><span style="width: 26%"></span></div>
+            </div>
+          </li>
+          <li>
+            <div class="row">
+              <span class="row-title">교통 <span class="row-share">13%</span></span>
+              <span class="row-value">₩156,000</span>
+              <div class="bar soft" aria-hidden="true"><span style="width: 13%"></span></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="cta-bar">
+      <button class="btn-primary" type="button">내역 확인하기</button>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,14 +1,16 @@
-# kr-design-skills
-
-**Codex · Claude Code · Cursor · ChatGPT를 위한 한국형 `DESIGN.md` 디자인 시스템 & AI 디자인 엔지니어링 스킬 모음**
-
-[![MIT License](https://img.shields.io/badge/license-MIT-171512?style=flat)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-C4502A?style=flat)](../../issues/new/choose)
-[![Skills](https://img.shields.io/badge/skills-3-3182F6?style=flat)](#포함된-스킬--디자인-시스템)
-
 [English](README.md) · **한국어**
 
----
+<h1 align="center">kr-design-skills</h1>
+
+<p align="center">
+  <strong>Codex · Claude Code · Cursor · ChatGPT를 위한 한국형 <code>DESIGN.md</code> 디자인 시스템 &amp; AI 디자인 엔지니어링 스킬 모음</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Skills%20Count-3-3182F6?style=flat" alt="Skills Count: 3" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
+  <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
+</p>
 
 해외 AI 디자인 자료는 대부분 서구권 SaaS 감성에 맞춰져 있습니다. 한국 제품 UI는 결이
 다릅니다. 프리텐다드 기반의 타이포그래피, `word-break: keep-all` 한글 줄바꿈,
@@ -19,8 +21,38 @@
 프로젝트에 파일 하나만 넣으면 코딩 에이전트가 흔한 보라색 그라데이션 템플릿 대신
 한국형 UI를 처음부터 제대로 만듭니다.
 
+```sh
+npx skills add pyojeonglim/kr-design-skills
+```
+
+명령 한 줄로 이 저장소의 모든 스킬을 코딩 에이전트에 설치합니다. 파일을 직접 복사하고
+싶다면 [빠른 시작](#빠른-시작)을 보세요.
+
+<p align="center">
+  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui 미리보기: ₩1,234,000을 고정폭 숫자로 보여 주는 한국형 핀테크 소비 화면과 52px 파란 버튼" /></a>
+  <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing 미리보기: 따뜻한 종이빛 바탕에 큰 검정 한글 디스플레이 타이포, 잉크색 포스터, 헤어라인 정보 바가 있는 팝업 랜딩페이지" /></a>
+  <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 카드뉴스 슬라이드. 청록 체크 표시와 앰버 강조 한 곳" /></a>
+</p>
+
+<p align="center"><sub>세 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
+
+---
+
+## `AGENTS.md` vs `DESIGN.md` vs `SKILL.md`
+
+| 파일 | 누가 읽나 | 무엇을 정의하나 | 이 저장소에서는 |
+|---|---|---|---|
+| `AGENTS.md` | 코딩 에이전트 | 프로젝트를 **어떻게 만드는지** — 명령, 구조, 저장소 규칙 | 이미 프로젝트에 있는 것을 씁니다 |
+| `DESIGN.md` | 디자인 에이전트 | 프로젝트가 **어떻게 보여야 하는지** — 토큰, 타입 스케일, 간격, 컴포넌트, 해도 되는 것/안 되는 것 | `toss-clean-ui`, `seongsu-pop-landing` |
+| `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news` |
+
+셋은 경쟁하지 않습니다. `AGENTS.md`가 코드베이스가 돌아가는 방식을 알려 주고,
+`DESIGN.md`가 화면이 어떻게 보여야 하는지 알려 주며, `SKILL.md`는 파일 하나만으로 부족할 때
+작업 흐름 전체를 묶어 줍니다. 이 저장소의 모든 파일은 순수 마크다운입니다 — 피그마 내보내기도,
+JSON 스키마도 없습니다.
+
 - **`DESIGN.md`** — 에이전트가 읽는 마크다운 디자인 시스템. 컬러·타입 스케일·간격·컴포넌트·
-  해도 되는 것/안 되는 것까지 담은 순수 텍스트. 피그마 내보내기나 JSON 스키마가 필요 없습니다.
+  해도 되는 것/안 되는 것까지 담았습니다.
 - **`SKILL.md`** — 입력 → 규칙 → 결과물 형식 → 체크리스트로 이어지는 반복 가능한 에이전트 스킬.
 
 전부 MIT 라이선스입니다. 복사하고, 고치고, 바로 쓰세요.
@@ -50,7 +82,13 @@ DESIGN.md를 읽고 모바일 중심 소비 요약 페이지를 만들어줘.
 
 ### 방법 B — `SKILL.md` 에이전트 스킬로 쓰기
 
-스킬 폴더를 에이전트의 skills 디렉터리에 복사합니다.
+스킬 CLI로 한 번에 설치합니다.
+
+```bash
+npx skills add pyojeonglim/kr-design-skills
+```
+
+또는 스킬 폴더를 에이전트의 skills 디렉터리에 직접 복사합니다.
 
 ```bash
 git clone https://github.com/pyojeonglim/kr-design-skills.git
@@ -77,15 +115,18 @@ git clone https://github.com/pyojeonglim/kr-design-skills.git
 cd kr-design-skills
 ```
 
+[`examples/`](examples/) 폴더의 HTML 파일을 브라우저로 열면 각 시스템이 실제로 렌더링된 결과를
+바로 볼 수 있습니다.
+
 ---
 
 ## 포함된 스킬 & 디자인 시스템
 
 | 스킬 | 종류 | 이럴 때 | 들어 있는 것 | 파일 |
 |---|---|---|---|---|
-| **`toss-clean-ui`** | `DESIGN.md` | 한국형 핀테크 앱, 금액·데이터 화면, 깔끔한 제품 UI | 흰 캔버스, 쿨그레이 표면 단계, 단일 파랑 포인트(`#3182F6`), 프리텐다드 스케일, 8px 그리드, 군더더기 없는 카드 규칙, 52px 모바일 CTA, CSS 토큰 | [`skills/toss-clean-ui/DESIGN.md`](skills/toss-clean-ui/DESIGN.md) |
-| **`editorial-card-news`** | `SKILL.md` | 인스타·소셜 카드뉴스, 4:5 정보 슬라이드 | 1080×1350 결과물 규격, 슬라이드당 한 메시지 규칙, 정치색 빨강·파랑을 피한 중립 에디토리얼 팔레트, 체크리스트·표 레이아웃, 한국어 카피 규칙, HTML 시작 템플릿, 배포 전 체크리스트 | [`skills/editorial-card-news/SKILL.md`](skills/editorial-card-news/SKILL.md) |
-| **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`skills/seongsu-pop-landing/DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) |
+| **`toss-clean-ui`** | `DESIGN.md` | 한국형 핀테크 앱, 금액·데이터 화면, 깔끔한 제품 UI | 흰 캔버스, 쿨그레이 표면 단계, 단일 파랑 포인트(`#3182F6`), 프리텐다드 스케일, 8px 그리드, 군더더기 없는 카드 규칙, 52px 모바일 CTA, CSS 토큰 | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [미리보기](examples/toss-clean-ui.png) |
+| **`editorial-card-news`** | `SKILL.md` | 인스타·소셜 카드뉴스, 4:5 정보 슬라이드 | 1080×1350 결과물 규격, 슬라이드당 한 메시지 규칙, 정치색 빨강·파랑을 피한 중립 에디토리얼 팔레트, 체크리스트·표 레이아웃, 한국어 카피 규칙, HTML 시작 템플릿, 배포 전 체크리스트 | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [미리보기](examples/editorial-card-news.png) |
+| **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [미리보기](examples/seongsu-pop-landing.png) |
 
 ### 어떤 걸 골라야 할까요?
 
@@ -105,6 +146,13 @@ kr-design-skills/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── skill-proposal.md
+├── examples/
+│   ├── toss-clean-ui-demo.html
+│   ├── toss-clean-ui.png
+│   ├── seongsu-pop-landing-demo.html
+│   ├── seongsu-pop-landing.png
+│   ├── editorial-card-news-demo.html
+│   └── editorial-card-news.png
 └── skills/
     ├── toss-clean-ui/
     │   └── DESIGN.md

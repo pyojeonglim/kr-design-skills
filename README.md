@@ -1,14 +1,16 @@
-# kr-design-skills
-
-**Korean-inspired `DESIGN.md` systems & AI Design Engineering skills for Codex, Claude Code, Cursor, and ChatGPT.**
-
-[![MIT License](https://img.shields.io/badge/license-MIT-171512?style=flat)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-C4502A?style=flat)](../../issues/new/choose)
-[![Skills](https://img.shields.io/badge/skills-3-3182F6?style=flat)](#included-skills--design-systems)
-
 **English** · [한국어](README.ko.md)
 
----
+<h1 align="center">kr-design-skills</h1>
+
+<p align="center">
+  <strong>Korean-inspired <code>DESIGN.md</code> systems &amp; AI Design Engineering skills for Codex, Claude Code, Cursor, and ChatGPT.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Skills%20Count-3-3182F6?style=flat" alt="Skills Count: 3" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
+  <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
+</p>
 
 Most AI design resources are written for Western SaaS aesthetics. Korean product UI has its own
 grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks, `₩1,234,000`
@@ -19,8 +21,37 @@ pop-up pages that convert from a phone.
 drop into a project so your coding agent builds Korean-feeling UI on the first try instead of a
 generic purple-gradient template.
 
+```sh
+npx skills add pyojeonglim/kr-design-skills
+```
+
+One command installs every skill in this repo into your coding agent. Prefer copying files by
+hand? See [Quick Start](#quick-start).
+
+<p align="center">
+  <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Korean fintech spending screen showing ₩1,234,000 in tabular numerals with a 52px blue button" /></a>
+  <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
+  <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
+</p>
+
+<p align="center"><sub>Each preview is rendered straight from the rules in its skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
+
+---
+
+## `AGENTS.md` vs `DESIGN.md` vs `SKILL.md`
+
+| File | Who reads it | What it defines | In this repo |
+|---|---|---|---|
+| `AGENTS.md` | Coding agents | **How to build** the project — commands, architecture, repo conventions | You already bring your own |
+| `DESIGN.md` | Design agents | **How the project should look and feel** — tokens, type scale, spacing, components, do's and don'ts | `toss-clean-ui`, `seongsu-pop-landing` |
+| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news` |
+
+They don't compete. `AGENTS.md` tells the agent how the codebase works; `DESIGN.md` tells it what
+the screen should look like; `SKILL.md` packages the whole workflow when one design file is not
+enough. Every file here is plain Markdown — no Figma export, no JSON schema.
+
 - **`DESIGN.md`** — a plain Markdown design system the agent reads: tokens, type scale, spacing,
-  components, do's and don'ts. No Figma export, no JSON schema.
+  components, do's and don'ts.
 - **`SKILL.md`** — a repeatable agent workflow (input → rules → output contract → checklist).
 
 Everything is MIT licensed. Copy, edit, ship.
@@ -52,7 +83,13 @@ that can read Markdown from your repo.
 
 ### Option B — Use a `SKILL.md` agent skill
 
-Copy the skill folder into your agent's skills directory:
+Install everything with the skills CLI:
+
+```bash
+npx skills add pyojeonglim/kr-design-skills
+```
+
+Or copy the skill folder into your agent's skills directory by hand:
 
 ```bash
 git clone https://github.com/pyojeonglim/kr-design-skills.git
@@ -80,15 +117,17 @@ git clone https://github.com/pyojeonglim/kr-design-skills.git
 cd kr-design-skills
 ```
 
+Open any file in [`examples/`](examples/) in a browser to see the system rendered live.
+
 ---
 
 ## Included Skills & Design Systems
 
 | Skill | Type | Best for | What you get | File |
 |---|---|---|---|---|
-| **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | White canvas, cool grey surface steps, one crisp blue accent (`#3182F6`), Pretendard scale, 8px grid, zero-clutter card rules, 52px mobile CTA, CSS tokens | [`skills/toss-clean-ui/DESIGN.md`](skills/toss-clean-ui/DESIGN.md) |
-| **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`skills/editorial-card-news/SKILL.md`](skills/editorial-card-news/SKILL.md) |
-| **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`skills/seongsu-pop-landing/DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) |
+| **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | White canvas, cool grey surface steps, one crisp blue accent (`#3182F6`), Pretendard scale, 8px grid, zero-clutter card rules, 52px mobile CTA, CSS tokens | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [preview](examples/toss-clean-ui.png) |
+| **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [preview](examples/editorial-card-news.png) |
+| **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
 
 ### Which one should I pick?
 
@@ -98,7 +137,7 @@ cd kr-design-skills
 
 ---
 
-## What's inside each file
+## What's inside
 
 ```text
 kr-design-skills/
@@ -108,6 +147,13 @@ kr-design-skills/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       └── skill-proposal.md
+├── examples/
+│   ├── toss-clean-ui-demo.html
+│   ├── toss-clean-ui.png
+│   ├── seongsu-pop-landing-demo.html
+│   ├── seongsu-pop-landing.png
+│   ├── editorial-card-news-demo.html
+│   └── editorial-card-news.png
 └── skills/
     ├── toss-clean-ui/
     │   └── DESIGN.md
