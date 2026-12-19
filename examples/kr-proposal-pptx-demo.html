@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kr-proposal-pptx — 한국형 제안서 · 발표 PPT</title>
+  <!--
+    Reference demo for skills/kr-proposal-pptx/SKILL.md
+    Three 16:9 slides (1280 × 720 CSS px each) on one preview board:
+      01  표지 + 한 장 요약 (cover + executive summary, dark navy #0F172A, emerald accent)
+      02  3단 전략 비교 카드 + 카드별 KPI (action title → callout bar → 3-up cards → footer)
+      03  KPI 숫자 박스 4개 + 도입 전/후 비교 표 (action title → callout bar → KPI boxes → table → footer)
+    Board: 1440 × 2476 CSS px → rendered at 2x = 2880 × 4952 PNG (examples/kr-proposal-pptx.png).
+    Fictional sample company and figures (대성정밀 / 루프웍스). Independent design interpretation.
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      /* ── --pp-* tokens (skills/kr-proposal-pptx/SKILL.md §4) ─────────── */
+      --pp-ink-900: #0F172A;   /* action titles, cover bg, table header */
+      --pp-ink-800: #1E293B;   /* headings, dark surfaces */
+      --pp-ink-700: #334155;   /* strong body */
+      --pp-ink-600: #475569;   /* body, secondary labels */
+      --pp-ink-500: #64748B;   /* captions, sources, page numbers */
+      --pp-line: #E2E8F0;      /* hairlines, card borders, table rules */
+      --pp-surface: #FFFFFF;   /* slide background */
+      --pp-canvas: #F8FAFC;    /* KPI boxes, alt surfaces */
+      --pp-accent: #0D9488;    /* emerald: graphics, highlights (3.74:1 on white) */
+      --pp-accent-strong: #0F766E; /* white text on accent fill, small accent text (5.47:1) */
+      --pp-accent-soft: #F0FDFA;   /* callout bar, highlighted column */
+      --pp-accent-tint: #CCFBF1;   /* chips, badges */
+      --pp-on-accent: #FFFFFF;
+      --pp-negative: #B91C1C;  /* reserved for real negative deltas, always labelled */
+      --pp-cover-ink: #F8FAFC;
+      --pp-cover-ink-2: #CBD5E1;
+      --pp-cover-muted: #94A3B8;
+      --pp-cover-accent: #5EEAD4; /* teal-300 on #0F172A — 12.07:1 */
+
+      --pp-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --pp-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      width: 1440px;
+      background: #E8EDF3;
+      color: var(--pp-ink-900);
+      font-family: var(--pp-font);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ══ Preview board (not part of the slides) ═══════════════════════ */
+    .board {
+      width: 1440px;
+      padding: 48px 80px 52px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .board-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: var(--pp-font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--pp-ink-600);
+    }
+
+    .board-title {
+      margin: 0;
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--pp-ink-900);
+    }
+    .board-title .dot { color: var(--pp-accent); }
+
+    .board-sub {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 21px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--pp-ink-600);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 480px;
+      padding-bottom: 4px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #DCE3EA;
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #33404F;
+      white-space: nowrap;
+    }
+    .check-ic {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: var(--pp-accent-soft);
+      color: var(--pp-accent-strong);
+    }
+    .check-ic svg { width: 10px; height: 10px; display: block; }
+
+    .deck-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .deck-item { display: flex; flex-direction: column; gap: 10px; }
+
+    .deck-cap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 2px;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--pp-ink-600);
+    }
+    .deck-cap b {
+      display: inline-block;
+      margin-right: 8px;
+      font-family: var(--pp-font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pp-accent-strong);
+    }
+    .deck-cap .meta {
+      font-family: var(--pp-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--pp-ink-500);
+    }
+
+    .board-foot {
+      margin: 28px 0 0;
+      font-size: 12.5px;
+      line-height: 19px;
+      font-weight: 500;
+      color: var(--pp-ink-500);
+    }
+
+    /* ══ Slide shell: exact 1280 × 720 (16:9) ════════════════════════ */
+    .slide {
+      position: relative;
+      flex: none;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--pp-surface);
+      color: var(--pp-ink-900);
+      font-family: var(--pp-font);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: -0.01em;
+      box-shadow: 0 24px 56px -24px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ══ Shared content-slide frame (slides 02–03) ═══════════════════ */
+    .slide-inner {
+      position: absolute;
+      inset: 0;
+      padding: 44px 64px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s-head { flex: none; }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 20px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pp-accent-strong);
+    }
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--pp-accent);
+      flex: none;
+    }
+    .head-tag {
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--pp-ink-500);
+    }
+
+    /* Action title: one conclusion sentence, 28pt = 37px, 1 line */
+    .action-title {
+      margin: 12px 0 0;
+      font-size: 37px;
+      line-height: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--pp-ink-900);
+      white-space: nowrap;
+    }
+
+    /* Key-message callout bar */
+    .callout {
+      flex: none;
+      margin-top: 18px;
+      min-height: 64px;
+      padding: 13px 24px 13px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--pp-accent-soft);
+      border-left: 4px solid var(--pp-accent);
+      border-radius: 0 10px 10px 0;
+    }
+    .callout-label {
+      flex: none;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #99F6E4;
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pp-accent-strong);
+      white-space: nowrap;
+    }
+    .callout-text {
+      margin: 0;
+      font-size: 20px;
+      line-height: 29px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--pp-ink-900);
+    }
+
+    /* Footer: source left · page number right */
+    .s-foot {
+      flex: none;
+      margin-top: auto;
+      padding-top: 13px;
+      border-top: 1px solid var(--pp-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--pp-ink-500);
+    }
+    .s-foot .page {
+      flex: none;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--pp-ink-600);
+    }
+
+    /* ══ Slide 01 · Cover + one-page summary ═════════════════════════ */
+    .cover {
+      background-color: var(--pp-ink-900);
+      background-image:
+        radial-gradient(620px 420px at 92% 4%, rgba(13, 148, 136, 0.30), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: auto, 64px 64px, 64px 64px;
+      background-position: 0 0, 0 0, 0 0;
+      color: var(--pp-cover-ink);
+    }
+    .cover-inner {
+      position: absolute;
+      inset: 0;
+      padding: 40px 64px 34px;
+      display: flex;
+      flex-direction: column;
+    }
+    .cover-top {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--pp-cover-ink);
+    }
+    .brand-mark {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      flex: none;
+    }
+    .brand-mark i {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: block;
+    }
+    .brand-mark i:first-child { left: 0; top: 0; background: var(--pp-cover-accent); }
+    .brand-mark i:last-child { right: 0; bottom: 0; border: 1.5px solid rgba(255, 255, 255, 0.55); }
+    .cover-doc {
+      font-family: var(--pp-font-mono);
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--pp-cover-muted);
+      text-transform: uppercase;
+    }
+
+    .cover-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 8px 0 6px;
+    }
+    .cover-left { min-width: 0; width: 704px; }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--pp-cover-accent);
+    }
+    .cover-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--pp-cover-accent);
+      flex: none;
+    }
+    .cover-title {
+      margin: 22px 0 0;
+      font-size: 62px;
+      line-height: 78px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--pp-cover-ink);
+    }
+    .cover-title .num { color: var(--pp-cover-accent); }
+    .cover-deck {
+      margin: 20px 0 0;
+      font-size: 20px;
+      line-height: 30px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--pp-cover-ink-2);
+    }
+    .cover-meta {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 20px;
+      width: 640px;
+    }
+    .cover-meta span {
+      display: block;
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--pp-cover-muted);
+    }
+    .cover-meta strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--pp-cover-ink-2);
+      white-space: nowrap;
+    }
+
+    /* one-page summary card (dark glass surface) */
+    .summary {
+      flex: none;
+      width: 408px;
+      padding: 24px 26px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .summary-head h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--pp-cover-accent);
+    }
+    .summary-head .en {
+      font-family: var(--pp-font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--pp-cover-muted);
+    }
+    .summary-row {
+      padding: 15px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .summary-row + .summary-row { border-top: 1px solid rgba(255, 255, 255, 0.09); }
+    .summary-row .label {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 600;
+      color: var(--pp-cover-ink-2);
+    }
+    .summary-row .desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--pp-cover-muted);
+    }
+    .summary-value {
+      flex: none;
+      font-size: 48px;
+      line-height: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--pp-cover-ink);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .summary-value .unit {
+      margin-left: 3px;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--pp-cover-ink-2);
+    }
+    .summary-value.accent { color: var(--pp-cover-accent); }
+
+    .cover-foot {
+      flex: none;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--pp-cover-muted);
+    }
+    .cover-foot .page {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--pp-cover-ink-2);
+    }
+
+    /* ══ Slide 02 · 3-up strategy comparison cards ═══════════════════ */
+    .cards {
+      flex: none;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 364px;
+      padding: 24px 24px 20px;
+      background: var(--pp-surface);
+      border: 1px solid var(--pp-line);
+      border-radius: 16px;
+    }
+    .card.recommended {
+      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 58%);
+      border: 2px solid var(--pp-accent);
+      padding: 23px 23px 19px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 24px;
+    }
+    .step {
+      font-family: var(--pp-font-mono);
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--pp-accent-strong);
+    }
+    .tag {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--pp-canvas);
+      border: 1px solid var(--pp-line);
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--pp-ink-600);
+      white-space: nowrap;
+    }
+    .tag.badge {
+      background: var(--pp-accent-strong);
+      border-color: var(--pp-accent-strong);
+      color: var(--pp-on-accent);
+    }
+    .card h3 {
+      margin: 12px 0 0;
+      font-size: 22px;
+      line-height: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--pp-ink-900);
+    }
+    .bullets {
+      margin: 13px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--pp-ink-700);
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--pp-accent);
+    }
+    .card-kpi {
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid var(--pp-line);
+    }
+    .card.recommended .card-kpi { border-top-color: #99F6E4; }
+    .kpi-number {
+      font-size: 48px;
+      line-height: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--pp-ink-900);
+      white-space: nowrap;
+    }
+    .card.recommended .kpi-number { color: var(--pp-accent-strong); }
+    .kpi-number .unit {
+      margin-left: 2px;
+      font-size: 23px;
+      line-height: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .kpi-number .dir {
+      margin-left: 4px;
+      font-size: 26px;
+      line-height: 26px;
+      font-weight: 700;
+      color: var(--pp-accent-strong);
+    }
+    .kpi-label {
+      margin-top: 3px;
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 600;
+      color: var(--pp-ink-600);
+    }
+    .cards-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--pp-ink-500);
+    }
+
+    /* ══ Slide 03 · KPI boxes + before/after table ═══════════════════ */
+    .kpi-row {
+      flex: none;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .kpi-box {
+      height: 142px;
+      padding: 16px 20px 15px;
+      display: flex;
+      flex-direction: column;
+      background: var(--pp-canvas);
+      border: 1px solid var(--pp-line);
+      border-radius: 14px;
+    }
+    .kpi-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-cap {
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--pp-ink-600);
+      white-space: nowrap;
+    }
+    .delta {
+      flex: none;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--pp-accent-tint);
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--pp-accent-strong);
+      white-space: nowrap;
+    }
+    .delta.neutral {
+      background: #FFFFFF;
+      border: 1px solid var(--pp-line);
+      color: var(--pp-ink-600);
+    }
+    .kpi-val {
+      margin-top: auto;
+      font-size: 48px;
+      line-height: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--pp-ink-900);
+      white-space: nowrap;
+    }
+    .kpi-val .unit {
+      margin-left: 3px;
+      font-size: 21px;
+      line-height: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--pp-ink-700);
+    }
+    .kpi-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--pp-ink-500);
+      white-space: nowrap;
+    }
+
+    .cmp {
+      flex: none;
+      margin-top: 18px;
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .cmp col.c1 { width: 31%; }
+    .cmp col.c2 { width: 21%; }
+    .cmp col.c3 { width: 26%; }
+    .cmp col.c4 { width: 22%; }
+    .cmp th, .cmp td { padding: 0 20px; text-align: left; vertical-align: middle; }
+    .cmp thead th {
+      height: 42px;
+      background: var(--pp-ink-900);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      line-height: 18px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+    }
+    .cmp thead th.hl { background: var(--pp-accent-strong); }
+    .cmp tbody td {
+      height: 40px;
+      border-bottom: 1px solid var(--pp-line);
+      background: var(--pp-surface);
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--pp-ink-800);
+    }
+    .cmp tbody td:first-child { font-weight: 600; color: var(--pp-ink-700); }
+    .cmp tbody td.hl {
+      background: var(--pp-accent-soft);
+      color: var(--pp-accent-strong);
+      font-weight: 700;
+    }
+    .cmp tbody td.gain { font-weight: 700; color: var(--pp-ink-900); }
+    .cmp .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      white-space: nowrap;
+    }
+    .table-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 400;
+      color: var(--pp-ink-500);
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <header class="board-head">
+      <div>
+        <p class="eyebrow">KR-DESIGN-SKILLS · CORE SKILL 05</p>
+        <h1 class="board-title">한국형 제안서 <span class="dot">·</span> 발표 PPT</h1>
+        <p class="board-sub">16:9 액션 타이틀 · 핵심 요약 콜아웃 · 3단 비교 카드 · KPI 박스 — HTML 슬라이드 덱 &amp; python-pptx 생성 규칙</p>
+      </div>
+      <div class="checks" aria-label="검증 체크리스트">
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>16:9 · 1280×720</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>Pretendard 로드</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>본문 대비 4.5:1+</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>불렛 3개 이내</span>
+      </div>
+    </header>
+
+    <div class="deck-stack">
+
+      <!-- ══════════ 01 · Cover + one-page summary ══════════ -->
+      <div class="deck-item">
+        <div class="deck-cap"><span><b>01</b> 표지 + 한 장 요약</span><span class="meta">1280 × 720 · 16:9 · COVER</span></div>
+        <section class="slide cover" aria-label="표지 및 한 장 요약">
+          <div class="cover-inner">
+            <div class="cover-top">
+              <span class="brand">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+                루프웍스
+              </span>
+              <span class="cover-doc">Proposal · 2026. 12</span>
+            </div>
+
+            <div class="cover-main">
+              <div class="cover-left">
+                <p class="cover-kicker">스마트 품질검사 파일럿 제안</p>
+                <h1 class="cover-title">AI 비전 검사로<br>불량 검출을 <span class="num">99.2%</span>까지</h1>
+                <p class="cover-deck">대성정밀 2공장 품질검사 3개 라인 · 8주 파일럿 도입 계획</p>
+                <div class="cover-meta">
+                  <div><span>제안</span><strong>루프웍스 디자인 엔지니어링팀</strong></div>
+                  <div><span>대상</span><strong>대성정밀㈜ 2공장</strong></div>
+                  <div><span>일자</span><strong>2026. 12. 20</strong></div>
+                </div>
+              </div>
+
+              <aside class="summary" aria-label="한 장 요약">
+                <div class="summary-head">
+                  <h2>한 장 요약</h2>
+                  <span class="en">AT A GLANCE</span>
+                </div>
+                <div class="summary-row">
+                  <div>
+                    <p class="label">불량 검출률</p>
+                    <p class="desc">기존 육안 87.5% → AI 비전</p>
+                  </div>
+                  <div class="summary-value accent">99.2<span class="unit">%</span></div>
+                </div>
+                <div class="summary-row">
+                  <div>
+                    <p class="label">투자 회수 기간</p>
+                    <p class="desc">연간 4.2억 원 품질비용 절감</p>
+                  </div>
+                  <div class="summary-value">6<span class="unit">개월</span></div>
+                </div>
+                <div class="summary-row">
+                  <div>
+                    <p class="label">파일럿 기간</p>
+                    <p class="desc">2공장 3개 라인 · 주 5일 병행</p>
+                  </div>
+                  <div class="summary-value">8<span class="unit">주</span></div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="cover-foot">
+              <span>출처 · 2공장 2026년 1~11월 검사 로그(n=124,800건), 내부 시뮬레이션</span>
+              <span class="page">01 / 12</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══════════ 02 · 3-up strategy comparison ══════════ -->
+      <div class="deck-item">
+        <div class="deck-cap"><span><b>02</b> 3단 전략 비교 카드 + 카드별 KPI</span><span class="meta">1280 × 720 · 16:9 · STRATEGY</span></div>
+        <section class="slide" aria-label="3단 전략 비교">
+          <div class="slide-inner">
+            <header class="s-head">
+              <div class="kicker-row">
+                <span class="kicker">02 · 추진 전략</span>
+                <span class="head-tag">제안 전략</span>
+              </div>
+              <h2 class="action-title">3단계 검증 체계로 라인별 리스크를 분리 대응합니다</h2>
+            </header>
+
+            <div class="callout">
+              <span class="callout-label">핵심 요약</span>
+              <p class="callout-text">육안 검사를 유지하고 AI 비전을 얹어, 초기 투자 부담을 낮추고 6개월 내 회수합니다.</p>
+            </div>
+
+            <div class="cards">
+              <article class="card">
+                <div class="card-top">
+                  <span class="step">STEP 01</span>
+                  <span class="tag">기반 정비</span>
+                </div>
+                <h3>검사 기준 표준화</h3>
+                <ul class="bullets">
+                  <li>라인별 불량 유형 12종 코드화</li>
+                  <li>육안 기준서·판정 편차 통일</li>
+                  <li>8주간 기준선(Baseline) 측정</li>
+                </ul>
+                <div class="card-kpi">
+                  <div class="kpi-number">32<span class="unit">%</span><span class="dir">↓</span></div>
+                  <div class="kpi-label">판정 편차 감소</div>
+                </div>
+              </article>
+
+              <article class="card recommended">
+                <div class="card-top">
+                  <span class="step">STEP 02</span>
+                  <span class="tag badge">권장안</span>
+                </div>
+                <h3>AI 비전 검사 파일럿</h3>
+                <ul class="bullets">
+                  <li>2공장 3개 라인 · 8주 병행</li>
+                  <li>추론 0.2초 · 오검출률 1.8%</li>
+                  <li>기존 육안 검사와 교차 검증</li>
+                </ul>
+                <div class="card-kpi">
+                  <div class="kpi-number">99.2<span class="unit">%</span></div>
+                  <div class="kpi-label">불량 검출률 (목표)</div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-top">
+                  <span class="step">STEP 03</span>
+                  <span class="tag">전사 확산</span>
+                </div>
+                <h3>품질 대시보드 운영</h3>
+                <ul class="bullets">
+                  <li>라인별 실시간 품질 지표</li>
+                  <li>이상 징후 자동 알림·작업 지시</li>
+                  <li>월간 품질 리뷰 리포트 자동화</li>
+                </ul>
+                <div class="card-kpi">
+                  <div class="kpi-number">24<span class="unit">%</span><span class="dir">↓</span></div>
+                  <div class="kpi-label">품질 리드타임 단축</div>
+                </div>
+              </article>
+            </div>
+
+            <p class="cards-note">※ STEP 02는 8주 파일럿에서 KPI 달성 시 STEP 03으로 확산합니다.</p>
+
+            <footer class="s-foot">
+              <span>출처 · 2026년 2공장 파일럿 사전 시뮬레이션(내부), 검사 로그 n=124,800건</span>
+              <span class="page">02 / 12</span>
+            </footer>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══════════ 03 · KPI boxes + before/after table ══════════ -->
+      <div class="deck-item">
+        <div class="deck-cap"><span><b>03</b> KPI 숫자 박스 + 도입 전·후 비교 표</span><span class="meta">1280 × 720 · 16:9 · KPI</span></div>
+        <section class="slide" aria-label="기대 효과 KPI">
+          <div class="slide-inner">
+            <header class="s-head">
+              <div class="kicker-row">
+                <span class="kicker">03 · 기대 효과</span>
+                <span class="head-tag">정량 KPI</span>
+              </div>
+              <h2 class="action-title">6개월 뒤 최종 불량률을 1.4%에서 0.3%로 낮춥니다</h2>
+            </header>
+
+            <div class="callout">
+              <span class="callout-label">핵심 요약</span>
+              <p class="callout-text">검출률은 오르고 오검출은 줄어, 품질 비용이 연간 4.2억 원 절감됩니다.</p>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-box-top">
+                  <span class="kpi-cap">불량 검출률</span>
+                  <span class="delta">+11.7%p</span>
+                </div>
+                <div class="kpi-val">99.2<span class="unit">%</span></div>
+                <div class="kpi-sub">도입 전 87.5%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-top">
+                  <span class="kpi-cap">오검출률</span>
+                  <span class="delta">−64%</span>
+                </div>
+                <div class="kpi-val">1.8<span class="unit">%</span></div>
+                <div class="kpi-sub">도입 전 5.0%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-top">
+                  <span class="kpi-cap">투자 회수</span>
+                  <span class="delta neutral">목표</span>
+                </div>
+                <div class="kpi-val">6<span class="unit">개월</span></div>
+                <div class="kpi-sub">누적 절감 2.1억 원 시점</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-top">
+                  <span class="kpi-cap">연간 절감액</span>
+                  <span class="delta">−62%</span>
+                </div>
+                <div class="kpi-val">4.2<span class="unit">억 원</span></div>
+                <div class="kpi-sub">품질 비용 6.8억 → 2.6억 원</div>
+              </div>
+            </div>
+
+            <table class="cmp" aria-label="도입 전·후 비교 표">
+              <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">지표</th>
+                  <th scope="col" class="num">도입 전 (육안)</th>
+                  <th scope="col" class="hl num">도입 후 (AI 비전)</th>
+                  <th scope="col" class="num">개선</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>불량 검출률</td>
+                  <td class="num">87.5%</td>
+                  <td class="num hl">99.2%</td>
+                  <td class="num gain">+11.7%p</td>
+                </tr>
+                <tr>
+                  <td>오검출률</td>
+                  <td class="num">5.0%</td>
+                  <td class="num hl">1.8%</td>
+                  <td class="num gain">−64%</td>
+                </tr>
+                <tr>
+                  <td>라인당 일일 검사 처리량</td>
+                  <td class="num">1,200건</td>
+                  <td class="num hl">1,850건</td>
+                  <td class="num gain">+54%</td>
+                </tr>
+                <tr>
+                  <td>연간 품질 비용</td>
+                  <td class="num">6.8억 원</td>
+                  <td class="num hl">2.6억 원</td>
+                  <td class="num gain">−4.2억 원</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-note">※ 도입 후 수치는 8주 파일럿 시뮬레이션 기준이며, 실제 결과는 라인별 기준선 측정 후 확정합니다.</p>
+
+            <footer class="s-foot">
+              <span>출처 · 2공장 2026년 1~11월 검사 로그(n=124,800건), 내부 시뮬레이션</span>
+              <span class="page">03 / 12</span>
+            </footer>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <p class="board-foot">세 장표 모두 <strong>skills/kr-proposal-pptx/SKILL.md</strong> 규칙만으로 제작한 예시입니다 — 16:9(1280×720), 액션 타이틀, 핵심 요약 콜아웃, 3단 비교 카드, KPI 숫자 박스, 비교 표, 출처·페이지 번호. 기업명과 수치는 가상의 샘플입니다.</p>
+  </div>
+</body>
+</html>

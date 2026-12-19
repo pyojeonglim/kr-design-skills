@@ -7,16 +7,17 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-4-3182F6?style=flat" alt="Skills Count: 4" />
+  <img src="https://img.shields.io/badge/Skills%20Count-5-3182F6?style=flat" alt="Skills Count: 5" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
 
-Most AI design resources are written for Western SaaS aesthetics. Korean product UI has its own
-grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks, `1,234,000원`
-tabular numerals, one-accent fintech calm, editorial card-news for Instagram, Seongsu-style
-pop-up pages that convert from a phone, and a repeatable way to turn Figma frames into that same
-Korean-ready production code.
+Most AI design resources are written for Western SaaS aesthetics. Korean product UI and slides
+have their own grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks,
+`1,234,000원` tabular numerals, one-accent fintech calm, editorial card-news for Instagram,
+proposal and IR decks built on a one-line conclusion action title and KPI boxes, Seongsu-style
+pop-up pages that convert from a phone, and a repeatable way to turn Figma frames into that
+same Korean-ready production code.
 
 **`kr-design-skills` is a small, opinionated starter pack of those design languages** — ready to
 drop into a project so your coding agent builds Korean-feeling UI on the first try instead of a
@@ -34,12 +35,16 @@ hand? See [Quick Start](#quick-start).
 </p>
 
 <p align="center">
+  <a href="examples/kr-proposal-pptx-demo.html"><img src="examples/kr-proposal-pptx.png" width="88%" alt="kr-proposal-pptx preview: three 16:9 (1280×720) Korean proposal slides — a navy cover with a one-page summary card (99.2%, 6개월, 8주), a content slide with a conclusion action title, key-message callout bar and three strategy comparison cards with per-card KPIs (recommended card highlighted), and a KPI slide with four 36pt number boxes plus a before/after table. Single emerald accent" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Toss-style spending screen on a #F2F4F6 canvas with shadowless white 24px cards, 1,234,000원 amount, slim capsule chart, colorful emoji category list and a flat 54px blue button" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
 </p>
 
-<p align="center"><sub>All four previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
+<p align="center"><sub>All five previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
 
 ---
 
@@ -49,7 +54,7 @@ hand? See [Quick Start](#quick-start).
 |---|---|---|---|
 | `AGENTS.md` | Coding agents | **How to build** the project — commands, architecture, repo conventions | You already bring your own |
 | `DESIGN.md` | Design agents | **How the project should look and feel** — tokens, type scale, spacing, components, do's and don'ts | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui` |
+| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx` |
 
 They don't compete. `AGENTS.md` tells the agent how the codebase works; `DESIGN.md` tells it what
 the screen should look like; `SKILL.md` packages the whole workflow when one design file is not
@@ -134,6 +139,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 | **`toss-clean-ui`** | `DESIGN.md` | Korean fintech apps, money & data screens, clean product UI | Cool-grey canvas (`#F2F4F6`), shadowless borderless white 24px cards, `1,234,000원` amounts, plain header icons, underline tabs, colorful emoji category symbols, slim capsule chart, 54px floating CTA, Pretendard 700/500 contrast, CSS tokens | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [preview](examples/toss-clean-ui.png) |
 | **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [preview](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
+| **`kr-proposal-pptx`** | `SKILL.md` | Korean corporate proposals, reports, startup IR pitch decks, seminar slides | 16:9 (1280×720 / 1920×1080) slide anatomy — 24–28pt conclusion action title → key-message callout bar → 2/3-up comparison cards & 36–48pt KPI number boxes → source & page footer, Pretendard + `keep-all` + `tabular-nums`, navy `#0F172A`/`#1E293B` + one emerald/cyan/indigo accent (no political red/blue), table & chart specs, HTML slide deck → Playwright PDF, `python-pptx` native `.pptx` generator helpers (Hangul `a:ea` font, table borders), pre-delivery checklist | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [preview](examples/kr-proposal-pptx.png) |
 
 ### Which one should I pick?
 
@@ -141,6 +147,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 - **Building a Korean app screen or dashboard?** → `toss-clean-ui`
 - **Posting a swipeable info carousel on Instagram?** → `editorial-card-news`
 - **Launching an offline event, pop-up, or studio?** → `seongsu-pop-landing`
+- **Building a Korean proposal, report, IR pitch deck, or seminar slide deck?** → `kr-proposal-pptx`
 
 ---
 
@@ -162,7 +169,9 @@ kr-design-skills/
 │   ├── seongsu-pop-landing-demo.html
 │   ├── seongsu-pop-landing.png
 │   ├── editorial-card-news-demo.html
-│   └── editorial-card-news.png
+│   ├── editorial-card-news.png
+│   ├── kr-proposal-pptx-demo.html
+│   └── kr-proposal-pptx.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -170,8 +179,10 @@ kr-design-skills/
     │   └── DESIGN.md
     ├── editorial-card-news/
     │   └── SKILL.md
-    └── seongsu-pop-landing/
-        └── DESIGN.md
+    ├── seongsu-pop-landing/
+    │   └── DESIGN.md
+    └── kr-proposal-pptx/
+        └── SKILL.md
 ```
 
 A good `DESIGN.md` in this repo always includes:

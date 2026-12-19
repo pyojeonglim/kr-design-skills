@@ -7,16 +7,17 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-4-3182F6?style=flat" alt="Skills Count: 4" />
+  <img src="https://img.shields.io/badge/Skills%20Count-5-3182F6?style=flat" alt="Skills Count: 5" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
 
-해외 AI 디자인 자료는 대부분 서구권 SaaS 감성에 맞춰져 있습니다. 한국 제품 UI는 결이
+해외 AI 디자인 자료는 대부분 서구권 SaaS 감성에 맞춰져 있습니다. 한국 제품 UI와 장표는 결이
 다릅니다. 프리텐다드 기반의 타이포그래피, `word-break: keep-all` 한글 줄바꿈,
 `1,234,000원` 숫자 표기, 색을 하나만 쓰는 핀테크식 절제, 인스타그램 카드뉴스, 피그마 프레임을
-그대로 한국형 프로덕션 UI 코드로 바꾸는 규칙, 성수 팝업 랜딩페이지처럼 **폰에서 바로 써먹는**
-문법이 따로 있습니다.
+그대로 한국형 프로덕션 UI 코드로 바꾸는 규칙, 결론 한 줄 액션 타이틀과 KPI 박스로 읽히는
+한국 기업 제안서·IR 발표 장표, 성수 팝업 랜딩페이지처럼 **현장에서 바로 써먹는** 문법이
+따로 있습니다.
 
 **`kr-design-skills`는 그 디자인 언어를 바로 복사해 쓸 수 있게 정리한 스타터 팩입니다.**
 프로젝트에 파일 하나만 넣으면 코딩 에이전트가 흔한 보라색 그라데이션 템플릿 대신
@@ -34,12 +35,16 @@ npx skills add pyojeonglim/kr-design-skills
 </p>
 
 <p align="center">
+  <a href="examples/kr-proposal-pptx-demo.html"><img src="examples/kr-proposal-pptx.png" width="88%" alt="kr-proposal-pptx 미리보기: 16:9(1280×720) 한국형 제안서 장표 3장 — 네이비 표지와 한 장 요약 카드(99.2%, 6개월, 8주), 액션 타이틀·핵심 요약 콜아웃 바·3단 전략 비교 카드(권장안 강조, 카드별 KPI), KPI 숫자 박스 4개와 도입 전·후 비교 표. 에메랄드 포인트 한 색" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui 미리보기: #F2F4F6 쿨그레이 배경 위 그림자 없는 흰색 24px 카드에 1,234,000원 금액과 슬림 막대 차트, 컬러 이모지 카테고리 목록, 하단 54px 파란 버튼이 있는 토스풍 소비 화면" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing 미리보기: 따뜻한 종이빛 바탕에 큰 검정 한글 디스플레이 타이포, 잉크색 포스터, 헤어라인 정보 바가 있는 팝업 랜딩페이지" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 카드뉴스 슬라이드. 청록 체크 표시와 앰버 강조 한 곳" /></a>
 </p>
 
-<p align="center"><sub>네 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
+<p align="center"><sub>다섯 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
 
 ---
 
@@ -49,7 +54,7 @@ npx skills add pyojeonglim/kr-design-skills
 |---|---|---|---|
 | `AGENTS.md` | 코딩 에이전트 | 프로젝트를 **어떻게 만드는지** — 명령, 구조, 저장소 규칙 | 이미 프로젝트에 있는 것을 씁니다 |
 | `DESIGN.md` | 디자인 에이전트 | 프로젝트가 **어떻게 보여야 하는지** — 토큰, 타입 스케일, 간격, 컴포넌트, 해도 되는 것/안 되는 것 | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news`, `figma-to-kr-ui` |
+| `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx` |
 
 셋은 경쟁하지 않습니다. `AGENTS.md`가 코드베이스가 돌아가는 방식을 알려 주고,
 `DESIGN.md`가 화면이 어떻게 보여야 하는지 알려 주며, `SKILL.md`는 파일 하나만으로 부족할 때
@@ -133,6 +138,7 @@ cd kr-design-skills
 | **`toss-clean-ui`** | `DESIGN.md` | 한국형 핀테크 앱, 금액·데이터 화면, 깔끔한 제품 UI | 쿨그레이 캔버스(`#F2F4F6`), 그림자·테두리 없는 흰색 24px 카드, `1,234,000원` 표기, 평면 헤더 아이콘, 언더라인 탭, 컬러 이모지 카테고리, 슬림 캡슐 차트, 54px 플로팅 CTA, Pretendard 700/500 대비, CSS 토큰 | [`DESIGN.md`](skills/toss-clean-ui/DESIGN.md) · [미리보기](examples/toss-clean-ui.png) |
 | **`editorial-card-news`** | `SKILL.md` | 인스타·소셜 카드뉴스, 4:5 정보 슬라이드 | 1080×1350 결과물 규격, 슬라이드당 한 메시지 규칙, 정치색 빨강·파랑을 피한 중립 에디토리얼 팔레트, 체크리스트·표 레이아웃, 한국어 카피 규칙, HTML 시작 템플릿, 배포 전 체크리스트 | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [미리보기](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [미리보기](examples/seongsu-pop-landing.png) |
+| **`kr-proposal-pptx`** | `SKILL.md` | 한국 기업 제안서·보고서, 스타트업 IR 피치덱, 세미나 발표 장표 | 16:9(1280×720 / 1920×1080) 장표 해부도 — 액션 타이틀 24~28pt → 핵심 요약 콜아웃 바 → 2/3단 비교 카드·KPI 숫자 박스 36~48pt → 출처·페이지 번호, Pretendard·`keep-all`·`tabular-nums`, `#0F172A`/`#1E293B` 네이비 + 에메랄드/시안/인디고 포인트 1색(정치색 빨강·파랑 배제), 표·차트 규격, HTML 슬라이드 덱 → Playwright PDF, `python-pptx` 네이티브 `.pptx` 생성 헬퍼(한글 `a:ea` 폰트·표 테두리), 배포 전 체크리스트 | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [미리보기](examples/kr-proposal-pptx.png) |
 
 ### 어떤 걸 골라야 할까요?
 
@@ -140,6 +146,7 @@ cd kr-design-skills
 - **한국형 앱 화면이나 대시보드를 만들 때** → `toss-clean-ui`
 - **인스타에 올릴 정보성 카드뉴스를 만들 때** → `editorial-card-news`
 - **오프라인 행사·팝업·스튜디오를 홍보할 때** → `seongsu-pop-landing`
+- **한국 기업 제안서·보고서·IR 피치덱·발표 장표를 만들 때** → `kr-proposal-pptx`
 
 ---
 
@@ -161,7 +168,9 @@ kr-design-skills/
 │   ├── seongsu-pop-landing-demo.html
 │   ├── seongsu-pop-landing.png
 │   ├── editorial-card-news-demo.html
-│   └── editorial-card-news.png
+│   ├── editorial-card-news.png
+│   ├── kr-proposal-pptx-demo.html
+│   └── kr-proposal-pptx.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -169,8 +178,10 @@ kr-design-skills/
     │   └── DESIGN.md
     ├── editorial-card-news/
     │   └── SKILL.md
-    └── seongsu-pop-landing/
-        └── DESIGN.md
+    ├── seongsu-pop-landing/
+    │   └── DESIGN.md
+    └── kr-proposal-pptx/
+        └── SKILL.md
 ```
 
 이 저장소의 좋은 `DESIGN.md`는 항상 다음을 포함합니다.
