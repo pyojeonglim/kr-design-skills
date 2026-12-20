@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-6-3182F6?style=flat" alt="Skills Count: 6" />
+  <img src="https://img.shields.io/badge/Skills%20Count-7-3182F6?style=flat" alt="Skills Count: 7" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
@@ -17,7 +17,8 @@ have their own grammar: Pretendard-scale typography, `word-break: keep-all` Hang
 `1,234,000원` tabular numerals, one-accent fintech calm, editorial card-news for Instagram,
 proposal and IR decks built on a one-line conclusion action title and KPI boxes, Seongsu-style
 pop-up pages that convert from a phone, Korean B2B SaaS dashboards whose tables and won columns
-survive Korean text in a foreign admin template, and a repeatable way to turn Figma frames into
+survive Korean text in a foreign admin template, Naver-style checkout, payment and delivery-tracking
+screens with a green point and fixed bottom CTA, and a repeatable way to turn Figma frames into
 that same Korean-ready production code.
 
 **`kr-design-skills` is a small, opinionated starter pack of those design languages** — ready to
@@ -44,12 +45,16 @@ hand? See [Quick Start](#quick-start).
 </p>
 
 <p align="center">
+  <a href="examples/kr-checkout-ui-demo.html"><img src="examples/kr-checkout-ui.png" width="88%" alt="kr-checkout-ui preview: three 390px mobile screens and a 1280px desktop checkout in the Naver Shopping / Naver Pay style — white cards on a #F5F6F8 canvas with #03C75A green point. Mobile 주문서·결제 shows 주문 상품, 배송지 with 배송 요청사항 select, 할인·포인트 (−3,000원 / −2,000원), payment rows with 그린페이 머니·포인트 selected, 결제 금액 26,900원 and a fixed green 26,900원 결제하기 CTA; 결제 완료 and a 배송 조회 screen with a green delivery timeline; desktop two-column order form with a 380px 최종 결제 금액 summary card" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Toss-style spending screen on a #F2F4F6 canvas with shadowless white 24px cards, 1,234,000원 amount, slim capsule chart, colorful emoji category list and a flat 54px blue button" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
 </p>
 
-<p align="center"><sub>All six previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
+<p align="center"><sub>All seven previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
 
 ---
 
@@ -59,7 +64,7 @@ hand? See [Quick Start](#quick-start).
 |---|---|---|---|
 | `AGENTS.md` | Coding agents | **How to build** the project — commands, architecture, repo conventions | You already bring your own |
 | `DESIGN.md` | Design agents | **How the project should look and feel** — tokens, type scale, spacing, components, do's and don'ts | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx`, `kr-saas-dashboard` |
+| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx`, `kr-saas-dashboard`, `kr-checkout-ui` |
 
 They don't compete. `AGENTS.md` tells the agent how the codebase works; `DESIGN.md` tells it what
 the screen should look like; `SKILL.md` packages the whole workflow when one design file is not
@@ -146,6 +151,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 | **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
 | **`kr-proposal-pptx`** | `SKILL.md` | Korean corporate proposals, reports, startup IR pitch decks, seminar slides | 16:9 (1280×720 / 1920×1080) slide anatomy — 24–28pt conclusion action title → key-message callout bar → 2/3-up comparison cards & 36–48pt KPI number boxes → source & page footer, Pretendard + `keep-all` + `tabular-nums`, navy `#0F172A`/`#1E293B` + one emerald/cyan/indigo accent (no political red/blue), table & chart specs, HTML slide deck → Playwright PDF, `python-pptx` native `.pptx` generator helpers (Hangul `a:ea` font, table borders), pre-delivery checklist | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [preview](examples/kr-proposal-pptx.png) |
 | **`kr-saas-dashboard`** | `SKILL.md` | Korean B2B SaaS admin, 백오피스, 정산·매출 대시보드 — and fixing Korean text & ₩ columns in foreign Tailwind/Shadcn admin templates | Foreign-template breakage fixes (`keep-all`, `tabular-nums` right-aligned won columns, non-wrapping status badges, `table-layout: fixed` + `<colgroup>`), Slate neutral + semantic emerald/amber/indigo palette (no political red/blue), app shell (240px sidebar + 60px top bar), 4-up KPI cards with 전월 대비 delta badges, 정산·매출 추이 stacked chart + summary, Korean data table (checkbox, 사업자/서비스명 + 사업자등록번호, status badge, 12,450,000원 amount, 처리일시, row action), Korean formatters, Tailwind/Shadcn mapping, 1440×900 Playwright capture checklist | [`SKILL.md`](skills/kr-saas-dashboard/SKILL.md) · [preview](examples/kr-saas-dashboard.png) |
+| **`kr-checkout-ui`** | `SKILL.md` | Korean checkout / 주문서, payment, and 배송조회 screens in the clean Naver Shopping / Naver Pay style — mobile 390–430px single-column order sheet + desktop 2-column layout | Naver green (`#03C75A` / `#00DE5A`) as the single point on white cards over `#F5F6F8`, product summary + business-free shipping address & 배송 요청사항 select, 할인·쿠폰·포인트·적립금 rows, selected-tint payment radio rows (간편결제·카드·계좌이체·무통장), final payment summary with `−` discounts and `+P` rewards, fixed bottom `26,900원 결제하기` CTA with safe-area, 결제 완료 screen, real-time delivery timeline (active/done/upcoming nodes), `tabular-nums` right-aligned won amounts, `keep-all`, WCAG note for the `#03C75A` CTA, Tailwind mapping, Playwright capture | [`SKILL.md`](skills/kr-checkout-ui/SKILL.md) · [preview](examples/kr-checkout-ui.png) |
 
 ### Which one should I pick?
 
@@ -155,6 +161,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 - **Launching an offline event, pop-up, or studio?** → `seongsu-pop-landing`
 - **Building a Korean proposal, report, IR pitch deck, or seminar slide deck?** → `kr-proposal-pptx`
 - **Building a Korean admin, 백오피스, or SaaS dashboard (or fixing a foreign admin template)?** → `kr-saas-dashboard`
+- **Building a Korean 주문서, checkout / payment page, or delivery-tracking (배송조회) screen?** → `kr-checkout-ui`
 
 ---
 
@@ -180,7 +187,9 @@ kr-design-skills/
 │   ├── kr-proposal-pptx-demo.html
 │   ├── kr-proposal-pptx.png
 │   ├── kr-saas-dashboard-demo.html
-│   └── kr-saas-dashboard.png
+│   ├── kr-saas-dashboard.png
+│   ├── kr-checkout-ui-demo.html
+│   └── kr-checkout-ui.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -192,7 +201,9 @@ kr-design-skills/
     │   └── DESIGN.md
     ├── kr-proposal-pptx/
     │   └── SKILL.md
-    └── kr-saas-dashboard/
+    ├── kr-saas-dashboard/
+    │   └── SKILL.md
+    └── kr-checkout-ui/
         └── SKILL.md
 ```
 

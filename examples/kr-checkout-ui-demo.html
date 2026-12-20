@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kr-checkout-ui — 네이버 스타일 한국형 주문서 · 결제 · 배송조회</title>
+  <!--
+    Reference demo for skills/kr-checkout-ui/SKILL.md
+    Board width 1440px → captured 2× (examples/kr-checkout-ui.png).
+      01  Mobile 390 × 1010 — 주문서 · 결제 (white cards on #F5F6F8, #03C75A point, fixed 26,900원 결제하기 CTA)
+      02  Mobile 390 × 1010 — 결제 완료
+      03  Mobile 390 × 1010 — 배송 조회 (status hero + real-time timeline)
+      04  Desktop 1280 × 1134 — 2-column checkout (form left 800px + sticky summary 380px)
+    Fictional sample shop (초록장터 · 제주담장), payment brand (그린페이) and figures. Independent design interpretation.
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      /* ── --ck-* tokens (skills/kr-checkout-ui/SKILL.md §5) ─────────────── */
+      --ck-green: #03C75A;
+      --ck-green-bright: #00DE5A;
+      --ck-green-strong: #029A47;
+      --ck-green-deep: #007A3D;
+      --ck-green-soft: #EAF9F0;
+      --ck-green-wash: #F1FBF6;
+      --ck-green-tint: #D5F5E3;
+      --ck-ink-900: #111827;
+      --ck-ink-800: #1F2937;
+      --ck-ink-700: #374151;
+      --ck-ink-600: #4B5563;
+      --ck-ink-500: #6B7280;
+      --ck-ink-400: #9CA3AF;
+      --ck-line: #E5E7EB;
+      --ck-line-soft: #EEF0F3;
+      --ck-line-strong: #D1D5DB;
+      --ck-surface: #FFFFFF;
+      --ck-surface-2: #F9FAFB;
+      --ck-canvas: #F5F6F8;
+      --ck-sale: #C81E1E;
+      --ck-sale-soft: #FEF2F2;
+      --ck-disabled-bg: #E5E7EB;
+      --ck-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --ck-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      width: 1440px;
+      background: #E7EBEF;
+      color: var(--ck-ink-900);
+      font-family: var(--ck-font);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button { font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+    svg { display: block; }
+    p, h1, h2, h3 { margin: 0; }
+
+    /* ══ Board ═══════════════════════════════════════════════════════════ */
+    .board {
+      width: 1440px;
+      padding: 48px 56px 52px;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-family: var(--ck-font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ck-ink-600);
+    }
+    .board-title {
+      margin: 0;
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+    }
+    .board-title .dot { color: var(--ck-green); }
+    .board-sub {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 21px;
+      font-weight: 500;
+      color: var(--ck-ink-600);
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 520px;
+      padding-bottom: 4px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px 7px 8px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid #D8DFE6;
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      color: #33404F;
+      white-space: nowrap;
+    }
+    .check-ic {
+      flex: none;
+      width: 16px; height: 16px;
+      display: grid; place-items: center;
+      border-radius: 9999px;
+      background: var(--ck-green-soft);
+      color: var(--ck-green-deep);
+    }
+    .check-ic svg { width: 10px; height: 10px; }
+
+    .section { margin-top: 34px; }
+    .section-label {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      color: var(--ck-ink-600);
+      letter-spacing: 0;
+    }
+    .section-label b {
+      font-family: var(--ck-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ck-green-deep);
+    }
+    .section-label span { font-weight: 500; color: var(--ck-ink-600); }
+
+    .frame-cap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 0 6px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 700;
+      color: var(--ck-ink-700);
+      white-space: nowrap;
+    }
+    .frame-cap b {
+      font-family: var(--ck-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ck-green-deep);
+    }
+    .frame-cap span {
+      margin-left: auto;
+      font-family: var(--ck-font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ck-ink-600);
+    }
+
+    /* ── Phones row ────────────────────────────────────────────────────── */
+    .phones {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      align-items: flex-start;
+    }
+    .phone-item { margin: 0; width: 390px; flex: none; }
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 1010px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 48px;
+      background: var(--ck-canvas);
+      box-shadow: 0 0 0 10px #1B1F24, 0 0 0 12px #3A4048, 0 36px 70px -24px rgba(17, 24, 39, 0.42);
+    }
+    .statusbar {
+      position: relative;
+      flex: none;
+      height: 44px;
+      padding: 0 26px 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+    .statusbar .time { font-size: 14.5px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .island {
+      position: absolute;
+      top: 8px; left: 50%;
+      width: 100px; height: 28px;
+      border-radius: 20px;
+      background: #111827;
+      transform: translateX(-50%);
+    }
+    .status-icons { display: inline-flex; align-items: center; gap: 5px; color: var(--ck-ink-900); }
+
+    .appbar {
+      flex: none;
+      height: 48px;
+      padding: 0 8px;
+      display: grid;
+      grid-template-columns: 44px 1fr 64px;
+      align-items: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--ck-line-soft);
+      position: relative;
+      z-index: 5;
+    }
+    .appbar-title {
+      text-align: center;
+      font-size: 16.5px;
+      line-height: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+    }
+    .icon44 {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border: 0; background: transparent; border-radius: 9999px;
+      color: var(--ck-ink-800);
+    }
+    .appbar-right {
+      justify-self: end;
+      padding: 0 8px;
+      height: 32px;
+      display: inline-flex; align-items: center;
+      border: 0; background: transparent;
+      font-size: 12.5px; font-weight: 600; color: var(--ck-ink-600);
+      white-space: nowrap;
+    }
+
+    .pbody {
+      flex: 1;
+      min-height: 0;
+      padding: 6px 12px 12px;
+      overflow: hidden;
+      background: var(--ck-canvas);
+    }
+    .pbody.has-bar { padding-bottom: 106px; }
+
+    /* ── Mobile cards ──────────────────────────────────────────────────── */
+    .pcard {
+      background: var(--ck-surface);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+    }
+    .pcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+    }
+    .ptitle {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+    }
+    .ptitle .cnt { color: var(--ck-green-deep); font-weight: 800; margin-left: 1px; }
+    .seller {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-size: 12px; line-height: 17px; font-weight: 600; color: var(--ck-ink-600);
+      white-space: nowrap;
+    }
+    .seller svg { color: var(--ck-ink-400); }
+    .plink {
+      border: 0;
+      background: transparent;
+      padding: 6px 2px 6px 8px;
+      margin: -6px -2px -6px 0;
+      font-size: 12.5px;
+      line-height: 17px;
+      font-weight: 700;
+      color: var(--ck-green-deep);
+      white-space: nowrap;
+    }
+
+    .prod { display: flex; gap: 11px; margin-top: 9px; }
+    .thumb {
+      flex: none;
+      width: 52px; height: 52px;
+      border-radius: 11px;
+      background: linear-gradient(160deg, #FFF9EF, #FFEFD6);
+      border: 1px solid #F4E6D2;
+      display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .thumb svg { width: 38px; height: 38px; }
+    .thumb.sm { width: 48px; height: 48px; border-radius: 10px; }
+    .thumb.sm svg { width: 34px; height: 34px; }
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-name {
+      font-size: 14px;
+      line-height: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prod-opt {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .prod-foot {
+      margin-top: 3px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .prod-foot b { font-size: 14px; font-weight: 700; color: var(--ck-ink-900); }
+
+    /* address block */
+    .addr-name {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .addr-name b { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ck-ink-900); }
+    .addr-name .muted { font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--ck-ink-500); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .chip-green { background: var(--ck-green-soft); color: var(--ck-green-deep); }
+    .chip-tint { background: var(--ck-green-tint); color: var(--ck-green-deep); }
+    .chip-gray { background: #F3F4F6; color: var(--ck-ink-600); }
+    .addr-line {
+      margin-top: 3px;
+      font-size: 13px;
+      line-height: 19px;
+      font-weight: 500;
+      color: var(--ck-ink-700);
+    }
+    .field-label {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--ck-ink-500);
+    }
+    .select {
+      margin-top: 4px;
+      height: 38px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--ck-line);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--ck-ink-800);
+      white-space: nowrap;
+    }
+    .select svg { color: var(--ck-ink-500); flex: none; }
+
+    /* rows */
+    .srow {
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ck-ink-600);
+      white-space: nowrap;
+    }
+    .srow b { font-size: 13.5px; font-weight: 600; color: var(--ck-ink-800); }
+    .srow b.sale { color: var(--ck-sale); }
+    .srow-list { margin-top: 2px; }
+    .srow + .srow { margin-top: 0; }
+    .reward-inline {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; line-height: 17px; font-weight: 700; color: var(--ck-green-deep);
+      white-space: nowrap;
+    }
+    .np-badge {
+      display: inline-grid; place-items: center;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: var(--ck-green-tint);
+      color: var(--ck-green-deep);
+      font-size: 10.5px;
+      line-height: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .pt-use { display: flex; align-items: center; gap: 6px; }
+    .pt-input {
+      width: 86px;
+      height: 32px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
+      border: 1px solid var(--ck-line);
+      border-radius: 9px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ck-ink-900);
+    }
+    .pt-input span { font-size: 12px; font-weight: 600; color: var(--ck-ink-600); }
+    .mini-btn {
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--ck-green-soft);
+      color: var(--ck-green-deep);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .helper {
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+
+    /* payment options (mobile) */
+    .pay-list { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .pay-row {
+      min-height: 44px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1.5px solid var(--ck-line);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .pay-row.selected { border-color: var(--ck-green); background: var(--ck-green-wash); }
+    .radio {
+      flex: none;
+      width: 19px; height: 19px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--ck-line-strong);
+      background: #FFFFFF;
+      display: grid; place-items: center;
+    }
+    .selected .radio { border-color: var(--ck-green); }
+    .selected .radio::after { content: ""; width: 9px; height: 9px; border-radius: 9999px; background: var(--ck-green); }
+    .pay-logo {
+      flex: none;
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
+      background: var(--ck-green);
+      color: #FFFFFF;
+    }
+    .pay-logo.neutral { background: #F3F4F6; color: var(--ck-ink-600); }
+    .pay-logo svg { width: 15px; height: 15px; }
+    .pay-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .pay-text b { font-size: 13.5px; line-height: 19px; font-weight: 700; color: var(--ck-ink-900); white-space: nowrap; }
+    .pay-text small { font-size: 11.5px; line-height: 15px; font-weight: 500; color: var(--ck-ink-500); white-space: nowrap; }
+    .pay-chev { margin-left: auto; color: var(--ck-ink-400); flex: none; }
+
+    /* totals */
+    .total-row {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ck-line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .total-row span { font-size: 14px; font-weight: 700; color: var(--ck-ink-900); }
+    .total-row strong {
+      font-size: 19px;
+      line-height: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ck-ink-900);
+    }
+    .total-row strong em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--ck-ink-700); margin-left: 1px; }
+
+    /* fixed bottom CTA inside phone frame */
+    .pcta {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 20;
+      padding: 10px 12px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--ck-line-soft);
+      box-shadow: 0 -6px 16px rgba(17, 24, 39, 0.06);
+    }
+    .cta {
+      width: 100%;
+      height: 52px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ck-green);
+      color: #FFFFFF;
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(3, 199, 90, 0.25);
+    }
+    .cta-terms {
+      margin-top: 5px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 15px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .cta-terms u { text-decoration: none; font-weight: 700; color: var(--ck-green-deep); }
+
+    /* ── Phone 2: complete ─────────────────────────────────────────────── */
+    .done-hero {
+      padding: 20px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .done-check {
+      width: 54px; height: 54px;
+      border-radius: 9999px;
+      background: var(--ck-green);
+      color: #FFFFFF;
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 8px var(--ck-green-tint);
+    }
+    .done-hero h2 {
+      margin-top: 16px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+    }
+    .done-hero p {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .divider { height: 1px; background: var(--ck-line); margin: 10px 0; }
+    .reward-strip {
+      margin-bottom: 8px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ck-green-soft);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--ck-green-deep);
+      white-space: nowrap;
+    }
+    .reward-strip b { font-weight: 800; }
+    .reward-strip svg { margin-left: auto; color: var(--ck-green-deep); }
+    .done-actions { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .done-note { margin-top: 14px; text-align: center; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); white-space: nowrap; }
+    .done-note u { text-decoration: none; font-weight: 700; color: var(--ck-green-deep); }
+    .btn-52 {
+      height: 52px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--ck-green);
+      color: #FFFFFF;
+      font-size: 16.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(3, 199, 90, 0.25);
+    }
+    .btn-48 {
+      height: 48px;
+      border: 1px solid var(--ck-line);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--ck-ink-800);
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .kv-row {
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 18px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .kv-row b { font-size: 12.5px; font-weight: 600; color: var(--ck-ink-800); }
+    .copy-btn {
+      height: 26px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--ck-green-soft);
+      color: var(--ck-green-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ── Phone 3: tracking ─────────────────────────────────────────────── */
+    .status-card { padding-bottom: 15px; }
+    .status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .status-top h2 {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ck-ink-900);
+      white-space: nowrap;
+    }
+    .status-sub {
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 19px;
+      font-weight: 500;
+      color: var(--ck-ink-600);
+      white-space: nowrap;
+    }
+    .prog {
+      margin-top: 12px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--ck-line);
+      overflow: hidden;
+    }
+    .prog span { display: block; height: 100%; border-radius: 9999px; background: var(--ck-green); }
+    .prog-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .prod-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .prod-row .prod-info { min-width: 0; }
+    .prod-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--ck-ink-500);
+      white-space: nowrap;
+    }
+    .link-sm {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ck-green-deep);
+      white-space: nowrap;
+    }
+    .shipping-rows { margin-top: 6px; }
+    .shipping-rows .kv-row + .kv-row { border-top: 1px solid #F3F4F6; }
+    .ship-addr { margin-top: 4px; }
+    .ship-addr .k { font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); }
+    .ship-addr .v { margin-top: 2px; font-size: 13px; line-height: 19px; font-weight: 500; color: var(--ck-ink-700); }
+
+    .tl { list-style: none; margin: 10px 0 0; padding: 0; }
+    .tl li {
+      position: relative;
+      padding: 0 0 17px 28px;
+    }
+    .tl li:last-child { padding-bottom: 0; }
+    .tl li::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 18px;
+      bottom: -1px;
+      width: 2px;
+      background: var(--ck-green);
+      border-radius: 2px;
+    }
+    .tl li:last-child::before { display: none; }
+    .tl li.upcoming::before { background: var(--ck-line); }
+    .tl .node {
+      position: absolute;
+      left: 0; top: 1px;
+      width: 16px; height: 16px;
+      border-radius: 9999px;
+      display: grid; place-items: center;
+      background: var(--ck-green);
+      color: #FFFFFF;
+    }
+    .tl li.upcoming .node { background: #FFFFFF; border: 2px solid var(--ck-line-strong); }
+    .tl li.active .node { box-shadow: 0 0 0 4px var(--ck-green-tint); }
+    .tl li.active .node::after { content: ""; width: 5px; height: 5px; border-radius: 9999px; background: #FFFFFF; }
+    .tl .tl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .tl .tl-title { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ck-ink-900); white-space: nowrap; }
+    .tl li.done .tl-title { font-weight: 600; color: var(--ck-ink-700); }
+    .tl li.upcoming .tl-title { color: var(--ck-ink-400); }
+    .tl .tl-time { font-size: 11.5px; line-height: 17px; font-weight: 600; color: var(--ck-ink-500); white-space: nowrap; flex: none; }
+    .tl li.upcoming .tl-time { color: var(--ck-ink-400); font-weight: 500; }
+    .tl .tl-desc { margin-top: 2px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--ck-ink-600); }
+    .tl li.upcoming .tl-desc { color: var(--ck-ink-400); }
+
+    .tbar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 20;
+      padding: 11px 12px 16px;
+      display: flex;
+      gap: 8px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--ck-line-soft);
+      box-shadow: 0 -6px 16px rgba(17, 24, 39, 0.06);
+    }
+    .tbar .btn-48 { flex: 1; height: 52px; }
+    .tbar .btn-52 { flex: 1.35; }
+
+    /* ══ Desktop frame ═══════════════════════════════════════════════════ */
+    .web-section { margin-top: 44px; }
+    .browser {
+      width: 1280px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px #D8DFE6, 0 30px 60px -30px rgba(17, 24, 39, 0.35);
+    }
+    .browser-bar {
+      height: 40px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #EEF1F4;
+      border-bottom: 1px solid #DDE3E9;
+    }
+    .dots { display: inline-flex; gap: 6px; flex: none; }
+    .dots i { width: 11px; height: 11px; border-radius: 9999px; background: #CFD6DD; display: block; }
+    .url {
+      width: 420px;
+      height: 26px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      font-family: var(--ck-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ck-ink-600);
+      white-space: nowrap;
+    }
+    .url svg { color: var(--ck-green-deep); flex: none; }
+    .url span { flex: 1; text-align: center; }
+    .bar-right { width: 39px; flex: none; }
+
+    .webpage { width: 1280px; height: 1134px; background: var(--ck-canvas); display: flex; flex-direction: column; overflow: hidden; }
+    .w-header {
+      flex: none;
+      height: 60px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--ck-line);
+    }
+    .w-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--ck-ink-900); white-space: nowrap; }
+    .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--ck-green);
+      display: grid; place-items: center;
+      color: #FFFFFF;
+    }
+    .w-search {
+      width: 320px;
+      height: 40px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ck-surface-2);
+      border: 1px solid var(--ck-line);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ck-ink-400);
+      white-space: nowrap;
+    }
+    .w-nav { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 13.5px; line-height: 18px; font-weight: 600; color: var(--ck-ink-700); white-space: nowrap; }
+    .w-nav .cart-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 3px; padding: 0 5px; border-radius: 9999px; background: var(--ck-green); color: #FFFFFF; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+
+    .w-main { flex: 1; min-height: 0; width: 1216px; margin: 0 auto; padding: 18px 0 20px; display: flex; flex-direction: column; }
+    .w-pagehead { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .w-crumb { font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); white-space: nowrap; }
+    .w-crumb b { color: var(--ck-ink-700); font-weight: 600; }
+    .w-pagehead h1 { margin-top: 2px; font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--ck-ink-900); white-space: nowrap; }
+
+    .steps { list-style: none; margin: 0 0 3px; padding: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .steps li { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--ck-ink-400); }
+    .steps li .sn {
+      width: 22px; height: 22px;
+      border-radius: 9999px;
+      display: grid; place-items: center;
+      background: #E5E7EB;
+      color: var(--ck-ink-500);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .steps li.done { color: var(--ck-ink-600); }
+    .steps li.done .sn { background: var(--ck-green-tint); color: var(--ck-green-deep); }
+    .steps li.active { color: var(--ck-ink-900); font-weight: 700; }
+    .steps li.active .sn { background: var(--ck-green); color: #FFFFFF; }
+    .steps li.line { width: 26px; height: 1px; background: var(--ck-line-strong); display: block; }
+
+    .w-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+    .w-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .wcard {
+      background: #FFFFFF;
+      border: 1px solid var(--ck-line-soft);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+    }
+    .wcard-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .wcard-title { font-size: 16.5px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ck-ink-900); white-space: nowrap; }
+    .wcard-head .seller { font-size: 12.5px; }
+
+    .w-prod { display: flex; align-items: center; gap: 14px; }
+    .w-prod .thumb { width: 64px; height: 64px; border-radius: 12px; }
+    .w-prod .thumb svg { width: 46px; height: 46px; }
+    .w-prod .prod-name { font-size: 15px; line-height: 22px; }
+    .w-prod .prod-opt { font-size: 13px; line-height: 19px; margin-top: 3px; }
+    .w-prod-price { margin-left: auto; text-align: right; white-space: nowrap; }
+    .w-prod-price b { display: block; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--ck-ink-900); }
+    .w-prod-price span { display: block; margin-top: 2px; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); }
+    .w-ship-row { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--ck-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ck-ink-600); white-space: nowrap; }
+    .w-ship-row b { font-weight: 700; color: var(--ck-ink-800); }
+    .w-ship-row .free { margin-left: 6px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12.5px; line-height: 17px; font-weight: 600; color: var(--ck-ink-600); white-space: nowrap; }
+    .w-input, .w-select {
+      height: 42px;
+      width: 100%;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--ck-line);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ck-ink-800);
+      white-space: nowrap;
+    }
+    .w-input.readonly { background: var(--ck-surface-2); color: var(--ck-ink-700); }
+    .w-select svg { color: var(--ck-ink-500); flex: none; }
+
+    .w-rows { display: flex; flex-direction: column; }
+    .w-drow {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .w-drow + .w-drow { border-top: 1px solid #F3F4F6; }
+    .w-drow .dl { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ck-ink-700); }
+    .w-drow .dl small { font-size: 12px; font-weight: 500; color: var(--ck-ink-500); }
+    .w-drow .dr { display: flex; align-items: center; gap: 8px; }
+    .w-drow .dr b { font-size: 14px; font-weight: 700; color: var(--ck-ink-900); }
+    .w-drow .dr b.sale { color: var(--ck-sale); }
+    .w-drow .dr .sub { font-size: 12px; font-weight: 500; color: var(--ck-ink-500); }
+    .coupon-pill {
+      height: 32px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--ck-line);
+      border-radius: 9px;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ck-ink-800);
+    }
+    .coupon-pill svg { color: var(--ck-ink-500); }
+    .pt-box { width: 96px; height: 36px; }
+    .pt-box .pt-input { width: 100%; height: 36px; }
+
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-opt {
+      min-height: 62px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--ck-line);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .pay-opt.selected { border-color: var(--ck-green); background: var(--ck-green-wash); }
+    .pay-opt .pay-text b { font-size: 13.5px; }
+    .pay-opt .pay-text small { font-size: 11.5px; }
+
+    /* summary card */
+    .sum-card { padding: 22px 24px 20px; }
+    .sum-card .wcard-title { margin-bottom: 12px; }
+    .sum-rows { display: flex; flex-direction: column; gap: 7px; }
+    .sum-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--ck-ink-600); white-space: nowrap; }
+    .sum-row b { font-weight: 600; color: var(--ck-ink-800); }
+    .sum-row b.sale { color: var(--ck-sale); }
+    .sum-total {
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ck-line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .sum-total span { font-size: 15px; font-weight: 700; color: var(--ck-ink-900); }
+    .sum-total strong { font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--ck-ink-900); }
+    .sum-total strong em { font-style: normal; font-size: 15px; font-weight: 700; color: var(--ck-ink-700); margin-left: 1px; }
+    .sum-reward { margin-top: 10px; padding: 9px 12px; display: flex; align-items: center; gap: 8px; background: var(--ck-green-soft); border-radius: 10px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ck-green-deep); white-space: nowrap; }
+    .sum-reward b { font-weight: 800; }
+    .agree { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ck-line); }
+    .agree-all { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ck-ink-900); white-space: nowrap; }
+    .agree-list { margin-top: 9px; padding-left: 28px; display: flex; flex-direction: column; gap: 6px; }
+    .agree-item { display: flex; align-items: center; gap: 7px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--ck-ink-600); white-space: nowrap; }
+    .agree-item em { font-style: normal; color: var(--ck-ink-500); }
+    .cb {
+      flex: none;
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      background: var(--ck-green);
+      display: grid; place-items: center;
+      color: #FFFFFF;
+    }
+    .cb.lg { width: 22px; height: 22px; }
+    .sum-cta { margin-top: 16px; width: 100%; height: 54px; border: 0; border-radius: 12px; background: var(--ck-green); color: #FFFFFF; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 1px 2px rgba(3, 199, 90, 0.25); }
+    .sum-cap { margin-top: 9px; text-align: center; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); white-space: nowrap; }
+
+    .w-foot { flex: none; padding: 14px 0 16px; text-align: center; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ck-ink-500); white-space: nowrap; }
+
+    .board-foot {
+      margin: 26px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 19px;
+      font-weight: 500;
+      color: var(--ck-ink-600);
+    }
+    .board-foot strong { font-weight: 700; color: var(--ck-ink-800); }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- ══ Board header ══════════════════════════════════════════════════ -->
+    <header class="board-head">
+      <div>
+        <p class="eyebrow">KR-DESIGN-SKILLS · NAVER-STYLE CHECKOUT</p>
+        <h1 class="board-title">한국형 주문서 <span class="dot">·</span> 결제 <span class="dot">·</span> 배송조회</h1>
+        <p class="board-sub">화이트 카드 + 네이버 그린(#03C75A) 포인트 — 390px 1열 주문서, 1280px 2열 체크아웃, 실시간 배송 타임라인</p>
+      </div>
+      <div class="checks" aria-label="검증 체크리스트">
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>390px · 가로 스크롤 0</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>Pretendard 로드</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>tabular-nums 원화</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>keep-all 줄바꿈</span>
+      </div>
+    </header>
+
+    <!-- ══ Mobile screens ════════════════════════════════════════════════ -->
+    <div class="phones">
+
+      <!-- 01 · 주문서 / 결제 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>01</b> 모바일 · 주문서 / 결제<span>390 × 1010</span></figcaption>
+        <div class="phone" aria-label="모바일 주문서 및 결제 화면">
+          <div class="statusbar">
+            <span class="time">9:41</span>
+            <span class="island" aria-hidden="true"></span>
+            <span class="status-icons" aria-hidden="true">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+              <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="appbar">
+            <button class="icon44" type="button" aria-label="뒤로 가기">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="appbar-title">주문서</span>
+            <button class="appbar-right" type="button">주문내역</button>
+          </div>
+
+          <div class="pbody has-bar">
+            <!-- 주문 상품 -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">주문 상품 <span class="cnt">1</span></h2>
+                <span class="seller">제주담장
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </span>
+              </div>
+              <div class="prod">
+                <span class="thumb" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><circle cx="20" cy="23.5" r="11" fill="#F59E0B"/><circle cx="15.5" cy="19.5" r="3.2" fill="#FCD34D" opacity=".8"/><path d="M19.5 12.5c3-4.2 7.4-4.6 10-3.4-1.8 3.4-5.4 5.6-10 3.4z" fill="#16A34A"/><path d="M19.6 18v-5.6" stroke="#8B5A2B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div class="prod-info">
+                  <p class="prod-name">제주 유기농 감귤 5kg (특대)</p>
+                  <p class="prod-opt">옵션: 5kg · 1박스</p>
+                  <div class="prod-foot"><span>수량 1개</span><b>28,900원</b></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 배송지 -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">배송지</h2>
+                <button class="plink" type="button">변경</button>
+              </div>
+              <div class="addr-name">
+                <b>김도현</b>
+                <span class="chip chip-green">기본배송지</span>
+                <span class="muted">010-4821-7350</span>
+              </div>
+              <p class="addr-line">경기도 성남시 분당구 판교역로 166, 101동 1203호 (백현동)</p>
+              <label class="field-label" for="req-m">배송 요청사항</label>
+              <div class="select" id="req-m">
+                <span>문 앞에 놓아주세요</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </section>
+
+            <!-- 할인 · 포인트 -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">할인·포인트</h2>
+                <span class="reward-inline"><span class="np-badge">N+</span>+289P 적립 예정</span>
+              </div>
+              <div class="srow-list">
+                <div class="srow"><span>상품 할인</span><b class="sale">−3,000원</b></div>
+                <div class="srow"><span>쿠폰 할인</span><b class="sale">−2,000원</b></div>
+                <div class="srow">
+                  <span>포인트 사용</span>
+                  <div class="pt-use">
+                    <span class="pt-input">0<span>P</span></span>
+                    <button class="mini-btn" type="button">전액 사용</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 결제 수단 -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">결제 수단</h2>
+              </div>
+              <div class="pay-list" role="radiogroup" aria-label="결제 수단">
+                <div class="pay-row selected" role="radio" aria-checked="true">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-logo" aria-hidden="true">G</span>
+                  <span class="pay-text"><b>그린페이 머니·포인트</b><small>잔액 45,200원 · 289P 적립 예정</small></span>
+                </div>
+                <div class="pay-row" role="radio" aria-checked="false">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-logo neutral" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                  </span>
+                  <span class="pay-text"><b>신용/체크카드</b><small>등록 카드 2장</small></span>
+                </div>
+                <div class="pay-row" role="radio" aria-checked="false">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-logo neutral" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 20h18"/></svg>
+                  </span>
+                  <span class="pay-text"><b>계좌이체</b><small>실시간 이체</small></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 결제 금액 -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">결제 금액</h2>
+              </div>
+              <div class="srow-list">
+                <div class="srow"><span>상품금액</span><b>28,900원</b></div>
+                <div class="srow"><span>배송비</span><b>+3,000원</b></div>
+                <div class="srow"><span>할인·포인트</span><b class="sale">−5,000원</b></div>
+              </div>
+              <div class="total-row">
+                <span>총 결제 금액</span>
+                <strong>26,900<em>원</em></strong>
+              </div>
+            </section>
+          </div>
+
+          <div class="pcta">
+            <button class="cta" type="button">26,900원 결제하기</button>
+            <p class="cta-terms">결제 시 <u>이용약관</u> 및 <u>개인정보 처리방침</u>에 동의합니다</p>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 02 · 결제 완료 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>02</b> 모바일 · 결제 완료<span>390 × 1010</span></figcaption>
+        <div class="phone" aria-label="모바일 결제 완료 화면">
+          <div class="statusbar">
+            <span class="time">9:41</span>
+            <span class="island" aria-hidden="true"></span>
+            <span class="status-icons" aria-hidden="true">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+              <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="appbar">
+            <button class="icon44" type="button" aria-label="닫기">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <span class="appbar-title">주문 완료</span>
+            <button class="appbar-right" type="button">홈</button>
+          </div>
+
+          <div class="pbody">
+            <div class="done-hero">
+              <span class="done-check" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <h2>결제가 완료되었어요</h2>
+              <p>주문번호 20261220-84921736</p>
+            </div>
+
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">주문 상품</h2>
+                <span class="seller">제주담장</span>
+              </div>
+              <div class="prod">
+                <span class="thumb sm" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><circle cx="20" cy="23.5" r="11" fill="#F59E0B"/><circle cx="15.5" cy="19.5" r="3.2" fill="#FCD34D" opacity=".8"/><path d="M19.5 12.5c3-4.2 7.4-4.6 10-3.4-1.8 3.4-5.4 5.6-10 3.4z" fill="#16A34A"/><path d="M19.6 18v-5.6" stroke="#8B5A2B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div class="prod-info">
+                  <p class="prod-name">제주 유기농 감귤 5kg (특대)</p>
+                  <p class="prod-opt">옵션: 5kg · 1박스 · 수량 1개</p>
+                  <div class="prod-foot"><span>배송비 포함</span><b>26,900원</b></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="srow"><span>결제 금액</span><b>26,900원</b></div>
+            </section>
+
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">배송지</h2>
+              </div>
+              <div class="addr-name">
+                <b>김도현</b>
+                <span class="muted">010-4821-7350</span>
+              </div>
+              <p class="addr-line">경기도 성남시 분당구 판교역로 166, 101동 1203호 (백현동)</p>
+              <p class="addr-line" style="margin-top:6px"><span class="chip chip-gray">배송 요청사항</span> <span style="font-size:12.5px;color:#4B5563">문 앞에 놓아주세요</span></p>
+            </section>
+
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">결제 정보</h2>
+              </div>
+              <div class="kv-row"><span>주문번호</span><span style="display:inline-flex;align-items:center;gap:6px"><b>20261220-84921736</b><button class="copy-btn" type="button">복사</button></span></div>
+              <div class="kv-row"><span>결제일시</span><b>2026. 12. 20. 오후 2:31</b></div>
+              <div class="kv-row"><span>결제수단</span><b>그린페이 머니·포인트</b></div>
+            </section>
+
+            <div class="reward-strip">
+              <span class="np-badge">N+</span>
+              <span><b>289P</b>가 적립 예정이에요</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+
+            <div class="done-actions">
+              <button class="btn-52" type="button">배송 조회하기</button>
+              <button class="btn-48" type="button">쇼핑 계속하기</button>
+            </div>
+            <p class="done-note">영수증과 주문 내역은 <u>주문내역</u>에서 확인할 수 있어요</p>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 03 · 배송조회 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>03</b> 모바일 · 배송 조회<span>390 × 1010</span></figcaption>
+        <div class="phone" aria-label="모바일 배송 조회 화면">
+          <div class="statusbar">
+            <span class="time">9:41</span>
+            <span class="island" aria-hidden="true"></span>
+            <span class="status-icons" aria-hidden="true">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+              <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+              <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="appbar">
+            <button class="icon44" type="button" aria-label="뒤로 가기">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="appbar-title">배송 조회</span>
+            <button class="appbar-right" type="button">홈</button>
+          </div>
+
+          <div class="pbody has-bar">
+            <!-- status hero -->
+            <section class="pcard status-card">
+              <div class="status-top">
+                <h2>배송 중</h2>
+                <span class="chip chip-tint">오늘 도착 예정</span>
+              </div>
+              <p class="status-sub">12월 20일 (일) 오후 6시 전 도착 예정</p>
+              <div class="prog" role="img" aria-label="배송 5단계 중 4단계 진행"><span style="width:80%"></span></div>
+              <div class="prog-meta"><span>주문일 12월 19일</span><span>배송 단계 4 / 5</span></div>
+            </section>
+
+            <!-- product -->
+            <section class="pcard" style="padding-top:12px;padding-bottom:12px">
+              <div class="prod-row">
+                <span class="thumb sm" aria-hidden="true">
+                  <svg viewBox="0 0 40 40"><circle cx="20" cy="23.5" r="11" fill="#F59E0B"/><circle cx="15.5" cy="19.5" r="3.2" fill="#FCD34D" opacity=".8"/><path d="M19.5 12.5c3-4.2 7.4-4.6 10-3.4-1.8 3.4-5.4 5.6-10 3.4z" fill="#16A34A"/><path d="M19.6 18v-5.6" stroke="#8B5A2B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <div class="prod-info">
+                  <p class="prod-name">제주 유기농 감귤 5kg (특대)</p>
+                  <p class="prod-sub">1개 · 26,900원</p>
+                </div>
+                <span class="link-sm">주문 상세</span>
+              </div>
+            </section>
+
+            <!-- shipping info -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">배송 정보</h2>
+              </div>
+              <div class="shipping-rows">
+                <div class="kv-row"><span>택배사</span><b>CJ대한통운</b></div>
+                <div class="kv-row">
+                  <span>운송장번호</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px"><b>6412-8390-1175</b><button class="copy-btn" type="button">복사</button></span>
+                </div>
+                <div class="kv-row"><span>받는 분</span><b>김도현 · 010-4821-7350</b></div>
+              </div>
+              <div class="ship-addr">
+                <p class="k">받는 주소</p>
+                <p class="v">경기도 성남시 분당구 판교역로 166, 101동 1203호 (백현동)</p>
+              </div>
+            </section>
+
+            <!-- timeline -->
+            <section class="pcard">
+              <div class="pcard-head">
+                <h2 class="ptitle">배송 진행 상황</h2>
+                <span style="font-size:11.5px;font-weight:500;color:#6B7280;white-space:nowrap">최근 업데이트 오전 9:12</span>
+              </div>
+              <ol class="tl">
+                <li class="upcoming">
+                  <span class="node" aria-hidden="true"></span>
+                  <div class="tl-head"><span class="tl-title">배송 완료</span><span class="tl-time">오늘 오후 6시 전</span></div>
+                  <p class="tl-desc">도착 예정입니다.</p>
+                </li>
+                <li class="active">
+                  <span class="node" aria-hidden="true"></span>
+                  <div class="tl-head"><span class="tl-title">배송 출발</span><span class="tl-time">12월 20일 오전 9:12</span></div>
+                  <p class="tl-desc">판교 배송센터에서 출발했습니다.</p>
+                </li>
+                <li class="done">
+                  <span class="node" aria-hidden="true">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <div class="tl-head"><span class="tl-title">허브 터미널 입고</span><span class="tl-time">12월 20일 오전 6:40</span></div>
+                  <p class="tl-desc">곤지암 터미널에 입고되었습니다.</p>
+                </li>
+                <li class="done">
+                  <span class="node" aria-hidden="true">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <div class="tl-head"><span class="tl-title">상품 인수</span><span class="tl-time">12월 19일 오후 8:40</span></div>
+                  <p class="tl-desc">동판교 대리점에서 상품을 인수했습니다.</p>
+                </li>
+                <li class="done">
+                  <span class="node" aria-hidden="true">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <div class="tl-head"><span class="tl-title">결제 완료</span><span class="tl-time">12월 19일 오후 2:31</span></div>
+                  <p class="tl-desc">주문과 결제가 완료되었습니다.</p>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <div class="tbar">
+            <button class="btn-48" type="button">배송 문의</button>
+            <button class="btn-52" type="button">수령 확인</button>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- ══ Desktop checkout ══════════════════════════════════════════════ -->
+    <section class="web-section">
+      <p class="section-label"><b>04 · DESKTOP</b> 데스크톱 웹 — 2열 주문서 / 결제 <span>form 800px + sticky summary 380px · 1280 × 1134</span></p>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+            <span>jejudamjang.kr/order/checkout</span>
+          </span>
+          <span class="bar-right" aria-hidden="true"></span>
+        </div>
+
+        <div class="webpage">
+          <header class="w-header">
+            <span class="w-brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c-.4-8 4.6-13.6 14-14 .6 9.2-5 14.4-14 14Z"/><path d="M5 19c3.6-4.4 7.4-7.4 11.5-9.6"/></svg>
+              </span>
+              초록장터
+            </span>
+            <div class="w-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              상품, 브랜드, 카테고리 검색
+            </div>
+            <nav class="w-nav">
+              <span>장바구니<span class="cart-n">2</span></span>
+              <span>주문내역</span>
+              <span>내정보</span>
+            </nav>
+          </header>
+
+          <main class="w-main">
+            <div class="w-pagehead">
+              <div>
+                <p class="w-crumb">주문/결제 › <b>주문서</b></p>
+                <h1>주문서</h1>
+              </div>
+              <ol class="steps" aria-label="주문 단계">
+                <li class="done"><span class="sn" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>장바구니</li>
+                <li class="line" aria-hidden="true"></li>
+                <li class="active" aria-current="step"><span class="sn">2</span>주문서</li>
+                <li class="line" aria-hidden="true"></li>
+                <li><span class="sn">3</span>결제 완료</li>
+              </ol>
+            </div>
+
+            <div class="w-grid">
+              <!-- left column -->
+              <div class="w-col">
+                <!-- 주문 상품 -->
+                <section class="wcard">
+                  <div class="wcard-head">
+                    <h2 class="wcard-title">주문 상품</h2>
+                    <span class="seller">제주담장
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                  </div>
+                  <div class="w-prod">
+                    <span class="thumb" aria-hidden="true">
+                      <svg viewBox="0 0 40 40"><circle cx="20" cy="23.5" r="11" fill="#F59E0B"/><circle cx="15.5" cy="19.5" r="3.2" fill="#FCD34D" opacity=".8"/><path d="M19.5 12.5c3-4.2 7.4-4.6 10-3.4-1.8 3.4-5.4 5.6-10 3.4z" fill="#16A34A"/><path d="M19.6 18v-5.6" stroke="#8B5A2B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </span>
+                    <div class="prod-info">
+                      <p class="prod-name">제주 유기농 감귤 5kg (특대)</p>
+                      <p class="prod-opt">옵션: 5kg · 1박스 · 수량 1개</p>
+                    </div>
+                    <div class="w-prod-price"><b>28,900원</b><span>개당 28,900원</span></div>
+                  </div>
+                  <div class="w-ship-row">
+                    <span>배송비 <span class="chip chip-green free">제주담장 직접배송</span></span>
+                    <b>3,000원</b>
+                  </div>
+                </section>
+
+                <!-- 배송지 정보 -->
+                <section class="wcard">
+                  <div class="wcard-head">
+                    <h2 class="wcard-title">배송지 정보</h2>
+                    <span style="display:inline-flex;align-items:center;gap:8px">
+                      <span class="chip chip-green">기본배송지</span>
+                      <button class="plink" type="button" style="padding:0;margin:0">변경</button>
+                    </span>
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label>받는 분</label>
+                      <div class="w-input readonly">김도현</div>
+                    </div>
+                    <div class="form-field">
+                      <label>연락처</label>
+                      <div class="w-input readonly">010-4821-7350</div>
+                    </div>
+                    <div class="form-field full">
+                      <label>주소</label>
+                      <div class="w-input readonly">경기도 성남시 분당구 판교역로 166, 101동 1203호 (백현동)</div>
+                    </div>
+                    <div class="form-field full">
+                      <label>배송 요청사항</label>
+                      <div class="w-select">
+                        <span>문 앞에 놓아주세요</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 할인 · 포인트 -->
+                <section class="wcard">
+                  <div class="wcard-head">
+                    <h2 class="wcard-title">할인·포인트</h2>
+                    <span class="chip chip-gray">보유 포인트 1,240P</span>
+                  </div>
+                  <div class="w-rows">
+                    <div class="w-drow">
+                      <span class="dl">상품 할인 <small>자동 적용</small></span>
+                      <span class="dr"><b class="sale">−3,000원</b></span>
+                    </div>
+                    <div class="w-drow">
+                      <span class="dl">쿠폰 할인 <span class="chip chip-tint">N+ 쿠폰</span></span>
+                      <span class="dr">
+                        <span class="coupon-pill">2,000원 쿠폰 적용
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                        <b class="sale">−2,000원</b>
+                      </span>
+                    </div>
+                    <div class="w-drow">
+                      <span class="dl">포인트 사용 <small>최대 26,900P</small></span>
+                      <span class="dr">
+                        <span class="pt-input pt-box">0<span>P</span></span>
+                        <button class="mini-btn" type="button" style="height:36px">전액 사용</button>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 결제 수단 -->
+                <section class="wcard">
+                  <div class="wcard-head">
+                    <h2 class="wcard-title">결제 수단</h2>
+                    <span class="seller">289P 적립 예정</span>
+                  </div>
+                  <div class="pay-grid" role="radiogroup" aria-label="결제 수단">
+                    <div class="pay-opt selected" role="radio" aria-checked="true">
+                      <span class="radio" aria-hidden="true"></span>
+                      <span class="pay-logo" aria-hidden="true">G</span>
+                      <span class="pay-text"><b>그린페이 머니·포인트</b><small>잔액 45,200원</small></span>
+                    </div>
+                    <div class="pay-opt" role="radio" aria-checked="false">
+                      <span class="radio" aria-hidden="true"></span>
+                      <span class="pay-logo neutral" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                      </span>
+                      <span class="pay-text"><b>신용/체크카드</b><small>등록 카드 2장</small></span>
+                    </div>
+                    <div class="pay-opt" role="radio" aria-checked="false">
+                      <span class="radio" aria-hidden="true"></span>
+                      <span class="pay-logo neutral" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8"/><path d="M9.5 10v8"/><path d="M14.5 10v8"/><path d="M19 10v8"/><path d="M3 20h18"/></svg>
+                      </span>
+                      <span class="pay-text"><b>계좌이체</b><small>실시간 이체</small></span>
+                    </div>
+                    <div class="pay-opt" role="radio" aria-checked="false">
+                      <span class="radio" aria-hidden="true"></span>
+                      <span class="pay-logo neutral" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h12"/><path d="M6 12h6"/><path d="M6 16h9"/></svg>
+                      </span>
+                      <span class="pay-text"><b>무통장입금</b><small>입금 확인 후 발송</small></span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- right summary -->
+              <aside class="wcard sum-card" aria-label="최종 결제 금액">
+                <h2 class="wcard-title">최종 결제 금액</h2>
+                <div class="sum-rows">
+                  <div class="sum-row"><span>상품금액</span><b>28,900원</b></div>
+                  <div class="sum-row"><span>배송비</span><b>+3,000원</b></div>
+                  <div class="sum-row"><span>할인</span><b class="sale">−5,000원</b></div>
+                  <div class="sum-row"><span>포인트 사용</span><b>0원</b></div>
+                </div>
+                <div class="sum-total">
+                  <span>총 결제 금액</span>
+                  <strong>26,900<em>원</em></strong>
+                </div>
+                <div class="sum-reward">
+                  <span class="np-badge">N+</span>
+                  <span><b>289P</b> 적립 예정</span>
+                </div>
+
+                <div class="agree">
+                  <div class="agree-all">
+                    <span class="cb lg" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    전체 동의
+                  </div>
+                  <div class="agree-list">
+                    <div class="agree-item">
+                      <span class="cb" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      전자상거래 이용약관 동의 <em>(필수)</em>
+                    </div>
+                    <div class="agree-item">
+                      <span class="cb" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      개인정보 수집·이용 동의 <em>(필수)</em>
+                    </div>
+                    <div class="agree-item">
+                      <span class="cb" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      결제 진행 동의 <em>(필수)</em>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="sum-cta" type="button">26,900원 결제하기</button>
+                <p class="sum-cap">결제 버튼을 누르면 26,900원이 결제됩니다</p>
+              </aside>
+            </div>
+          </main>
+
+          <footer class="w-foot">초록장터 · 고객센터 1588-0000 (평일 09:00–18:00) · 샘플 데이터</footer>
+        </div>
+      </div>
+    </section>
+
+    <p class="board-foot">
+      모든 화면은 <strong>skills/kr-checkout-ui/SKILL.md</strong> 규칙만으로 제작한 예시입니다 — 화이트 카드 + <strong>#03C75A</strong> 그린 포인트, 390px 1열 주문서, 1280px 2열 체크아웃, 배송 타임라인. 상호·결제 브랜드·수치는 가상의 샘플입니다.
+    </p>
+  </div>
+</body>
+</html>
