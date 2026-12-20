@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kr-design-skills v1.9 — 8개 한국형 UI 스킬 쇼케이스</title>
+  <meta name="description" content="AI 코딩 에이전트를 위한 한국형 UI 디자인 스킬 8종을 한 화면에서 미리 보고 독립 실행 HTML 데모로 열어 보는 쇼케이스." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --paper: #FAF7F0;
+      --paper-2: #F1ECE1;
+      --card: #FFFFFF;
+      --ink: #171512;
+      --ink-2: #4A453C;
+      --muted: #7D766A;
+      --hairline: #E2DBCE;
+      --hairline-strong: #C9C0AE;
+      --accent: #C4502A;
+      --accent-soft: #F6E3D8;
+      --olive: #3F4A32;
+      --teal: #0E6B63;
+      --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+      --radius-lg: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    code { font-family: var(--font-mono); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1200px, 100% - 48px);
+      margin: 0 auto;
+    }
+
+    /* ── Masthead ─────────────────────────────────────────────────────── */
+    .masthead {
+      padding: 28px 0 56px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand .mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+      flex: none;
+    }
+
+    .brand .ver {
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 11px;
+      line-height: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .topnav a {
+      color: var(--ink-2);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .topnav a:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      padding-top: 56px;
+    }
+
+    .kicker {
+      margin: 0 0 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 4.9vw, 68px);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .br-wide { display: none; }
+
+    @media (min-width: 1021px) {
+      .br-narrow { display: none; }
+      .br-wide { display: inline; }
+    }
+
+    .hero-side {
+      padding-bottom: 6px;
+    }
+
+    .lede {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .install {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 12px 12px 18px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .install code {
+      font-size: 13.5px;
+      line-height: 22px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .install code::-webkit-scrollbar { display: none; }
+
+    .install .dollar { color: #9AA391; margin-right: 8px; user-select: none; }
+
+    .copy {
+      flex: none;
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .copy:hover { background: #A9411F; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 48px 0 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stats > div {
+      padding: 18px 20px 18px 0;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .stats > div:last-child { border-right: 0; }
+
+    .stats dt {
+      margin: 0 0 4px;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .stats dd {
+      margin: 0;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .stats dd small {
+      font-size: 13px;
+       font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    /* ── Sections ─────────────────────────────────────────────────────── */
+    .section {
+      padding: 72px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      max-width: 460px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    /* ── Skill grid ───────────────────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--hairline-strong);
+      box-shadow: 0 18px 36px -24px rgba(23, 21, 18, 0.35);
+    }
+
+    .thumb {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 11;
+      padding: 14px;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+    }
+
+    .thumb .no {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(23, 21, 18, 0.86);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 20px 18px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title h3 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .type {
+      flex: none;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 17px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .type.skill { background: var(--accent-soft); color: #8C3719; }
+    .type.design { background: #E6EAD9; color: var(--olive); }
+
+    .card-desc {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .card-desc code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--paper-2);
+      font-size: 0.9em;
+      color: var(--ink);
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .card-links a {
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .card-links a:first-child { color: var(--accent); }
+    .card-links a:last-child { color: var(--ink-2); }
+    .card-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── Lint band ────────────────────────────────────────────────────── */
+    .lint-band { padding-bottom: 24px; }
+
+    .lint-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 44px;
+      padding: 44px;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .lint-panel .kicker { color: #E39A7E; margin-bottom: 14px; }
+
+    .lint-panel h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--paper);
+    }
+
+    .lint-panel .lint-intro {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #D6D1C4;
+      font-weight: 500;
+    }
+
+    .rules {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid rgba(250, 247, 240, 0.16);
+    }
+
+    .rules li {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(250, 247, 240, 0.16);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .rules b {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E39A7E;
+      letter-spacing: 0.02em;
+    }
+
+    .rules strong { color: var(--paper); font-weight: 700; }
+    .rules span { color: #BDB7A8; }
+
+    .terminal {
+      align-self: start;
+      border-radius: 12px;
+      background: #0E0D0B;
+      border: 1px solid rgba(250, 247, 240, 0.14);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(250, 247, 240, 0.12);
+    }
+
+    .terminal-bar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: rgba(250, 247, 240, 0.22);
+    }
+
+    .terminal-bar span {
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 16px;
+      color: #8F8A7D;
+      letter-spacing: 0.02em;
+    }
+
+    .terminal pre {
+      margin: 0;
+      padding: 18px 18px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.75;
+      letter-spacing: -0.01em;
+      color: #E8E3D6;
+      white-space: pre;
+    }
+
+    .terminal .cmd { color: #F4C9B4; }
+    .terminal .ok { color: #8FD3A8; }
+    .terminal .dim { color: #8F8A7D; }
+    .terminal .warnline { color: #E8C77A; }
+
+    .lint-note {
+      margin: 18px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #BDB7A8;
+    }
+
+    .lint-note a { color: #F4C9B4; text-underline-offset: 3px; }
+
+    /* ── Footer ───────────────────────────────────────────────────────── */
+    .site-foot {
+      margin-top: 64px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .site-foot a {
+      color: var(--ink-2);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-foot a:hover { color: var(--accent); }
+
+    .site-foot .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; align-items: start; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lint-panel { grid-template-columns: 1fr; padding: 32px; gap: 28px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(1200px, 100% - 32px); }
+      .masthead { padding-bottom: 40px; }
+      .topnav { gap: 14px; }
+      .topnav a:not(:first-child) { display: none; }
+      .hero { padding-top: 36px; }
+      .lede { font-size: 15.5px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats > div { border-bottom: 1px solid var(--hairline); padding: 14px 12px 14px 0; }
+      .stats > div:nth-child(2) { border-right: 0; }
+      .stats > div:nth-last-child(-n+2) { border-bottom: 0; }
+      .section { padding-top: 52px; }
+      .grid { grid-template-columns: 1fr; gap: 20px; }
+      .lint-panel { padding: 24px 20px; border-radius: 16px; }
+      .rules li { grid-template-columns: 62px minmax(0, 1fr); }
+      .terminal pre { font-size: 11px; }
+      .install { padding-left: 14px; }
+      .install code { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="https://github.com/pyojeonglim/kr-design-skills">
+          <span class="mark" aria-hidden="true"></span>
+          kr-design-skills
+          <span class="ver">v1.9</span>
+        </a>
+        <nav class="topnav" aria-label="페이지 내 이동">
+          <a href="https://github.com/pyojeonglim/kr-design-skills">GitHub ↗</a>
+          <a href="#skills">8개 스킬</a>
+          <a href="#lint">kr_lint</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div>
+          <p class="kicker">SHOWCASE · 한국형 UI 디자인 스킬</p>
+          <h1>AI 에이전트가<br /><em>한국형 UI</em>를<br class="br-narrow" /> 만들게 하는<br class="br-wide" /> 8개의 규칙</h1>
+        </div>
+        <div class="hero-side">
+          <p class="lede">
+            프리텐다드 타이포그래피, <code>word-break: keep-all</code> 한글 줄바꿈,
+            <code>1,234,000원</code> 고정폭 숫자, 카카오·네이버 공식 버튼 스펙까지.
+            보라색 그라데이션 템플릿 대신 한국 제품 팀의 문법을 코딩 에이전트에게
+            그대로 복사해 주는 디자인 스타터 팩입니다.
+          </p>
+          <div class="install">
+            <code><span class="dollar" aria-hidden="true">$</span>npx skills add pyojeonglim/kr-design-skills</code>
+            <button class="copy" type="button" data-copy="npx skills add pyojeonglim/kr-design-skills">복사</button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>SKILLS</dt>
+          <dd>8 <small>개 독립 스킬</small></dd>
+        </div>
+        <div>
+          <dt>KR_LINT RULES</dt>
+          <dd>5 <small>개 자동 검증</small></dd>
+        </div>
+        <div>
+          <dt>DEPENDENCIES</dt>
+          <dd>0 <small>파이썬 표준 라이브러리</small></dd>
+        </div>
+        <div>
+          <dt>LICENSE</dt>
+          <dd>MIT</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">8개 스킬 한눈에 보기</h2>
+        <p>
+          카드의 미리보기나 <strong>Demo HTML</strong>을 누르면 독립 실행 데모가 새 탭에서 열립니다.
+          여덟 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다.
+        </p>
+      </div>
+
+      <ul class="grid">
+        <li class="card">
+          <a class="thumb" href="figma-to-kr-ui-demo.html">
+            <img src="figma-to-kr-ui.png" alt="figma-to-kr-ui 미리보기: Figma Inspector 스펙 패널에서 390px 한국형 예약 확인 화면으로 변환된 화면" loading="lazy" />
+            <span class="no">01 · SKILL.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>figma-to-kr-ui</h3>
+              <span class="type skill">SKILL.md</span>
+            </div>
+            <p class="card-desc">Figma 프레임과 Variables를 <code>--kr-*</code> 토큰, Auto Layout 기반 한국형 프로덕션 UI 코드로 변환합니다.</p>
+            <div class="card-links">
+              <a href="figma-to-kr-ui-demo.html">Demo HTML →</a>
+              <a href="../skills/figma-to-kr-ui/SKILL.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="toss-clean-ui-demo.html">
+            <img src="toss-clean-ui.png" alt="toss-clean-ui 미리보기: 쿨그레이 배경에 그림자 없는 흰 카드와 1,234,000원 금액이 있는 토스풍 소비 화면" loading="lazy" />
+            <span class="no">02 · DESIGN.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>toss-clean-ui</h3>
+              <span class="type design">DESIGN.md</span>
+            </div>
+            <p class="card-desc">쿨그레이 캔버스, 그림자 없는 흰색 24px 카드, 1,234,000원 고정폭 숫자 중심의 토스급 핀테크 화면.</p>
+            <div class="card-links">
+              <a href="toss-clean-ui-demo.html">Demo HTML →</a>
+              <a href="../skills/toss-clean-ui/DESIGN.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="editorial-card-news-demo.html">
+            <img src="editorial-card-news.png" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 한국어 카드뉴스 슬라이드" loading="lazy" />
+            <span class="no">03 · SKILL.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>editorial-card-news</h3>
+              <span class="type skill">SKILL.md</span>
+            </div>
+            <p class="card-desc">1080×1350 인스타 카드뉴스. 슬라이드당 한 메시지, 정치색을 피한 종이빛 에디토리얼 팔레트.</p>
+            <div class="card-links">
+              <a href="editorial-card-news-demo.html">Demo HTML →</a>
+              <a href="../skills/editorial-card-news/SKILL.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="seongsu-pop-landing-demo.html">
+            <img src="seongsu-pop-landing.png" alt="seongsu-pop-landing 미리보기: 따뜻한 종이빛 배경에 큰 검정 한글 타이포와 잉크색 포스터가 있는 팝업 랜딩페이지" loading="lazy" />
+            <span class="no">04 · DESIGN.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>seongsu-pop-landing</h3>
+              <span class="type design">DESIGN.md</span>
+            </div>
+            <p class="card-desc">큰 검정 한글 디스플레이 타이포와 헤어라인 구분선, 모바일 하단 고정 CTA가 있는 팝업·전시 랜딩.</p>
+            <div class="card-links">
+              <a href="seongsu-pop-landing-demo.html">Demo HTML →</a>
+              <a href="../skills/seongsu-pop-landing/DESIGN.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="kr-proposal-pptx-demo.html">
+            <img src="kr-proposal-pptx.png" alt="kr-proposal-pptx 미리보기: 16:9 한국형 제안서 장표 3장 — 네이비 표지와 KPI 숫자 박스, 액션 타이틀" loading="lazy" />
+            <span class="no">05 · SKILL.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>kr-proposal-pptx</h3>
+              <span class="type skill">SKILL.md</span>
+            </div>
+            <p class="card-desc">결론 한 줄 액션 타이틀 → 핵심 요약 콜아웃 → 전략 비교 카드 → KPI 숫자 박스로 읽히는 16:9 장표.</p>
+            <div class="card-links">
+              <a href="kr-proposal-pptx-demo.html">Demo HTML →</a>
+              <a href="../skills/kr-proposal-pptx/SKILL.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="kr-saas-dashboard-demo.html">
+            <img src="kr-saas-dashboard.png" alt="kr-saas-dashboard 미리보기: 240px 사이드바와 KPI 카드 4개, 원화 금액이 우측 정렬된 정산 내역 표가 있는 한국형 SaaS 대시보드" loading="lazy" />
+            <span class="no">06 · SKILL.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>kr-saas-dashboard</h3>
+              <span class="type skill">SKILL.md</span>
+            </div>
+            <p class="card-desc">한글과 원화를 넣어도 표와 숫자 열이 무너지지 않는 한국형 B2B 어드민·정산 대시보드.</p>
+            <div class="card-links">
+              <a href="kr-saas-dashboard-demo.html">Demo HTML →</a>
+              <a href="../skills/kr-saas-dashboard/SKILL.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="kr-checkout-ui-demo.html">
+            <img src="kr-checkout-ui.png" alt="kr-checkout-ui 미리보기: #F5F6F8 캔버스 위 흰 카드와 #00DE5A 결제 버튼의 한국형 주문서·결제·배송조회 화면" loading="lazy" />
+            <span class="no">07 · SKILL.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>kr-checkout-ui</h3>
+              <span class="type skill">SKILL.md</span>
+            </div>
+            <p class="card-desc">네이버페이·네이버쇼핑 실제 화면을 대조한 주문서, 결제, 주문 완료, 배송조회 타임라인.</p>
+            <div class="card-links">
+              <a href="kr-checkout-ui-demo.html">Demo HTML →</a>
+              <a href="../skills/kr-checkout-ui/SKILL.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="card">
+          <a class="thumb" href="kr-social-auth-demo.html">
+            <img src="kr-social-auth.png" alt="kr-social-auth 미리보기: 카카오·네이버·Apple 공식 규격 버튼과 약관 동의 바텀시트가 있는 한국형 소셜 로그인 화면" loading="lazy" />
+            <span class="no">08 · DESIGN.md</span>
+          </a>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>kr-social-auth</h3>
+              <span class="type design">DESIGN.md</span>
+            </div>
+            <p class="card-desc">카카오 <code>#FEE500</code> r12, 네이버 로그인 <code>#03A94D</code> r8, Apple 43% 타이틀을 1:1 대조한 로그인과 약관 바텀시트.</p>
+            <div class="card-links">
+              <a href="kr-social-auth-demo.html">Demo HTML →</a>
+              <a href="../skills/kr-social-auth/DESIGN.md">Skill Spec</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section lint-band" id="lint" aria-labelledby="lint-title">
+      <div class="lint-panel">
+        <div>
+          <p class="kicker">AUTOMATED CHECK · scripts/kr_lint.py</p>
+          <h2 id="lint-title">한국형 UI, 눈대중 대신<br />5가지 자동 검증</h2>
+          <p class="lint-intro">
+            AI가 만든 HTML이 한국 UI 규칙을 지켰는지 의존성 없는 파이썬 스크립트 하나로 확인합니다.
+            <code>examples/*.html</code> 8개 데모 모두 <strong>0 errors · 0 warnings</strong>로 통과합니다.
+          </p>
+          <ul class="rules">
+            <li><b>KR101</b><span><strong>keep-all</strong> — <code>word-break: keep-all</code>로 한글 어절 중간 끊김 방지, <code>break-all</code> 차단</span></li>
+            <li><b>KR102</b><span><strong>tabular-nums</strong> — 원·%·건 수치 UI에 고정폭 숫자 선언 확인</span></li>
+            <li><b>KR103</b><span><strong>AI slop</strong> — 보라색 그라데이션(#7c3aed·#8b5cf6 + #3b82f6)과 컬러 글로우 box-shadow 경고</span></li>
+            <li><b>KR104</b><span><strong>brand spec</strong> — 카카오 #FEE500·#191919, 네이버 로그인 #03A94D 대 #03C75A·#00DE5A 오용, #00DE5A 결제 버튼 검정 라벨 확인</span></li>
+            <li><b>KR105</b><span><strong>Korean font</strong> — <code>lang="ko"</code>와 Pretendard 등 한국어 웹폰트 선언 확인</span></li>
+          </ul>
+          <p class="lint-note">
+            <a href="../scripts/kr_lint.py">scripts/kr_lint.py</a> 소스 보기 · <code>python3 scripts/kr_lint.py --json</code>으로 CI 연동
+          </p>
+        </div>
+
+        <div class="terminal" aria-label="kr_lint 실행 예시">
+          <div class="terminal-bar">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span>kr_lint 1.9.0 · examples/*.html</span>
+          </div>
+          <pre><span class="cmd">$ python3 scripts/kr_lint.py examples/*.html</span>
+
+<span class="dim">examples/kr-social-auth-demo.html</span>  <span class="ok">PASS</span>
+  <span class="ok">✓</span> KR101 keep-all       word-break: keep-all 적용
+  <span class="ok">✓</span> KR102 tabular-nums   tabular-nums 적용
+  <span class="ok">✓</span> KR103 AI slop        보라 그라데이션 0 · 컬러 글로우 0
+  <span class="ok">✓</span> KR104 brand spec     카카오 #FEE500/#191919 ✓
+                        네이버 로그인 #03A94D/흰 라벨 ✓
+  <span class="ok">✓</span> KR105 Korean font    lang="ko" · Pretendard
+
+<span class="dim">examples/toss-clean-ui-demo.html</span>   <span class="ok">PASS</span>
+<span class="dim">examples/kr-checkout-ui-demo.html</span>  <span class="ok">PASS</span>
+<span class="dim">...</span>
+
+────────────────────────────────────────────
+Summary · 8 files · <span class="ok">0 errors</span> · <span class="ok">0 warnings</span> · 34 passed · 6 skipped</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>© 2026 Pyojeong Lim · MIT License</span>
+      <span class="foot-links">
+        <a href="https://github.com/pyojeonglim/kr-design-skills">GitHub 저장소 ↗</a>
+        <a href="../README.ko.md">README.ko.md</a>
+        <a href="../CHANGELOG.md">CHANGELOG</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll("[data-copy]");
+      buttons.forEach(function (btn) {
+        var label = btn.textContent;
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          function done(ok) {
+            btn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+            window.setTimeout(function () { btn.textContent = label; }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+            return;
+          }
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          done(ok);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
