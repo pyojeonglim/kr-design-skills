@@ -44,7 +44,7 @@ npx skills add pyojeonglim/kr-design-skills
 </p>
 
 <p align="center">
-  <a href="examples/kr-checkout-ui-demo.html"><img src="examples/kr-checkout-ui.png" width="88%" alt="kr-checkout-ui 미리보기: 네이버 스타일 한국형 주문서·결제·배송조회 — #F5F6F8 캔버스 위 화이트 카드와 #03C75A 그린 포인트. 모바일 390px 주문서·결제(주문 상품, 배송지·배송 요청사항, 할인·포인트, 그린페이 머니·포인트가 선택된 결제 수단, 결제 금액 26,900원, 하단 고정 그린 26,900원 결제하기), 결제 완료, 배송 조회 타임라인 3화면과 1280px 데스크톱 2열 주문서(최종 결제 금액 380px 요약 카드)" /></a>
+  <a href="examples/kr-checkout-ui-demo.html"><img src="examples/kr-checkout-ui.png" width="88%" alt="kr-checkout-ui v1.7 미리보기: 실제 2025–26 네이버페이·네이버쇼핑 화면을 대조해 다시 만든 한국형 주문서·결제·배송조회 — #F5F6F8 캔버스 위 흰 카드 12px, 섹션 제목은 캔버스 위, #00DE5A 결제 버튼(검정 라벨), #DEF9E6 보조 버튼, #03C75A 브랜드 포인트. 주문서·결제 화면은 주문상품·즉시할인 라디오·주문금액, 배송지·배송 요청사항, G pay 포인트 전액사용, 틸색 G pay 머니 박스와 플랫 결제수단 라디오 4종, 하단 2단 25,900원 결제하기·결제하기 버튼; 주문 완료, 주문 상세·배송 조회 타임라인, 1280px 데스크톱 2열 주문서(최종 결제 금액 380px 요약 카드)" /></a>
 </p>
 
 <p align="center">
@@ -149,7 +149,7 @@ cd kr-design-skills
 | **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [미리보기](examples/seongsu-pop-landing.png) |
 | **`kr-proposal-pptx`** | `SKILL.md` | 한국 기업 제안서·보고서, 스타트업 IR 피치덱, 세미나 발표 장표 | 16:9(1280×720 / 1920×1080) 장표 해부도 — 액션 타이틀 24~28pt → 핵심 요약 콜아웃 바 → 2/3단 비교 카드·KPI 숫자 박스 36~48pt → 출처·페이지 번호, Pretendard·`keep-all`·`tabular-nums`, `#0F172A`/`#1E293B` 네이비 + 에메랄드/시안/인디고 포인트 1색(정치색 빨강·파랑 배제), 표·차트 규격, HTML 슬라이드 덱 → Playwright PDF, `python-pptx` 네이티브 `.pptx` 생성 헬퍼(한글 `a:ea` 폰트·표 테두리), 배포 전 체크리스트 | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [미리보기](examples/kr-proposal-pptx.png) |
 | **`kr-saas-dashboard`** | `SKILL.md` | 한국형 B2B SaaS 어드민·백오피스·정산·매출 대시보드, 해외 Tailwind/Shadcn 어드민 템플릿의 한글·원화 깨짐 수정 | 해외 템플릿 깨짐 원천 방지(`keep-all`, `tabular-nums` 우측 정렬 원화 열, 안 꺾이는 상태 뱃지, `table-layout: fixed` + `<colgroup>`), Slate 중립 + 에메랄드/앰버/인디고 의미색(정치색 빨강·파랑 배제), 앱 셸(240px 사이드바 + 60px 탑바), KPI 카드 4개(전월 대비 증감 뱃지), 정산·매출 추이 누적 차트 + 정산 현황 요약, 한국형 데이터 표(체크박스·사업자/서비스명+사업자등록번호·정산 상태 뱃지·`12,450,000원` 금액·처리일시·관리 액션), 한국식 포매터, Tailwind/Shadcn 매핑, 1440×900 Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-saas-dashboard/SKILL.md) · [미리보기](examples/kr-saas-dashboard.png) |
-| **`kr-checkout-ui`** | `SKILL.md` | 한국형 주문서·결제·배송조회(네이버 스마트스토어·네이버페이 스타일) — 모바일 390~430px 1열 + 데스크톱 2열 | 화이트 카드(`#F5F6F8` 캔버스) + 네이버 그린(`#03C75A`/`#00DE5A`) 포인트 1색, 상품 정보·배송지+배송 요청사항 셀렉트, 할인·쿠폰·포인트·적립금 행, 선택 시 초록 테두리+라디오+틴트 배경인 결제 수단 행(간편결제·카드·계좌이체·무통장), `−` 할인·`+P` 적립이 분리된 최종 결제 금액 요약, 하단 고정 `26,900원 결제하기` CTA(안전영역 패딩), 결제 완료 화면, 실시간 배송 타임라인(활성/완료/예정 노드), `tabular-nums` 우측 정렬 원화 금액, `keep-all`, `#03C75A` CTA 대비 고지와 `#007A3D` AA 대안, Tailwind 매핑, Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-checkout-ui/SKILL.md) · [미리보기](examples/kr-checkout-ui.png) |
+| **`kr-checkout-ui`** | `SKILL.md` | 한국형 주문서·결제·주문 완료·주문 상세/배송조회(2025–26 네이버페이·네이버쇼핑 실제 화면 대조) — 모바일 390~430px 1열 + 데스크톱 2열 | `#F5F6F8` 캔버스 위 섹션 제목(17px) + 흰 카드 12px, 브랜드 그린 `#03C75A`(마크·라디오·체크)와 `#00DE5A` 결제 버튼(**검정 라벨**), `#DEF9E6` 보조 버튼(`전액사용`·`구매확정`), `#09AA5C`/`#007A34` 딥 그린, 틸 `#00A4A4` G pay 머니 박스 1개; 주문상품+즉시할인 라디오+주문금액 스트립, 배송지+배송 요청사항 셀렉트, 포인트 사용, 44px 플랫 결제수단 라디오 행, 하단 2단 결제 버튼, 주문 완료 화면, 주문 상세 카드·소프트 그린 배너·회색 버튼 그리드, 배송 타임라인(활성/완료/예정), `tabular-nums` 우측 정렬 원화, `keep-all`, 실측 대비표, Tailwind 매핑, Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-checkout-ui/SKILL.md) · [미리보기](examples/kr-checkout-ui.png) |
 
 ### 어떤 걸 골라야 할까요?
 
