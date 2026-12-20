@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kr-social-auth — 한국형 소셜 로그인 · 약관 동의 바텀시트 (v1.8)</title>
+  <!--
+    Reference demo for skills/kr-social-auth/DESIGN.md (v1.8 — official-spec verified)
+    Board width 1440px → captured 2× (examples/kr-social-auth.png).
+      01  Mobile 390 × 844 — 로그인 시작 화면 (카카오 #FEE500 r12 · 네이버 로그인 지정색 #03A94D r8 · Apple #000000 43% 타이틀 ·
+          최근 로그인 말풍선 툴팁 · 이메일로 로그인 보조 버튼 · 약관 안내)
+      02  Mobile 390 × 844 — 약관 동의 바텀시트 (미동의: 전체 동의 빈 체크 · [필수]/[선택] 44px 체크리스트 · [>] 약관 보기 ·
+          비활성 CTA "동의하고 계속하기")
+      03  Mobile 390 × 844 — 약관 동의 바텀시트 (필수 3 + 선택 1 체크 · 전체 동의 혼합 상태 · 활성 CTA)
+      04  Desktop 1280 × 802 — 로그인 모달 (딤 처리된 모아 웹 페이지 위 440px 모달, 같은 버튼 규격 50px)
+    Official references studied: scratch/social_auth_refs/ (Kakao 디자인 가이드 PNG, Naver 로그인 버튼 공식 ZIP·가이드 이미지,
+    Apple HIG·appleid CDN 공식 버튼, TDS AgreementV4·useBottomSheet 공식 프리뷰, 토스뱅크 약관 화면 캡처, 11번가 로그인 개편 캡처).
+    Fictional service 모아(Moa) — independent design interpretation, not affiliated with Kakao, Naver, Apple or Toss.
+  -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      /* ── --sa-* tokens — official specs verified 2026-12 (DESIGN.md §2·§6) ── */
+      --sa-kakao: #FEE500;          /* Kakao container — official */
+      --sa-kakao-ink: #191919;      /* Kakao label — official sync guide #191919 / login guide 85% black */
+      --sa-naver: #03A94D;          /* Naver LOGIN BUTTON designated colour — official guide (not #03C75A) */
+      --sa-naver-ink: #FFFFFF;      /* Naver label — official */
+      --sa-naver-brand: #03C75A;    /* Naver general brand green — NOT for the login button */
+      --sa-apple: #000000;          /* Sign in with Apple black style — official */
+      --sa-apple-ink: #FFFFFF;
+
+      --sa-primary: #2F6BFF;        /* Moa brand blue — CTA / checked state */
+      --sa-primary-press: #1F55E0;
+      --sa-primary-ink: #1B4FD8;    /* small blue text on white (6.65:1) */
+      --sa-primary-soft: #EAF0FF;   /* weak blue surface */
+
+      --sa-ink-900: #191F28;
+      --sa-ink-700: #4E5968;
+      --sa-ink-600: #6B7684;
+      --sa-ink-500: #8B95A1;
+      --sa-ink-400: #B0B8C1;
+      --sa-line: #E5E8EB;
+      --sa-line-soft: #F0F2F5;
+      --sa-line-strong: #8B95A1;
+      --sa-surface: #FFFFFF;
+      --sa-surface-2: #F2F4F6;
+      --sa-canvas: #F5F6F8;
+      --sa-tooltip: #191919;
+      --sa-scrim: rgba(17, 24, 39, 0.55);
+      --sa-disabled-bg: #E5E8EB;
+
+      --sa-r-kakao: 12px;           /* fixed 12px per Kakao guide */
+      --sa-r-naver: 8px;            /* official asset corner radius @1x */
+      --sa-r-apple: 12px;           /* adjustable to match UI */
+      --sa-r-btn: 12px;
+      --sa-r-sheet: 24px;
+      --sa-r-cta: 16px;
+      --sa-r-check: 6px;
+
+      --sa-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --sa-font-system: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, sans-serif;
+      --sa-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      width: 1440px;
+      background: #E7EBEF;
+      color: var(--sa-ink-900);
+      font-family: var(--sa-font);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button { font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+    svg { display: block; }
+    p, h1, h2, h3 { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    /* ══ Board ═══════════════════════════════════════════════════════════ */
+    .board { width: 1440px; padding: 48px 56px 52px; display: flex; flex-direction: column; }
+    .board-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .eyebrow {
+      margin: 0 0 8px; font-family: var(--sa-font-mono); font-size: 11px; line-height: 16px;
+      font-weight: 600; letter-spacing: 0.12em; color: var(--sa-ink-700);
+    }
+    .board-title {
+      margin: 0; font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.035em;
+      color: var(--sa-ink-900); white-space: nowrap;
+    }
+    .board-title .dot { color: var(--sa-primary); }
+    .board-sub { margin: 8px 0 0; font-size: 14.5px; line-height: 21px; font-weight: 500; color: var(--sa-ink-700); }
+    .checks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 540px; padding-bottom: 4px; }
+    .check {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px; border-radius: 9999px;
+      background: #FFFFFF; border: 1px solid #D8DFE6; font-size: 12.5px; line-height: 16px; font-weight: 600;
+      color: #33404F; white-space: nowrap;
+    }
+    .check-ic {
+      flex: none; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 9999px;
+      background: var(--sa-primary-soft); color: var(--sa-primary-ink);
+    }
+    .check-ic svg { width: 10px; height: 10px; }
+
+    .frame-cap {
+      display: flex; align-items: baseline; gap: 8px; margin: 0 0 14px; padding: 0 6px;
+      font-size: 13px; line-height: 18px; font-weight: 700; color: var(--sa-ink-700); white-space: nowrap;
+    }
+    .frame-cap b {
+      font-family: var(--sa-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--sa-primary-ink);
+    }
+    .frame-cap span {
+      margin-left: auto; font-family: var(--sa-font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.02em; color: var(--sa-ink-700);
+    }
+
+    /* ── Phones row ────────────────────────────────────────────────────── */
+    .phones { margin-top: 36px; display: flex; justify-content: center; gap: 56px; align-items: flex-start; }
+    .phone-item { margin: 0; width: 390px; flex: none; }
+    .phone {
+      position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 48px; background: #FFFFFF;
+      box-shadow: 0 0 0 10px #1B1F24, 0 0 0 12px #3A4048, 0 36px 70px -24px rgba(17, 24, 39, 0.42);
+    }
+    .statusbar {
+      position: relative; flex: none; height: 44px; padding: 0 26px 0 30px; display: flex; align-items: center;
+      justify-content: space-between; background: transparent; z-index: 3;
+    }
+    .statusbar .time { font-size: 14.5px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .island {
+      position: absolute; top: 8px; left: 50%; width: 100px; height: 28px; border-radius: 20px;
+      background: #111827; transform: translateX(-50%);
+    }
+    .status-icons { display: inline-flex; align-items: center; gap: 5px; color: var(--sa-ink-900); }
+
+    /* ── Login screen (shared by phone 01 and behind the sheet) ────────── */
+    .screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #FFFFFF; }
+    .login-body { flex: 1; display: flex; flex-direction: column; padding: 4px 24px 0; }
+    .login-top { display: flex; justify-content: flex-end; }
+    .icon44 {
+      width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent;
+      border-radius: 9999px; color: var(--sa-ink-900);
+    }
+    .brand { margin-top: 48px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .brand-mark {
+      width: 56px; height: 56px; border-radius: 16px; background: var(--sa-primary); color: #FFFFFF;
+      display: grid; place-items: center;
+    }
+    .brand-mark svg { width: 30px; height: 30px; }
+    .brand-name { margin-top: 14px; font-size: 28px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand-tag { margin-top: 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--sa-ink-700); }
+
+    .sns-stack { margin-top: 64px; padding-top: 34px; display: flex; flex-direction: column; gap: 10px; }
+    .sns-wrap { position: relative; }
+
+    /* 최근 로그인 말풍선 툴팁 */
+    .recent {
+      position: absolute; left: 50%; top: -34px; transform: translateX(-50%);
+      height: 24px; padding: 0 9px; display: inline-flex; align-items: center;
+      background: var(--sa-tooltip); color: #FFFFFF; border-radius: 8px;
+      font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .recent::after {
+      content: ""; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px;
+      background: var(--sa-tooltip); border-radius: 2px; transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* ── Provider buttons — official spec (DESIGN.md §2) ──────────────── */
+    .sns-btn {
+      position: relative; width: 100%; height: 52px; padding: 0 16px; border: 0;
+      display: flex; align-items: center; justify-content: center; white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .sns-btn .sym { flex: none; }
+
+    /* Kakao — #FEE500 · symbol #000000 · label #191919 · radius 12 fixed · label 30pt@90 → 17px@52 */
+    .sns-kakao { background: var(--sa-kakao); color: var(--sa-kakao-ink); border-radius: var(--sa-r-kakao); gap: 7px;
+      font-size: 17px; line-height: 24px; font-weight: 600; }
+    .sns-kakao .sym { width: 24px; height: 24px; }
+
+    /* Naver — designated #03A94D · white N 16px + white label · gap 8px · radius 8 */
+    .sns-naver { background: var(--sa-naver); color: var(--sa-naver-ink); border-radius: var(--sa-r-naver); gap: 8px;
+      font-size: 16.5px; line-height: 22px; font-weight: 600; }
+    .sns-naver .sym { width: 17px; height: 17px; }
+
+    /* Apple — #000000 · white  logo 17px · title 43% of height for Latin (=22px@52) / 한글 'Apple로 로그인'은 광학 보정 17px */
+    .sns-apple { background: var(--sa-apple); color: var(--sa-apple-ink); border-radius: var(--sa-r-apple); gap: 8px;
+      font-family: var(--sa-font-system); font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+    .sns-apple .sym { width: 17px; height: 20px; }
+
+    .or-line { margin-top: 22px; display: flex; align-items: center; gap: 12px; color: var(--sa-ink-600);
+      font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+    .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--sa-line); }
+
+    .outline-btn {
+      margin-top: 14px; width: 100%; height: 52px; border-radius: var(--sa-r-btn);
+      border: 1px solid var(--sa-line); background: #FFFFFF; color: var(--sa-ink-900);
+      font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap;
+    }
+
+    .login-foot { margin-top: auto; padding: 18px 0 22px; text-align: center; }
+    .signup-line { font-size: 13.5px; line-height: 20px; font-weight: 500; color: var(--sa-ink-700); }
+    .signup-line b { margin-left: 4px; font-weight: 700; color: var(--sa-primary-ink); text-decoration: underline; text-underline-offset: 2px; }
+    .legal { margin-top: 12px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--sa-ink-600); }
+    .legal u { text-decoration-color: var(--sa-ink-500); text-underline-offset: 2px; }
+
+    /* ── Terms consent bottom sheet (phones 02 · 03) ───────────────────── */
+    .scrim { position: absolute; inset: 0; background: var(--sa-scrim); z-index: 1; }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      background: #FFFFFF; border-radius: var(--sa-r-sheet) var(--sa-r-sheet) 0 0;
+      box-shadow: 0 -10px 32px rgba(17, 24, 39, 0.18);
+      padding: 10px 20px 18px;
+    }
+    .grab { display: block; width: 40px; height: 4px; border-radius: 9999px; background: #D1D6DB; margin: 0 auto; }
+    .sheet-head { margin-top: 16px; padding: 0 2px; }
+    .sheet-head h2 { font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--sa-ink-900); }
+    .sheet-head p { margin-top: 8px; font-size: 14.5px; line-height: 21px; font-weight: 500; color: var(--sa-ink-700); }
+
+    .agree-all {
+      margin-top: 20px; min-height: 56px; padding: 0 2px; display: flex; align-items: center; gap: 10px;
+    }
+    .agree-all b { display: block; font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .agree-all small { display: block; margin-top: 1px; font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--sa-ink-600); }
+
+    .sheet-div { height: 1px; margin: 8px 2px 4px; background: var(--sa-line-soft); }
+
+    .agree-item { min-height: 44px; padding: 0 2px; display: flex; align-items: center; gap: 8px; }
+    .agree-item .txt { font-size: 15.5px; line-height: 22px; font-weight: 500; color: var(--sa-ink-900); letter-spacing: -0.015em; }
+    .tag { font-style: normal; font-size: 13.5px; line-height: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+    .tag.req { color: var(--sa-primary-ink); }
+    .tag.opt { color: var(--sa-ink-600); }
+    .chev {
+      margin-left: auto; width: 28px; height: 28px; display: grid; place-items: center; color: var(--sa-ink-500);
+    }
+    .chev svg { width: 18px; height: 18px; }
+
+    .cb {
+      flex: none; width: 22px; height: 22px; border-radius: var(--sa-r-check);
+      border: 1.5px solid var(--sa-line-strong); background: #FFFFFF;
+      display: grid; place-items: center; color: transparent;
+    }
+    .cb.lg { width: 24px; height: 24px; border-radius: 7px; }
+    .cb svg { width: 13px; height: 13px; }
+    .cb.on { background: var(--sa-primary); border-color: var(--sa-primary); color: #FFFFFF; }
+    .cb.mixed { background: var(--sa-primary); border-color: var(--sa-primary); color: #FFFFFF; }
+
+    .sheet-cta { margin-top: 14px; }
+    .cta {
+      width: 100%; height: 56px; border: 0; border-radius: var(--sa-r-cta);
+      background: var(--sa-primary); color: #FFFFFF;
+      font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .cta:active { background: var(--sa-primary-press); }
+    .cta[disabled] { background: var(--sa-disabled-bg); color: var(--sa-ink-400); cursor: default; }
+    .cta-note { margin-top: 8px; text-align: center; font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--sa-ink-600); }
+
+    /* ══ Desktop modal ══════════════════════════════════════════════════ */
+    .web-section { margin-top: 54px; }
+    .section-label {
+      margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px;
+      font-size: 14px; line-height: 20px; font-weight: 700; color: var(--sa-ink-900); white-space: nowrap;
+    }
+    .section-label b { font-family: var(--sa-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--sa-primary-ink); }
+    .section-label span { margin-left: auto; font-family: var(--sa-font-mono); font-size: 10.5px; font-weight: 600; color: var(--sa-ink-700); }
+
+    .browser {
+      width: 1280px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #FFFFFF;
+      box-shadow: 0 0 0 1px #D3DAE1, 0 30px 60px -30px rgba(17, 24, 39, 0.35);
+    }
+    .browser-bar {
+      height: 42px; padding: 0 16px; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center;
+      background: #F2F4F6; border-bottom: 1px solid var(--sa-line);
+    }
+    .dots { display: inline-flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 9999px; background: #C9CFD6; }
+    .url {
+      justify-self: center; height: 26px; min-width: 300px; padding: 0 14px; border-radius: 8px;
+      background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 12px; line-height: 16px; font-weight: 600; color: var(--sa-ink-700);
+    }
+    .webpage { position: relative; height: 760px; background: #FFFFFF; overflow: hidden; }
+    .w-header {
+      height: 64px; padding: 0 40px; display: flex; align-items: center; gap: 28px;
+      border-bottom: 1px solid var(--sa-line);
+    }
+    .w-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .w-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--sa-primary); color: #FFFFFF; display: grid; place-items: center; }
+    .w-mark svg { width: 16px; height: 16px; }
+    .w-nav { margin-left: auto; display: inline-flex; gap: 26px; font-size: 14px; font-weight: 600; color: var(--sa-ink-700); }
+    .w-login-link { height: 36px; padding: 0 16px; border-radius: 8px; background: var(--sa-primary-soft); color: var(--sa-primary-ink); font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; }
+    .w-hero { padding: 64px 40px 0; display: grid; grid-template-columns: 1fr 360px; gap: 40px; }
+    .w-hero h1 { font-size: 44px; line-height: 56px; font-weight: 800; letter-spacing: -0.04em; }
+    .w-hero p { margin-top: 14px; font-size: 16px; line-height: 26px; font-weight: 500; color: var(--sa-ink-700); }
+    .w-cards { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 40px; }
+    .w-card { height: 132px; border-radius: 18px; background: var(--sa-surface-2); padding: 18px; }
+    .w-card b { display: block; font-size: 15px; font-weight: 700; }
+    .w-card span { display: block; margin-top: 6px; font-size: 13px; color: var(--sa-ink-600); }
+    .w-panel { height: 240px; border-radius: 22px; background: var(--sa-primary-soft); }
+    .w-dim { position: absolute; inset: 0; background: var(--sa-scrim); }
+
+    .modal {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 440px; padding: 28px 32px 26px; border-radius: 24px; background: #FFFFFF;
+      box-shadow: 0 24px 64px rgba(17, 24, 39, 0.28);
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: transparent;
+      border-radius: 9999px; display: grid; place-items: center; color: var(--sa-ink-700);
+    }
+    .modal-brand { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .modal-brand .brand-mark { width: 48px; height: 48px; border-radius: 14px; }
+    .modal-brand .brand-mark svg { width: 26px; height: 26px; }
+    .modal-brand h2 { margin-top: 14px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.03em; }
+    .modal-brand p { margin-top: 8px; font-size: 14.5px; line-height: 21px; font-weight: 500; color: var(--sa-ink-700); }
+    .modal .sns-stack { margin-top: 22px; padding-top: 32px; gap: 10px; }
+    .modal .sns-btn { height: 50px; }
+    .modal .sns-apple { font-size: 16.5px; }
+    .modal .or-line { margin-top: 18px; }
+    .modal .outline-btn { margin-top: 12px; height: 50px; }
+    .modal .legal { margin-top: 16px; text-align: center; }
+
+    .w-foot { flex: none; padding: 12px 0 14px; text-align: center; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--sa-ink-600); white-space: nowrap; }
+    .board-foot { margin: 26px 0 0; text-align: center; font-size: 12.5px; line-height: 19px; font-weight: 500; color: var(--sa-ink-700); }
+    .board-foot strong { font-weight: 700; color: var(--sa-ink-900); }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- ══ Board header ══════════════════════════════════════════════════ -->
+    <header class="board-head">
+      <div>
+        <p class="eyebrow">KR-DESIGN-SKILLS · KOREAN SOCIAL LOGIN &amp; CONSENT SHEET · v1.8</p>
+        <h1 class="board-title">한국형 소셜 로그인 <span class="dot">·</span> 약관 동의</h1>
+        <p class="board-sub">공식 디자인 가이드 1:1 대조 — 카카오 #FEE500 · r12 · 네이버 로그인 지정색 #03A94D · r8 · Apple #000000 (제목 43%) · Toss식 약관 바텀시트 · 최근 로그인 말풍선</p>
+      </div>
+      <div class="checks" aria-label="검증 체크리스트">
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>공식 가이드 1:1 대조</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>390px · 가로 스크롤 0</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>Pretendard 로드</span>
+        <span class="check"><span class="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>필수·선택 44px 행</span>
+      </div>
+    </header>
+
+    <!-- ══ Mobile screens ════════════════════════════════════════════════ -->
+    <div class="phones">
+
+      <!-- 01 · 로그인 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>01</b> 모바일 · 로그인 시작<span>390 × 844</span></figcaption>
+        <div class="phone" aria-label="모바일 로그인 화면">
+          <div class="screen" aria-hidden="true">
+            <div class="statusbar">
+              <span class="time">9:41</span>
+              <span class="island"></span>
+              <span class="status-icons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+                <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+              </span>
+            </div>
+
+            <div class="login-body">
+              <div class="login-top">
+                <button class="icon44" type="button" aria-label="닫기">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+
+              <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8 6 8-6v11"/></svg>
+                </span>
+                <span class="brand-name">모아</span>
+                <span class="brand-tag">흩어진 기록을 한곳에 모아요</span>
+              </div>
+
+              <div class="sns-stack">
+                <div class="sns-wrap">
+                  <span class="recent" role="note">최근 로그인</span>
+                  <button class="sns-btn sns-kakao" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.52 0-10 3.47-10 7.75 0 2.86 1.86 5.36 4.66 6.8-.18 1.5-.72 3.2-1.5 4.35-.26.37.09.85.5.66 2.1-1 4.06-2.28 5.26-3.3.35.03.71.04 1.08.04 5.52 0 10-3.47 10-7.75S17.52 2.6 12 2.6Z"/></svg>
+                    카카오 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-naver" type="button">
+                    <svg class="sym" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V0h27l46 59V0h27v100H73L27 41v59z"/></svg>
+                    네이버 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-apple" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                    Apple로 로그인
+                  </button>
+                </div>
+              </div>
+
+              <div class="or-line">또는</div>
+              <button class="outline-btn" type="button">이메일로 로그인</button>
+
+              <div class="login-foot">
+                <p class="signup-line">처음이신가요?<b>회원가입</b></p>
+                <p class="legal">계속 진행하면 모아의 <u>이용약관</u> 및 <u>개인정보 처리방침</u>에<br />동의하게 됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <!-- 02 · 약관 동의 바텀시트 — 미동의 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>02</b> 모바일 · 약관 동의 바텀시트 (동의 전)<span>390 × 844</span></figcaption>
+        <div class="phone" aria-label="약관 동의 바텀시트, 동의 전">
+          <div class="screen" aria-hidden="true">
+            <div class="statusbar">
+              <span class="time">9:41</span>
+              <span class="island"></span>
+              <span class="status-icons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+                <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="login-body">
+              <div class="login-top">
+                <span class="icon44" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </span>
+              </div>
+              <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8 6 8-6v11"/></svg>
+                </span>
+                <span class="brand-name">모아</span>
+                <span class="brand-tag">흩어진 기록을 한곳에 모아요</span>
+              </div>
+              <div class="sns-stack">
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-kakao" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.52 0-10 3.47-10 7.75 0 2.86 1.86 5.36 4.66 6.8-.18 1.5-.72 3.2-1.5 4.35-.26.37.09.85.5.66 2.1-1 4.06-2.28 5.26-3.3.35.03.71.04 1.08.04 5.52 0 10-3.47 10-7.75S17.52 2.6 12 2.6Z"/></svg>
+                    카카오 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-naver" type="button">
+                    <svg class="sym" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V0h27l46 59V0h27v100H73L27 41v59z"/></svg>
+                    네이버 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-apple" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                    Apple로 로그인
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="scrim" aria-hidden="true"></div>
+
+          <section class="sheet" aria-label="약관 동의">
+            <span class="grab" aria-hidden="true"></span>
+            <div class="sheet-head">
+              <h2>모아를 시작하려면<br />동의가 필요해요</h2>
+              <p>필수 항목에 동의하면 바로 시작할 수 있어요</p>
+            </div>
+
+            <div class="agree-all">
+              <span class="cb lg" aria-hidden="true"></span>
+              <div>
+                <b>전체 동의</b>
+                <small>필수·선택 항목에 모두 동의합니다</small>
+              </div>
+            </div>
+            <div class="sheet-div"></div>
+
+            <ul class="agree-list">
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">만 14세 이상입니다</span>
+              </li>
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">서비스 이용약관 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">개인정보 수집·이용 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag opt">[선택]</em>
+                <span class="txt">마케팅 정보 수신 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag opt">[선택]</em>
+                <span class="txt">위치기반서비스 이용약관 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+            </ul>
+
+            <div class="sheet-cta">
+              <button class="cta" type="button" disabled>동의하고 계속하기</button>
+              <p class="cta-note">필수 항목 3개에 동의해 주세요</p>
+            </div>
+          </section>
+        </div>
+      </figure>
+
+      <!-- 03 · 약관 동의 바텀시트 — 필수+선택 일부 체크 -->
+      <figure class="phone-item">
+        <figcaption class="frame-cap"><b>03</b> 모바일 · 약관 동의 바텀시트 (체크 후)<span>390 × 844</span></figcaption>
+        <div class="phone" aria-label="약관 동의 바텀시트, 체크 후">
+          <div class="screen" aria-hidden="true">
+            <div class="statusbar">
+              <span class="time">9:41</span>
+              <span class="island"></span>
+              <span class="status-icons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.4 9.4 0 0 1 13 0"/><path d="M4 6.7a6 6 0 0 1 8 0"/><path d="M6.5 9.2a2.5 2.5 0 0 1 3 0"/></svg>
+                <svg width="24" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.8" fill="currentColor"/><path d="M23.4 4v4a2.1 2.1 0 0 0 0-4z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="login-body">
+              <div class="login-top">
+                <span class="icon44" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </span>
+              </div>
+              <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8 6 8-6v11"/></svg>
+                </span>
+                <span class="brand-name">모아</span>
+                <span class="brand-tag">흩어진 기록을 한곳에 모아요</span>
+              </div>
+              <div class="sns-stack">
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-kakao" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.52 0-10 3.47-10 7.75 0 2.86 1.86 5.36 4.66 6.8-.18 1.5-.72 3.2-1.5 4.35-.26.37.09.85.5.66 2.1-1 4.06-2.28 5.26-3.3.35.03.71.04 1.08.04 5.52 0 10-3.47 10-7.75S17.52 2.6 12 2.6Z"/></svg>
+                    카카오 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-naver" type="button">
+                    <svg class="sym" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V0h27l46 59V0h27v100H73L27 41v59z"/></svg>
+                    네이버 로그인
+                  </button>
+                </div>
+                <div class="sns-wrap">
+                  <button class="sns-btn sns-apple" type="button">
+                    <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                    Apple로 로그인
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="scrim" aria-hidden="true"></div>
+
+          <section class="sheet" aria-label="약관 동의">
+            <span class="grab" aria-hidden="true"></span>
+            <div class="sheet-head">
+              <h2>모아를 시작하려면<br />동의가 필요해요</h2>
+              <p>필수 항목에 동의하면 바로 시작할 수 있어요</p>
+            </div>
+
+            <div class="agree-all">
+              <span class="cb lg mixed" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 6h7"/></svg></span>
+              <div>
+                <b>전체 동의</b>
+                <small>필수·선택 항목에 모두 동의합니다</small>
+              </div>
+            </div>
+            <div class="sheet-div"></div>
+
+            <ul class="agree-list">
+              <li class="agree-item">
+                <span class="cb on" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">만 14세 이상입니다</span>
+              </li>
+              <li class="agree-item">
+                <span class="cb on" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">서비스 이용약관 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb on" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>
+                <em class="tag req">[필수]</em>
+                <span class="txt">개인정보 수집·이용 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb on" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.4 4.8 9l5-6"/></svg></span>
+                <em class="tag opt">[선택]</em>
+                <span class="txt">마케팅 정보 수신 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+              <li class="agree-item">
+                <span class="cb" aria-hidden="true"></span>
+                <em class="tag opt">[선택]</em>
+                <span class="txt">위치기반서비스 이용약관 동의</span>
+                <span class="chev" aria-label="약관 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+              </li>
+            </ul>
+
+            <div class="sheet-cta">
+              <button class="cta" type="button">동의하고 계속하기</button>
+              <p class="cta-note">선택 항목에 동의하지 않아도 모아를 이용할 수 있어요</p>
+            </div>
+          </section>
+        </div>
+      </figure>
+    </div>
+
+    <!-- ══ Desktop login modal ═══════════════════════════════════════════ -->
+    <section class="web-section">
+      <p class="section-label"><b>04 · DESKTOP</b> 데스크톱 웹 — 로그인 모달 <span>440px 모달 · 1280 × 802</span></p>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+            <span>moa.app/login</span>
+          </span>
+          <span aria-hidden="true"></span>
+        </div>
+
+        <div class="webpage">
+          <header class="w-header">
+            <span class="w-brand">
+              <span class="w-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8 6 8-6v11"/></svg>
+              </span>
+              모아
+            </span>
+            <nav class="w-nav">
+              <span>기록</span><span>캘린더</span><span>통계</span><span>설정</span>
+            </nav>
+            <span class="w-login-link">로그인</span>
+          </header>
+
+          <div class="w-hero">
+            <div>
+              <h1>흩어진 기록을<br />한곳에 모아요</h1>
+              <p>메모, 링크, 일정, 사진까지. 어디에 뒀는지 찾지 않아도<br />모아가 한곳에서 정리해 드려요.</p>
+              <div class="w-cards" style="padding:0; margin-top:32px;">
+                <div class="w-card"><b>한눈에</b><span>오늘의 기록을 한 화면에</span></div>
+                <div class="w-card"><b>검색</b><span>기억나지 않아도 찾아요</span></div>
+                <div class="w-card"><b>공유</b><span>함께 쓰는 노트도 이어서</span></div>
+              </div>
+            </div>
+            <div class="w-panel" aria-hidden="true"></div>
+          </div>
+
+          <div class="w-dim" aria-hidden="true"></div>
+
+          <div class="modal" role="dialog" aria-label="모아 로그인">
+            <button class="modal-close" type="button" aria-label="닫기">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <div class="modal-brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8 6 8-6v11"/></svg>
+              </span>
+              <h2>모아에 오신 걸 환영해요</h2>
+              <p>로그인하고 흩어진 기록을 한곳에 모아 보세요</p>
+            </div>
+
+            <div class="sns-stack">
+              <div class="sns-wrap">
+                <span class="recent" role="note">최근 로그인</span>
+                <button class="sns-btn sns-kakao" type="button">
+                  <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.52 0-10 3.47-10 7.75 0 2.86 1.86 5.36 4.66 6.8-.18 1.5-.72 3.2-1.5 4.35-.26.37.09.85.5.66 2.1-1 4.06-2.28 5.26-3.3.35.03.71.04 1.08.04 5.52 0 10-3.47 10-7.75S17.52 2.6 12 2.6Z"/></svg>
+                  카카오 로그인
+                </button>
+              </div>
+              <div class="sns-wrap">
+                <button class="sns-btn sns-naver" type="button">
+                  <svg class="sym" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V0h27l46 59V0h27v100H73L27 41v59z"/></svg>
+                  네이버 로그인
+                </button>
+              </div>
+              <div class="sns-wrap">
+                <button class="sns-btn sns-apple" type="button">
+                  <svg class="sym" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                  Apple로 로그인
+                </button>
+              </div>
+            </div>
+
+            <div class="or-line">또는</div>
+            <button class="outline-btn" type="button">이메일로 로그인</button>
+            <p class="legal">계속 진행하면 모아의 <u>이용약관</u> 및 <u>개인정보 처리방침</u>에 동의하게 됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="board-foot">
+      모든 화면은 <strong>skills/kr-social-auth/DESIGN.md (v1.8)</strong> 규칙으로 제작한 예시입니다 — 카카오 로그인 디자인 가이드(<strong>#FEE500 · #191919 · radius 12</strong>), 네이버 로그인 버튼 가이드(<strong>#03A94D</strong> · N 16px 이상 · 간격 8px), Apple HIG(라틴 제목 = 버튼 높이의 43% · 한글 <strong>Apple로 로그인</strong> 광학 보정 17px), Toss 약관 동의·바텀시트 패턴을 대조했습니다.
+      서비스 <strong>모아(Moa)</strong>와 모든 문구·수치는 가상의 샘플이며 각 브랜드와 제휴·보증 관계가 없습니다.
+    </p>
+  </div>
+</body>
+</html>

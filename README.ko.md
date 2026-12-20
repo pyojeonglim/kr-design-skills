@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-7-3182F6?style=flat" alt="Skills Count: 7" />
+  <img src="https://img.shields.io/badge/Skills%20Count-8-3182F6?style=flat" alt="Skills Count: 8" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
@@ -18,7 +18,8 @@
 그대로 한국형 프로덕션 UI 코드로 바꾸는 규칙, 결론 한 줄 액션 타이틀과 KPI 박스로 읽히는
 한국 기업 제안서·IR 발표 장표, 성수 팝업 랜딩페이지, 해외 어드민 템플릿에 한글·원화를
 넣어도 표와 숫자 열이 무너지지 않는 한국형 SaaS 대시보드, 네이버 스타일 화이트 카드와 그린
-포인트로 만든 주문서·결제·배송조회 화면처럼 **현장에서 바로 써먹는** 문법이 따로 있습니다.
+포인트로 만든 주문서·결제·배송조회 화면, 카카오·네이버·Apple 공식 디자인 가이드를 1:1 대조한
+한국형 소셜 로그인 버튼과 약관 동의 바텀시트처럼 **현장에서 바로 써먹는** 문법이 따로 있습니다.
 
 **`kr-design-skills`는 그 디자인 언어를 바로 복사해 쓸 수 있게 정리한 스타터 팩입니다.**
 프로젝트에 파일 하나만 넣으면 코딩 에이전트가 흔한 보라색 그라데이션 템플릿 대신
@@ -53,7 +54,11 @@ npx skills add pyojeonglim/kr-design-skills
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 카드뉴스 슬라이드. 청록 체크 표시와 앰버 강조 한 곳" /></a>
 </p>
 
-<p align="center"><sub>일곱 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
+<p align="center">
+  <a href="examples/kr-social-auth-demo.html"><img src="examples/kr-social-auth.png" width="88%" alt="kr-social-auth v1.8 미리보기: 공식 디자인 가이드와 1:1 대조한 한국형 소셜 로그인 화면·약관 동의 바텀시트 — 카카오 #FEE500 r12 버튼(#191919 라벨), 네이버 로그인 지정색 #03A94D r8 버튼(흰 N·흰 라벨), Apple #000000 'Apple로 로그인' 버튼, 카카오 위 최근 로그인 말풍선 툴팁, 이메일로 로그인 보조 버튼. 약관 바텀시트는 전체 동의·[필수]/[선택] 44px 체크리스트·[>] 약관 보기·비활성/활성 CTA, 1280px 데스크톱 로그인 모달" /></a>
+</p>
+
+<p align="center"><sub>여덟 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
 
 ---
 
@@ -62,7 +67,7 @@ npx skills add pyojeonglim/kr-design-skills
 | 파일 | 누가 읽나 | 무엇을 정의하나 | 이 저장소에서는 |
 |---|---|---|---|
 | `AGENTS.md` | 코딩 에이전트 | 프로젝트를 **어떻게 만드는지** — 명령, 구조, 저장소 규칙 | 이미 프로젝트에 있는 것을 씁니다 |
-| `DESIGN.md` | 디자인 에이전트 | 프로젝트가 **어떻게 보여야 하는지** — 토큰, 타입 스케일, 간격, 컴포넌트, 해도 되는 것/안 되는 것 | `toss-clean-ui`, `seongsu-pop-landing` |
+| `DESIGN.md` | 디자인 에이전트 | 프로젝트가 **어떻게 보여야 하는지** — 토큰, 타입 스케일, 간격, 컴포넌트, 해도 되는 것/안 되는 것 | `toss-clean-ui`, `seongsu-pop-landing`, `kr-social-auth` |
 | `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx`, `kr-saas-dashboard`, `kr-checkout-ui` |
 
 셋은 경쟁하지 않습니다. `AGENTS.md`가 코드베이스가 돌아가는 방식을 알려 주고,
@@ -150,6 +155,7 @@ cd kr-design-skills
 | **`kr-proposal-pptx`** | `SKILL.md` | 한국 기업 제안서·보고서, 스타트업 IR 피치덱, 세미나 발표 장표 | 16:9(1280×720 / 1920×1080) 장표 해부도 — 액션 타이틀 24~28pt → 핵심 요약 콜아웃 바 → 2/3단 비교 카드·KPI 숫자 박스 36~48pt → 출처·페이지 번호, Pretendard·`keep-all`·`tabular-nums`, `#0F172A`/`#1E293B` 네이비 + 에메랄드/시안/인디고 포인트 1색(정치색 빨강·파랑 배제), 표·차트 규격, HTML 슬라이드 덱 → Playwright PDF, `python-pptx` 네이티브 `.pptx` 생성 헬퍼(한글 `a:ea` 폰트·표 테두리), 배포 전 체크리스트 | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [미리보기](examples/kr-proposal-pptx.png) |
 | **`kr-saas-dashboard`** | `SKILL.md` | 한국형 B2B SaaS 어드민·백오피스·정산·매출 대시보드, 해외 Tailwind/Shadcn 어드민 템플릿의 한글·원화 깨짐 수정 | 해외 템플릿 깨짐 원천 방지(`keep-all`, `tabular-nums` 우측 정렬 원화 열, 안 꺾이는 상태 뱃지, `table-layout: fixed` + `<colgroup>`), Slate 중립 + 에메랄드/앰버/인디고 의미색(정치색 빨강·파랑 배제), 앱 셸(240px 사이드바 + 60px 탑바), KPI 카드 4개(전월 대비 증감 뱃지), 정산·매출 추이 누적 차트 + 정산 현황 요약, 한국형 데이터 표(체크박스·사업자/서비스명+사업자등록번호·정산 상태 뱃지·`12,450,000원` 금액·처리일시·관리 액션), 한국식 포매터, Tailwind/Shadcn 매핑, 1440×900 Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-saas-dashboard/SKILL.md) · [미리보기](examples/kr-saas-dashboard.png) |
 | **`kr-checkout-ui`** | `SKILL.md` | 한국형 주문서·결제·주문 완료·주문 상세/배송조회(2025–26 네이버페이·네이버쇼핑 실제 화면 대조) — 모바일 390~430px 1열 + 데스크톱 2열 | `#F5F6F8` 캔버스 위 섹션 제목(17px) + 흰 카드 12px, 브랜드 그린 `#03C75A`(마크·라디오·체크)와 `#00DE5A` 결제 버튼(**검정 라벨**), `#DEF9E6` 보조 버튼(`전액사용`·`구매확정`), `#09AA5C`/`#007A34` 딥 그린, 틸 `#00A4A4` G pay 머니 박스 1개; 주문상품+즉시할인 라디오+주문금액 스트립, 배송지+배송 요청사항 셀렉트, 포인트 사용, 44px 플랫 결제수단 라디오 행, 하단 2단 결제 버튼, 주문 완료 화면, 주문 상세 카드·소프트 그린 배너·회색 버튼 그리드, 배송 타임라인(활성/완료/예정), `tabular-nums` 우측 정렬 원화, `keep-all`, 실측 대비표, Tailwind 매핑, Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-checkout-ui/SKILL.md) · [미리보기](examples/kr-checkout-ui.png) |
+| **`kr-social-auth`** | `DESIGN.md` | 한국형 소셜 로그인(카카오·네이버·Apple·토스)과 약관 동의 바텀시트, 데스크톱 로그인 모달 — 공식 디자인 가이드 1:1 대조 | 카카오 `#FEE500`·`#191919`·r12 고정, 네이버 로그인 **지정색 `#03A94D`**·흰 N 16px 이상·간격 8px·r8(브랜드 `#03C75A`와 구분), Apple `#000000`·`Apple로 로그인`·제목 높이의 43%(한글 광학 보정 17px), `최근 로그인` 말풍선 툴팁, `전체 동의`·`[필수]`/`[선택]` 44px 체크리스트·`›` 약관 보기·혼합/비활성/활성 CTA 상태, 56px r16 CTA, 440px 데스크톱 모달, 대비표, Tailwind 매핑, 검증 체크리스트 | [`DESIGN.md`](skills/kr-social-auth/DESIGN.md) · [미리보기](examples/kr-social-auth.png) |
 
 ### 어떤 걸 골라야 할까요?
 
@@ -160,6 +166,7 @@ cd kr-design-skills
 - **한국 기업 제안서·보고서·IR 피치덱·발표 장표를 만들 때** → `kr-proposal-pptx`
 - **한국형 어드민·백오피스·SaaS 대시보드를 만들거나 해외 어드민 템플릿의 한글·원화 깨짐을 고칠 때** → `kr-saas-dashboard`
 - **한국형 주문서·결제·배송조회(네이버 스타일) 화면을 만들 때** → `kr-checkout-ui`
+- **카카오·네이버·Apple 소셜 로그인 버튼과 약관 동의 바텀시트·로그인 모달을 만들 때** → `kr-social-auth`
 
 ---
 
@@ -187,7 +194,9 @@ kr-design-skills/
 │   ├── kr-saas-dashboard-demo.html
 │   ├── kr-saas-dashboard.png
 │   ├── kr-checkout-ui-demo.html
-│   └── kr-checkout-ui.png
+│   ├── kr-checkout-ui.png
+│   ├── kr-social-auth-demo.html
+│   └── kr-social-auth.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -201,8 +210,10 @@ kr-design-skills/
     │   └── SKILL.md
     ├── kr-saas-dashboard/
     │   └── SKILL.md
-    └── kr-checkout-ui/
-        └── SKILL.md
+    ├── kr-checkout-ui/
+    │   └── SKILL.md
+    └── kr-social-auth/
+        └── DESIGN.md
 ```
 
 이 저장소의 좋은 `DESIGN.md`는 항상 다음을 포함합니다.
