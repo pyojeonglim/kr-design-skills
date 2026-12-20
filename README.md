@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-5-3182F6?style=flat" alt="Skills Count: 5" />
+  <img src="https://img.shields.io/badge/Skills%20Count-6-3182F6?style=flat" alt="Skills Count: 6" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
@@ -16,8 +16,9 @@ Most AI design resources are written for Western SaaS aesthetics. Korean product
 have their own grammar: Pretendard-scale typography, `word-break: keep-all` Hangul line breaks,
 `1,234,000원` tabular numerals, one-accent fintech calm, editorial card-news for Instagram,
 proposal and IR decks built on a one-line conclusion action title and KPI boxes, Seongsu-style
-pop-up pages that convert from a phone, and a repeatable way to turn Figma frames into that
-same Korean-ready production code.
+pop-up pages that convert from a phone, Korean B2B SaaS dashboards whose tables and won columns
+survive Korean text in a foreign admin template, and a repeatable way to turn Figma frames into
+that same Korean-ready production code.
 
 **`kr-design-skills` is a small, opinionated starter pack of those design languages** — ready to
 drop into a project so your coding agent builds Korean-feeling UI on the first try instead of a
@@ -39,12 +40,16 @@ hand? See [Quick Start](#quick-start).
 </p>
 
 <p align="center">
+  <a href="examples/kr-saas-dashboard-demo.html"><img src="examples/kr-saas-dashboard.png" width="88%" alt="kr-saas-dashboard preview: a 1440×900 Korean SaaS settlement dashboard on a Slate #F1F5F9 canvas with a 240px white sidebar, four KPI cards showing 128,450,000원 total revenue, 106,330,000원 settled, 18,420,000원 scheduled and 1,248 settlements with emerald ▲ and red ▼ month-over-month delta badges, a six-month 정산·매출 추이 stacked bar chart with direct labels next to a 128,450,000원 정산 현황 summary, and a 최근 정산 내역 table with checkboxes, business name plus 사업자등록번호, single-line status badges (정산 완료, 정산 예정, 검토 중), right-aligned won amounts, 처리일시 and row actions" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui preview: Toss-style spending screen on a #F2F4F6 canvas with shadowless white 24px cards, 1,234,000원 amount, slim capsule chart, colorful emoji category list and a flat 54px blue button" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing preview: warm paper pop-up landing page with oversized black Korean display type, an ink poster, and a hairline info bar" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news preview: 1080×1350 card-news slide on warm paper with teal checkmarks and one amber highlight" /></a>
 </p>
 
-<p align="center"><sub>All five previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
+<p align="center"><sub>All six previews are rendered straight from the rules in their skill — one self-contained HTML file per demo in <a href="examples/">examples/</a>.</sub></p>
 
 ---
 
@@ -54,7 +59,7 @@ hand? See [Quick Start](#quick-start).
 |---|---|---|---|
 | `AGENTS.md` | Coding agents | **How to build** the project — commands, architecture, repo conventions | You already bring your own |
 | `DESIGN.md` | Design agents | **How the project should look and feel** — tokens, type scale, spacing, components, do's and don'ts | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx` |
+| `SKILL.md` | Agent workflows | **How to do a repeatable task** — input → hard rules → output contract → pre-publish checklist | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx`, `kr-saas-dashboard` |
 
 They don't compete. `AGENTS.md` tells the agent how the codebase works; `DESIGN.md` tells it what
 the screen should look like; `SKILL.md` packages the whole workflow when one design file is not
@@ -140,6 +145,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 | **`editorial-card-news`** | `SKILL.md` | Instagram / social carousels, 4:5 card-news, info slides | 1080×1350 output contract, one-message-per-slide rule, neutral editorial palette (no political red/blue), checklist & table layouts, Korean copy rules, starter HTML, pre-publish checklist | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [preview](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | Pop-up stores, exhibitions, creator studios, launch pages | Warm paper off-white canvas, oversized black display type, 12-column editorial grid, hairline rules instead of shadows, mobile sticky CTA, program table & RSVP block, motion & a11y rules | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [preview](examples/seongsu-pop-landing.png) |
 | **`kr-proposal-pptx`** | `SKILL.md` | Korean corporate proposals, reports, startup IR pitch decks, seminar slides | 16:9 (1280×720 / 1920×1080) slide anatomy — 24–28pt conclusion action title → key-message callout bar → 2/3-up comparison cards & 36–48pt KPI number boxes → source & page footer, Pretendard + `keep-all` + `tabular-nums`, navy `#0F172A`/`#1E293B` + one emerald/cyan/indigo accent (no political red/blue), table & chart specs, HTML slide deck → Playwright PDF, `python-pptx` native `.pptx` generator helpers (Hangul `a:ea` font, table borders), pre-delivery checklist | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [preview](examples/kr-proposal-pptx.png) |
+| **`kr-saas-dashboard`** | `SKILL.md` | Korean B2B SaaS admin, 백오피스, 정산·매출 대시보드 — and fixing Korean text & ₩ columns in foreign Tailwind/Shadcn admin templates | Foreign-template breakage fixes (`keep-all`, `tabular-nums` right-aligned won columns, non-wrapping status badges, `table-layout: fixed` + `<colgroup>`), Slate neutral + semantic emerald/amber/indigo palette (no political red/blue), app shell (240px sidebar + 60px top bar), 4-up KPI cards with 전월 대비 delta badges, 정산·매출 추이 stacked chart + summary, Korean data table (checkbox, 사업자/서비스명 + 사업자등록번호, status badge, 12,450,000원 amount, 처리일시, row action), Korean formatters, Tailwind/Shadcn mapping, 1440×900 Playwright capture checklist | [`SKILL.md`](skills/kr-saas-dashboard/SKILL.md) · [preview](examples/kr-saas-dashboard.png) |
 
 ### Which one should I pick?
 
@@ -148,6 +154,7 @@ Open any file in [`examples/`](examples/) in a browser to see the system rendere
 - **Posting a swipeable info carousel on Instagram?** → `editorial-card-news`
 - **Launching an offline event, pop-up, or studio?** → `seongsu-pop-landing`
 - **Building a Korean proposal, report, IR pitch deck, or seminar slide deck?** → `kr-proposal-pptx`
+- **Building a Korean admin, 백오피스, or SaaS dashboard (or fixing a foreign admin template)?** → `kr-saas-dashboard`
 
 ---
 
@@ -171,7 +178,9 @@ kr-design-skills/
 │   ├── editorial-card-news-demo.html
 │   ├── editorial-card-news.png
 │   ├── kr-proposal-pptx-demo.html
-│   └── kr-proposal-pptx.png
+│   ├── kr-proposal-pptx.png
+│   ├── kr-saas-dashboard-demo.html
+│   └── kr-saas-dashboard.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -181,7 +190,9 @@ kr-design-skills/
     │   └── SKILL.md
     ├── seongsu-pop-landing/
     │   └── DESIGN.md
-    └── kr-proposal-pptx/
+    ├── kr-proposal-pptx/
+    │   └── SKILL.md
+    └── kr-saas-dashboard/
         └── SKILL.md
 ```
 

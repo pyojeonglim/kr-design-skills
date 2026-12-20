@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Skills%20Count-5-3182F6?style=flat" alt="Skills Count: 5" />
+  <img src="https://img.shields.io/badge/Skills%20Count-6-3182F6?style=flat" alt="Skills Count: 6" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171512?style=flat" alt="License: MIT" /></a>
   <a href="../../commits/main"><img src="https://img.shields.io/github/last-commit/pyojeonglim/kr-design-skills?label=Last%20Update&style=flat&color=171512" alt="Last Update" /></a>
 </p>
@@ -16,7 +16,8 @@
 다릅니다. 프리텐다드 기반의 타이포그래피, `word-break: keep-all` 한글 줄바꿈,
 `1,234,000원` 숫자 표기, 색을 하나만 쓰는 핀테크식 절제, 인스타그램 카드뉴스, 피그마 프레임을
 그대로 한국형 프로덕션 UI 코드로 바꾸는 규칙, 결론 한 줄 액션 타이틀과 KPI 박스로 읽히는
-한국 기업 제안서·IR 발표 장표, 성수 팝업 랜딩페이지처럼 **현장에서 바로 써먹는** 문법이
+한국 기업 제안서·IR 발표 장표, 성수 팝업 랜딩페이지, 해외 어드민 템플릿에 한글·원화를
+넣어도 표와 숫자 열이 무너지지 않는 한국형 SaaS 대시보드처럼 **현장에서 바로 써먹는** 문법이
 따로 있습니다.
 
 **`kr-design-skills`는 그 디자인 언어를 바로 복사해 쓸 수 있게 정리한 스타터 팩입니다.**
@@ -39,12 +40,16 @@ npx skills add pyojeonglim/kr-design-skills
 </p>
 
 <p align="center">
+  <a href="examples/kr-saas-dashboard-demo.html"><img src="examples/kr-saas-dashboard.png" width="88%" alt="kr-saas-dashboard 미리보기: Slate #F1F5F9 배경의 1440×900 한국형 SaaS 정산 대시보드. 240px 흰색 사이드바, 총 매출 128,450,000원·정산 완료 106,330,000원·정산 예정 18,420,000원·정산 건수 1,248건 KPI 카드 4개(전월 대비 ▲·▼ 증감 뱃지), 최근 6개월 정산·매출 추이 누적 막대 차트와 128,450,000원 정산 현황 요약, 체크박스·사업자/서비스명+사업자등록번호·한 줄 상태 뱃지(정산 완료, 정산 예정, 검토 중)·우측 정렬 원화 금액·처리일시·관리 액션이 있는 최근 정산 내역 표" /></a>
+</p>
+
+<p align="center">
   <a href="examples/toss-clean-ui-demo.html"><img src="examples/toss-clean-ui.png" width="32%" alt="toss-clean-ui 미리보기: #F2F4F6 쿨그레이 배경 위 그림자 없는 흰색 24px 카드에 1,234,000원 금액과 슬림 막대 차트, 컬러 이모지 카테고리 목록, 하단 54px 파란 버튼이 있는 토스풍 소비 화면" /></a>
   <a href="examples/seongsu-pop-landing-demo.html"><img src="examples/seongsu-pop-landing.png" width="32%" alt="seongsu-pop-landing 미리보기: 따뜻한 종이빛 바탕에 큰 검정 한글 디스플레이 타이포, 잉크색 포스터, 헤어라인 정보 바가 있는 팝업 랜딩페이지" /></a>
   <a href="examples/editorial-card-news-demo.html"><img src="examples/editorial-card-news.png" width="32%" alt="editorial-card-news 미리보기: 따뜻한 종이빛 바탕의 1080×1350 카드뉴스 슬라이드. 청록 체크 표시와 앰버 강조 한 곳" /></a>
 </p>
 
-<p align="center"><sub>다섯 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
+<p align="center"><sub>여섯 미리보기 모두 각 스킬의 규칙만으로 렌더링한 결과입니다 — <a href="examples/">examples/</a> 폴더의 독립 실행 HTML 파일 하나가 곧 데모입니다.</sub></p>
 
 ---
 
@@ -54,7 +59,7 @@ npx skills add pyojeonglim/kr-design-skills
 |---|---|---|---|
 | `AGENTS.md` | 코딩 에이전트 | 프로젝트를 **어떻게 만드는지** — 명령, 구조, 저장소 규칙 | 이미 프로젝트에 있는 것을 씁니다 |
 | `DESIGN.md` | 디자인 에이전트 | 프로젝트가 **어떻게 보여야 하는지** — 토큰, 타입 스케일, 간격, 컴포넌트, 해도 되는 것/안 되는 것 | `toss-clean-ui`, `seongsu-pop-landing` |
-| `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx` |
+| `SKILL.md` | 에이전트 워크플로 | 반복 가능한 작업을 **어떻게 처리하는지** — 입력 → 하드 룰 → 결과물 규격 → 배포 전 체크리스트 | `editorial-card-news`, `figma-to-kr-ui`, `kr-proposal-pptx`, `kr-saas-dashboard` |
 
 셋은 경쟁하지 않습니다. `AGENTS.md`가 코드베이스가 돌아가는 방식을 알려 주고,
 `DESIGN.md`가 화면이 어떻게 보여야 하는지 알려 주며, `SKILL.md`는 파일 하나만으로 부족할 때
@@ -139,6 +144,7 @@ cd kr-design-skills
 | **`editorial-card-news`** | `SKILL.md` | 인스타·소셜 카드뉴스, 4:5 정보 슬라이드 | 1080×1350 결과물 규격, 슬라이드당 한 메시지 규칙, 정치색 빨강·파랑을 피한 중립 에디토리얼 팔레트, 체크리스트·표 레이아웃, 한국어 카피 규칙, HTML 시작 템플릿, 배포 전 체크리스트 | [`SKILL.md`](skills/editorial-card-news/SKILL.md) · [미리보기](examples/editorial-card-news.png) |
 | **`seongsu-pop-landing`** | `DESIGN.md` | 팝업스토어, 전시, 크리에이터 스튜디오, 런칭 랜딩 | 따뜻한 종이빛 배경, 큰 검정 디스플레이 타이포, 12컬럼 에디토리얼 그리드, 그림자 대신 헤어라인 구분선, 모바일 하단 고정 CTA, 프로그램 표·예약 폼, 모션·접근성 규칙 | [`DESIGN.md`](skills/seongsu-pop-landing/DESIGN.md) · [미리보기](examples/seongsu-pop-landing.png) |
 | **`kr-proposal-pptx`** | `SKILL.md` | 한국 기업 제안서·보고서, 스타트업 IR 피치덱, 세미나 발표 장표 | 16:9(1280×720 / 1920×1080) 장표 해부도 — 액션 타이틀 24~28pt → 핵심 요약 콜아웃 바 → 2/3단 비교 카드·KPI 숫자 박스 36~48pt → 출처·페이지 번호, Pretendard·`keep-all`·`tabular-nums`, `#0F172A`/`#1E293B` 네이비 + 에메랄드/시안/인디고 포인트 1색(정치색 빨강·파랑 배제), 표·차트 규격, HTML 슬라이드 덱 → Playwright PDF, `python-pptx` 네이티브 `.pptx` 생성 헬퍼(한글 `a:ea` 폰트·표 테두리), 배포 전 체크리스트 | [`SKILL.md`](skills/kr-proposal-pptx/SKILL.md) · [미리보기](examples/kr-proposal-pptx.png) |
+| **`kr-saas-dashboard`** | `SKILL.md` | 한국형 B2B SaaS 어드민·백오피스·정산·매출 대시보드, 해외 Tailwind/Shadcn 어드민 템플릿의 한글·원화 깨짐 수정 | 해외 템플릿 깨짐 원천 방지(`keep-all`, `tabular-nums` 우측 정렬 원화 열, 안 꺾이는 상태 뱃지, `table-layout: fixed` + `<colgroup>`), Slate 중립 + 에메랄드/앰버/인디고 의미색(정치색 빨강·파랑 배제), 앱 셸(240px 사이드바 + 60px 탑바), KPI 카드 4개(전월 대비 증감 뱃지), 정산·매출 추이 누적 차트 + 정산 현황 요약, 한국형 데이터 표(체크박스·사업자/서비스명+사업자등록번호·정산 상태 뱃지·`12,450,000원` 금액·처리일시·관리 액션), 한국식 포매터, Tailwind/Shadcn 매핑, 1440×900 Playwright 캡처 체크리스트 | [`SKILL.md`](skills/kr-saas-dashboard/SKILL.md) · [미리보기](examples/kr-saas-dashboard.png) |
 
 ### 어떤 걸 골라야 할까요?
 
@@ -147,6 +153,7 @@ cd kr-design-skills
 - **인스타에 올릴 정보성 카드뉴스를 만들 때** → `editorial-card-news`
 - **오프라인 행사·팝업·스튜디오를 홍보할 때** → `seongsu-pop-landing`
 - **한국 기업 제안서·보고서·IR 피치덱·발표 장표를 만들 때** → `kr-proposal-pptx`
+- **한국형 어드민·백오피스·SaaS 대시보드를 만들거나 해외 어드민 템플릿의 한글·원화 깨짐을 고칠 때** → `kr-saas-dashboard`
 
 ---
 
@@ -170,7 +177,9 @@ kr-design-skills/
 │   ├── editorial-card-news-demo.html
 │   ├── editorial-card-news.png
 │   ├── kr-proposal-pptx-demo.html
-│   └── kr-proposal-pptx.png
+│   ├── kr-proposal-pptx.png
+│   ├── kr-saas-dashboard-demo.html
+│   └── kr-saas-dashboard.png
 └── skills/
     ├── figma-to-kr-ui/
     │   └── SKILL.md
@@ -180,7 +189,9 @@ kr-design-skills/
     │   └── SKILL.md
     ├── seongsu-pop-landing/
     │   └── DESIGN.md
-    └── kr-proposal-pptx/
+    ├── kr-proposal-pptx/
+    │   └── SKILL.md
+    └── kr-saas-dashboard/
         └── SKILL.md
 ```
 
