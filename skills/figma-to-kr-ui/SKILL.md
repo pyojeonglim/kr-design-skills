@@ -431,3 +431,96 @@ Report back with:
   success/warning/danger token.
 - Don't render multiple design system patterns at once (Toss cards + editorial hairlines +
   gradients) — pick the design's one language and keep it consistent.
+
+---
+
+## 12. Component upgrade workflow
+
+Figma 컴포넌트를 코드로 옮길 때는 화면 모양만 복제하지 말고, 재사용 가능한 속성·상태·콘텐츠 계약까지 구현한다. 값은 source(원본), inferred(추론), snapped(4/8px 보정) 중 하나로 표시한다.
+
+### 12.1 Component intake
+
+| 기록 항목 | 확인할 내용 |
+| --- | --- |
+| Identity | 컴포넌트 세트, 이름, node ID, 프레임 크기 |
+| Properties | variants, boolean, text, instance swap, slot |
+| Layout | Auto Layout 방향, padding, gap, Fill/Hug/Fixed, constraints |
+| States | default, hover, pressed, focus, disabled, loading, error, empty |
+| Stress data | 긴 한글 제목, 긴 금액, 긴 버튼, 이미지 없음, 긴 오류 문구 |
+| Dependencies | 아이콘·폰트·이미지·브랜드 자산의 출처와 라이선스 |
+
+### 12.2 Component contract
+
+시각적 variant와 의미론적 state를 분리한다. 카피만 달라졌다고 새 컴포넌트를 만들지 않는다. 구현 전에 다음 계약을 기록한다.
+
+| 계약 | 기준 |
+| --- | --- |
+| Variant | primary, secondary, quiet, danger처럼 역할 중심 이름 사용 |
+| State | 상태 변화가 색·텍스트·아이콘·동작·aria 의미를 함께 변경 |
+| Size | 높이·padding·타이포·최소 터치 영역을 문서화 |
+| Slot | 콘텐츠가 없을 때의 빈 상태와 레이아웃을 정의 |
+| Token | Figma Variables를 의미 있는 --kr-* 토큰으로 매핑 |
+
+### 12.3 Auto Layout reconstruction
+
+부모 Auto Layout부터 읽고 자식 제약을 해석한다. 한 방향 목록은 Flexbox, 반복되는 2차원 목록은 Grid로 재구성한다. absoluteBoundingBox와 픽셀 좌표는 검사 자료일 뿐 CSS 레이아웃으로 복사하지 않는다. 일반 흐름의 position:absolute는 금지하고, 토스트·스크림·배지·디바이스 장식처럼 실제 overlay인 경우만 예외로 기록한다.
+
+### 12.4 State matrix
+
+| 상태 | 시각 검수 | 동작·접근성 검수 |
+| --- | --- | --- |
+| Default | 위계·대비·간격 | 이름과 role 노출 |
+| Focus | 2px 이상 식별 가능한 focus ring | 키보드 순서가 논리적 |
+| Disabled | 색상만으로 구분하지 않음 | 비활성 사유 또는 대체 행동 제공 |
+| Loading | 레이아웃이 흔들리지 않음 | 중복 제출 차단, 진행 문구 제공 |
+| Error | 입력 또는 행동 가까이에 표시 | 원인과 복구 행동 제공 |
+| Empty | 설명과 다음 행동 제공 | 가짜 데이터로 채우지 않음 |
+| Long content | 잘림·겹침 없음 | 텍스트 선택과 읽기 가능 |
+
+지원하지 않는 상태는 누락하지 말고 이유를 기록한다.
+
+### 12.5 Anti-AI-slop component gate
+
+첫 구현 후 anti-ai-slop-guard를 실행한다. 다음 신호가 있으면 REVISE한다.
+
+| 발견 신호 | 수정 방향 |
+| --- | --- |
+| 브랜드 근거 없는 보라-파랑 그라디언트 | 제거하거나 사용 목적과 근거 기록 |
+| 모든 섹션의 동일 카드·배지·글로우 반복 | 장식을 줄이고 정보 위계 회복 |
+| Figma 레이어명이 의미 없는 div로 변환 | 역할 기반 이름과 시맨틱 HTML 사용 |
+| 영문 placeholder·가짜 지표·무단 testimonial | 검증된 한국어 또는 명시적 더미로 교체 |
+| 아이콘만 있는 버튼에 한국어 accessible name 없음 | 보이는 레이블 또는 aria-label 추가 |
+| 긴 데이터에서 컴포넌트가 깨짐 | 320, 390, 768, 1280px fixture로 재검수 |
+
+### 12.6 Visual regression fixture
+
+컴포넌트의 모든 상태를 한 페이지에 배치하고 다음 실제형 데이터로 캡처한다.
+
+예약이 확정됐어요 / 1,234,567원 결제하기 / 2026년 12월 25일 (금) 오후 2:00 / 아직 예약 내역이 없어요 / 불러오지 못했어요. 인터넷 연결을 확인해 주세요.
+
+픽셀 차이보다 구조를 비교한다. 폰트·브라우저·asset 차이로 pixel-perfect가 불가능하면 그 차이를 보고서에 쓴다.
+
+### 12.7 Component handoff report
+
+| 보고 항목 | 내용 |
+| --- | --- |
+| Source | Figma URL, node ID, 입력 방식, 프레임 크기 |
+| Mapping | Variables/Styles → --kr-* 토큰, 추론·보정 값 |
+| API | properties, variants, slots, 지원 상태 |
+| Responsive | 390px 기준과 768/1024px 확장 규칙 |
+| Validation | scrollWidth, 폰트, 대비, focus, touch target, slop 판정 |
+| Differences | Figma와 다른 점 및 이유 |
+
+## 13. Upgrade acceptance gate
+
+| Gate | 통과 조건 |
+| --- | --- |
+| Source fidelity | node·Variables·Styles·추론값이 모두 기록됨 |
+| Component API | variant·state·slot 계약이 명시됨 |
+| Korean quality | 긴 한글·금액·날짜·오류 문구가 유지됨 |
+| Responsive | 390px 가로 스크롤 없음, 큰 화면 확장 규칙 존재 |
+| Accessibility | semantic HTML, focus, label, contrast, 44px target 확인 |
+| Slop control | 장식의 역할·출처·권리가 설명됨 |
+| Handoff | fixture, 캡처, token map, known differences 제공 |
+
+검증하지 못한 게이트는 PASS로 처리하지 말고 확인 필요로 남긴다.
